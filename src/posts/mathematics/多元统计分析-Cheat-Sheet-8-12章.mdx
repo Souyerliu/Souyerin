@@ -1,0 +1,143 @@
+---
+title: 多元统计分析 Cheat Sheet 8-12章
+date: 2026-12-02 09:01:17
+categories: [数学,统计学]
+tags:
+    - 多元统计
+    - 数理统计
+cover: ./多元统计分析-Cheat-Sheet/cover.png
+sticky: true
+draft: true
+---
+
+> 前六章内容大多偏向理论（“多元统计”），而下面的内容则更多偏向应用（“分析”）。
+
+# 主成分分析
+什么是主成分分析（PCA）？从数学角度来看，其本质是寻找数据的一个正交线性投影，将数据映射到一个低维线性子空间。这一分析方法最早由Hotelling于1933年提出，广泛应用于：
++ 变量的去相关（协方差为0）；
++ 数据降维【最主要的作用】；
++ 在新坐标系下得到数据的新解释；
++ 获得数据的主要特征（通过大的主成分）；
++ 诊断数据共线性（通过小的主成分）等。
+
+在PCA中，信息通过变量的总方差表示，而其目标是在不损失太多信息的前提下用$k$维线性组合表示$p$维数据（$k\ll p$）。实际上，PCA常作为后续分析（如回归/聚类/判别/因子分析）的前置步骤。
+## 总体PCA
+首先定义主成分：设$\mathbf{x}$是$p$维随机向量，$\mathrm{Cov}(\mathbf{x})=\Sigma$。考虑其分量线性组合
+$$
+y_i=\mathbf{a}_i^\top\mathbf{x},\quad i=1,2,\cdots,p
+$$
+则对任意$i,k=1,2,\cdots,p$，有
+$$
+\mathrm{Var}(y_i)=\mathbf{a}_i^\top\Sigma \mathbf{a}_i,\quad\mathrm{Cov}(y_i,y_k)=\mathbf{a}_i^\top\Sigma\mathbf{a}_k
+$$
+而主成分就是在这些线性组合中选取方差尽量大的。为统一度量，约定$\mathbf{a}_i^\top\mathbf{a}_i=1$。
++ 主成分的正式定义如下：
+    + 第一主成分：$y_1=\mathbf{a}_1^\top\mathbf{x}$，满足$\displaystyle\mathbf{a}_1=\argmax_{\mathbf{a}^\top\mathbf{a}=1}\mathbf{a}^\top\Sigma \mathbf{a}$；
+    + 第二主成分：$y_2=\mathbf{a}_2^\top\mathbf{x}$，满足$\displaystyle\mathbf{a}_2=\argmax_{\substack{\mathbf{a}^\top\mathbf{a}=1\\\mathrm{Cov}(\mathbf{a}_1^\top\mathbf{x},\mathbf{a}^\top\mathbf{x})=0}}\mathbf{a}^\top\Sigma \mathbf{a}$；
+    + 第$k$主成分：$y_k=\mathbf{a}_k^\top\mathbf{x}$，满足$\displaystyle\mathbf{a}_k=\argmax_{\substack{\mathbf{a}^\top\mathbf{a}=1\\\mathrm{Cov}(\mathbf{a}_i^\top\mathbf{x},\mathbf{a}^\top\mathbf{x})=0,\ i< k}}\mathbf{a}^\top\Sigma \mathbf{a}$；
+
+    实际上，$\displaystyle\argmax_{\mathbf{a}^\top\mathbf{a}=1}\mathbf{a}^\top\Sigma \mathbf{a}=\argmax_{\mathbf{a}}\dfrac{\mathbf{a}^\top\Sigma \mathbf{a}}{\mathbf{a}^\top\mathbf{a}}$，而由之前的二次型不等式可知，其恰好对应$\Sigma$的特征值与（单位）特征向量。那么我们就有下述定理：
++ 设$\mathbf{x}$的协方差矩阵$\Sigma > 0$，$(\lambda_i, \mathbf{e}_i), i = 1, 2, \dots, p$为$\Sigma$的特征值-特征向量对，且$\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p > 0$，那么第$i$个主成分即为$y_i = \mathbf{e}_i^\top \mathbf{x}$。
+    + $\mathbf{x}$的总方差与主成分的总方差相等：
+        $$
+        \sum_{i=1}^{p} \text{Var}(x_i) = \sigma_{11} + \cdots + \sigma_{pp} = \text{tr}(\Sigma) = \sum_{i=1}^{p} \lambda_i = \sum_{i=1}^{p} \text{Var}(y_i).
+        $$
++ 定义第$k$主成分的（解释）方差比为$\dfrac{\lambda_k}{\sum_{i=1}^p\lambda_i},k=1,\cdots,p$。于是，选取方差比最大的前$k$个主成分就能实现数据降维。
+
++ 特征向量的解释：$\mathbf{e}_i$的第$k$个分量$e_{ik}$可以解释为第$k$个变量在第$i$个主成分里的重要性。实际上，其满足
+    $$
+    e_{ik}=\frac{\rho(y_i,x_k)\sqrt{\sigma_{kk}}}{\sqrt{\lambda_i}}\propto \rho(y_i,x_k).
+    $$
++ 主成分的几何解释：因为特征向量$\mathbf{e}_i$的方向恰好对应椭球的主轴方向，因此主成分可以看作将坐标系旋转到椭球最长的几个主轴方向上。
++ 当然，有时我们也会考虑对输入变量进行标准化：记$z_i=\sigma_{ii}^{1/2}(x_i-\mu_i),i=1,2,\cdots,p,V=\text{diag}\{\sigma_{11},\cdots,\sigma_{pp}\}$，那么有$\mathbf{z}=V^{1/2}(\mathbf{x}-\boldsymbol{\mu})$，其协方差矩阵$\mathrm{Cov}(\mathbf{z})$就是相关系数矩阵$\boldsymbol{\rho}=V^{-1/2}\Sigma V^{1/2}$。
+    + 此时每个主成分的解释方差比就变为$\dfrac{\lambda_i}{p},i=1,\cdots,p$，对应的特征向量也会不同。
+    + 关于是否对数据进行标准化，这取决于数据与问题本身。一般而言，当不同变量间数据范围存在巨大差异或者量纲不同时，可以考虑进行标准化。
++ 下面考虑两种特殊的协方差矩阵：
+    1. $\Sigma=\text{diag}(\sigma_{11},\cdots,\sigma_{pp})$，此时易得$\lambda_i=\sigma_{ii},\mathbf{e}_i=(0,\cdots,1,0,\cdots,0)^\top$，因此$y_i=x_i,\mathrm{Var}(y_i)=\lambda_i=\sigma_{ii}$。【即没有任何转换】
+    2. $\Sigma = \begin{pmatrix}
+        \sigma^2 & \rho\sigma^2 & \dots & \rho\sigma^2 \\
+        \rho\sigma^2 & \sigma^2 & \dots & \rho\sigma^2 \\
+        \vdots & \vdots & \ddots & \vdots \\
+        \rho\sigma^2 & \rho\sigma^2 & \dots & \sigma^2
+        \end{pmatrix}, \quad \boldsymbol{\rho} = \begin{pmatrix}
+        1 & \rho & \dots & \rho \\
+        \rho & 1 & \dots & \rho \\
+        \vdots & \vdots & \ddots & \vdots \\
+        \rho & \rho & \dots & 1
+        \end{pmatrix}$，此时标准化对结果不会产生影响。因为特征多项式为
+        $$
+        |\Sigma - \lambda \mathbf{I}| = |\sigma^2 \boldsymbol{\rho} - \lambda \mathbf{I}| = \sigma^{2p} \left| \boldsymbol{\rho} - \frac{\lambda}{\sigma^2} \mathbf{I} \right|.
+        $$
+        所以对应的特征值-特征向量对是完全一样的。另一方面，当$\rho>0$时，可以解得特征值$\lambda_1=1+(p-1)\rho,\lambda_2=\cdots=\lambda_p=1-\rho$，此时第一个主成分的解释方差比为
+        $$
+        \frac{1+(p-1)\rho}{p}=\rho+\frac{1-\rho}{p}\approx \rho
+        $$
+        当$\rho$或$p$足够大时。
+## 样本PCA
+当$\mathbf{x}_1,\cdots,\mathbf{x}_n\stackrel{i.i.d}{\sim}(\boldsymbol{\mu},\Sigma)$时，由弱大数定律可得
+$$
+\overline{\mathbf{x}} \xrightarrow{p} \boldsymbol{\mu} , \quad S= \frac{1}{n} \sum_{i=1}^{n} (\mathbf{x}_i - \overline{\mathbf{x}})(\mathbf{x}_i - \overline{\mathbf{x}})^\top \xrightarrow{p} \Sigma.
+$$
+于是可以用$\mathbf{a}^\top\mathbf{x}$的样本方差$\mathbf{a}^\top S\mathbf{a}$和$(\mathbf{a}_1^\top\mathbf{x},\mathbf{a}_2^\top\mathbf{x})$的样本协方差$\mathbf{a}_1^\top S\mathbf{a}_2$刻画样本主成分。
+- 设$(\hat{\lambda}_i, \hat{\mathbf{e}}_i), i = 1, 2, \dots, p$为$S$的特征值-特征向量对，其中$\hat{\lambda}_1 \ge \dots \ge \hat{\lambda}_p > 0$。则样本主成分$\hat{y}_i = \hat{\mathbf{e}}^\top_i\mathbf{x},i = 1, 2, \dots, p$，且
+    $$
+    \mathrm{Var}(\hat{y}_i) = \hat{\lambda}_i,\quad \mathrm{Cov}(\hat{y}_i, \hat{y}_j) = 0,\ i\neq j
+    $$
+    而$\hat{y}_i$与$x_k$之间的样本相关系数为
+    $$
+    r_{\hat{y}_i,x_k} = \frac{\hat{e}_{ik}\sqrt{\hat{\lambda}_i}}{\sqrt{s_{kk}}}
+    $$
++ 与前面的总体主成分类似，样本主成分也可以通过相关系数矩阵得到（相当于标准化）：设
+    $$
+    D=\text{diag}(s_{11},\cdots,s_{pp}),\quad\mathbf{z}_j=D^{-1/2}(\mathbf{x}_j-\overline{\mathbf{x}}),\ j=1,\cdots,n
+    $$
+    再令$Z_{n\times p}=(\mathbf{z}_1,\cdots,\mathbf{z}_m)^\top$，那么有$\overline{\mathbf{z}}=0$且$S_z=\dfrac{1}{n-1}Z^\top Z=R$。
+    + 而$\text{tr}(R)=p=\hat{\lambda}_1+\cdots+\hat{\lambda}_p$，因此第$k$主成分的解释方差比即为$\dfrac{\hat{\lambda}_k}{p}$。
+    + 关于标准化与否的讨论也与总体类似。一般而言，如果想要保留变量原有的方差差异，可以考虑作其他变换（如取对数/取逆等）。
++ 关于保留主成分数量的选择，这实际上是比较主观的。需要综合考虑总的可解释方差，特征值的相对大小以及主成分的具体解释。下面给出两种常用确定方法：
+    1. 碎石图：绘制特征值关于主成分的变化折线图，并找出其肘部弯曲位置（在$n$远大于$p$时更有用）
+    2. Kaiser规则（适用于从$R$中得到的主成分）：只保留特征值大于$1$的主成分或保留累计可解释方差达到$70\%$以上的前$k$个主成分。
+## 正态性与离群值检验
+PCA除了可以用来降维之外，还可以用来对原始数据进行检验。
++ 注意到$\mathbf{x}\sim N_p(\boldsymbol{\mu},\Sigma)\iff\mathbf{y}\sim N_p(P^\top\boldsymbol{\mu},\Lambda)$【因为$\mathbf{y}=\begin{pmatrix}\mathbf{e}_1^\top&\mathbf{e}_2^\top&\cdots&\mathbf{e}_p^\top\end{pmatrix}^\top\triangleq P^\top\mathbf{x}\Longrightarrow P^\top\Sigma P=\Lambda$】，因此检验原始数据正态性只需要检验前几个主成分是否服从正态即可。
++ 另外，注意到
+    $$
+    \begin{aligned}
+    \mathbf{x}_j &= \hat{P}\mathbf{y}_j = \hat{y}_{j1}\hat{\mathbf{e}}_1 + \cdots + \hat{y}_{jp}\hat{\mathbf{e}}_p, \\
+    \Longrightarrow &\left\| \mathbf{x}_j - \sum_{i=1}^{q-1} \hat{y}_{ji}\hat{\mathbf{e}}_i \right\|^2 = \left\| \sum_{i=q}^{p} \hat{y}_{ji}\hat{\mathbf{e}}_i \right\|^2 = \sum_{i=q}^{p} \hat{y}_{ji}^2.
+    \end{aligned}
+    $$
+    最后几个主成分的方差极小，通常表示噪声。正常数据在这些末尾主成分上的投影（坐标值）通常都接近于$0$，因此如果某些观测值在这些主成分上非常大，那么就可以判定为异常值。
+    + 当然，对于多元回归模型，需要先计算出残差，再对残差的协方差矩阵做PCA。
+## 渐近性质
+假定$\mathbf{x}\sim N_p(\boldsymbol{\mu},\Sigma)$，且$\Sigma$的特征值$\lambda_1>\cdots>\lambda_p>0$。设$\hat{\boldsymbol{\lambda}} = (\hat{\lambda}_1, \dots, \hat{\lambda}_p)^\top,\boldsymbol{\lambda} = (\lambda_1, \dots, \lambda_p)^\top$。那么由多元中心极限定理与Delta方法，有下述结论：
+- $\sqrt{n}(\hat{\boldsymbol{\lambda}} - \boldsymbol{\lambda}) \xrightarrow{L} N_p(\mathbf{0}, 2\Lambda^2)$，其中$\Lambda = \text{diag}(\lambda_1, \dots, \lambda_p)$；
+    + 由此可得$\hat{\lambda}_i\sim N\left(\lambda_i,\dfrac{2\lambda_i^2}{n}\right)$且相互独立，从而得到$\lambda_i$的$1-\alpha$近似置信区间：$\displaystyle\frac{\hat{\lambda}_i}{1 + z_{\frac{\alpha}{2}} \sqrt{\frac{2}{n}}} \le \lambda_i \le \frac{\hat{\lambda}_i}{1 - z_{\frac{\alpha}{2}} \sqrt{\frac{2}{n}}}$【相应也可以得到$\lambda_{i_1},\cdots,\lambda_{i_m}$的Bonferroni同时置信区间】
+- $\sqrt{n}(\hat{\mathbf{e}}_i - \mathbf{e}_i) \xrightarrow{L} N_p(\mathbf{0}, E_i)$，其中$\displaystyle E_i = \sum_{k=1, k \neq i}^{p} \frac{\lambda_k}{(\lambda_k - \lambda_i)^2} \mathbf{e}_k \mathbf{e}_k^\top$；
+- $\hat{\lambda}_i \perp \hat{\mathbf{e}}_i,\ i = 1, \dots, p$，且对于$i \neq j$，$\displaystyle\text{Cov}(\hat{e}_{ir}, \hat{e}_{js}) = \frac{-\lambda_i \lambda_j e_{ir} e_{js}}{n(\lambda_i - \lambda_j)^2}$。
+    + 由此可知，特征向量的相关性与特征值间距和样本量有关。
+
+
+当然，如果协方差矩阵特征值不满足假定时（如上面总体PCA讨论的第二种特殊矩阵），上述渐近性质就会失效。实际上，对于上述第二种特殊矩阵，我们可以构建假设检验
+$$
+\begin{aligned}
+H_0:\ \boldsymbol{\rho} = \boldsymbol{\rho}_0 =
+\begin{pmatrix}
+1 & \rho & \cdots & \rho \\
+\rho & 1 & \cdots & \rho \\
+\vdots & \vdots & \ddots & \vdots \\
+\rho & \rho & \cdots & 1
+\end{pmatrix}
+\qquad \text{vs} \qquad
+H_1:\ \boldsymbol{\rho} \neq \boldsymbol{\rho}_0 .
+\end{aligned}
+$$
+其检验方法（也称为Lawley方法）如下：设样本相关系数矩阵为$R$，记
+$$
+\overline{r}_k = \frac{1}{p-1}\sum_{i=1,i\neq k}^{p} r_{ik},\ k=1,2,\dots,p, \qquad \overline{r} = \frac{2}{p(p-1)}\sum_{i<k} r_{ik}, \qquad \widehat{\gamma} = \frac{(p-1)^2\left[1-(1-\overline{r})^2\right]}{p-(p-2)(1-\overline{r})^2}.
+$$
+则检验统计量与拒绝域为
+$$
+T = \frac{(n-1)}{(1-\overline{r})^{2}}\left\{\sum_{i<k}\left(r_{ik}-\overline{r}\right)^{2}-\widehat{\gamma}\sum_{k=1}^{p}\left(\overline{r}_{k}-\overline{r}\right)^{2}\right\} > \chi^{2}_{(p+1)(p-2)/2}(\alpha).
+$$
+

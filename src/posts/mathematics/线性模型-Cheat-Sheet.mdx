@@ -386,9 +386,9 @@ x_{n0} & x_{n1} & \cdots & x_{n,p-1}
 $$
 或者
 $$
-\boldsymbol{Y}_{n \times 1} = \boldsymbol{X}_{n \times p}\boldsymbol{\beta}_{p \times 1} + \boldsymbol{\epsilon}_{n \times 1}
+\boldsymbol{Y}_{n \times 1} = \boldsymbol{X}_{n \times p}\boldsymbol{\beta}_{p \times 1} + \epsilon_{n \times 1}
 $$
-通常矩阵$\boldsymbol{X}$的第一列元素都是$1$，$\boldsymbol{X}$也被称为设计矩阵；$\boldsymbol{\epsilon}\sim(\boldsymbol{0},\Sigma)$，其中$\Sigma$通常取$\sigma^2\mathbf{I}_n$。
+通常矩阵$\boldsymbol{X}$的第一列元素都是$1$，$\boldsymbol{X}$也被称为设计矩阵；$\epsilon\sim(\boldsymbol{0},\Sigma)$，其中$\Sigma$通常取$\sigma^2\mathbf{I}_n$。
 # 参数估计与分布理论
 ## 最小二乘估计
 考虑下述线性模型：$Y=\boldsymbol{x}^\top\boldsymbol{\beta}+\epsilon$，其中$\boldsymbol{x}$为确定性变量（可能包含截距项$1$），而$Y$的分布由$\boldsymbol{x}$，不确定系数$\boldsymbol{\beta}$和随机误差$\epsilon\sim(\boldsymbol{0},\sigma^2\mathbf{I}_n)$确定（不一定正态），即
@@ -435,7 +435,7 @@ $$
     $$    
     最后得到的方程$\boldsymbol{X}^\top\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}} = \boldsymbol{X}^\top \boldsymbol{Y}$称作线性模型最小二乘估计的正规方程。
     + 如果$\boldsymbol{X}$列满秩（$\boldsymbol{X}^\top\boldsymbol{X}$可逆），那么可直接得到$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$。
-    + 我们也可以从几何角度理解最小二乘估计：实际上，$hat{\boldsymbol{\beta}}_{\text{LS}}$就是$\boldsymbol{Y}$在$\mathcal{M}(\boldsymbol{X})$空间上的正交投影，即
+    + 我们也可以从几何角度理解最小二乘估计：实际上，$\hat{\boldsymbol{\beta}}_{\text{LS}}$就是$\boldsymbol{Y}$在$\mathcal{M}(\boldsymbol{X})$空间上的正交投影，即
         $$
         \boldsymbol{Y} - \boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}} \perp \mathcal{M}(\boldsymbol{X}) \Longleftrightarrow \boldsymbol{X}^\top \left( \boldsymbol{Y} - \boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}} \right) = \boldsymbol{0} \Longleftrightarrow \boldsymbol{X}^\top \boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}} = \boldsymbol{X}^\top \boldsymbol{Y}.
         $$
@@ -509,14 +509,14 @@ $$
 \hat{Y}_n
 \end{pmatrix}$
 3. 残差向量$\boldsymbol{NY}=\boldsymbol{Y}-\boldsymbol{PY}\triangleq\hat{\boldsymbol{e}}$与残差平方和$\boldsymbol{Y}^\top\boldsymbol{NY}\triangleq\hat{\boldsymbol{e}}^\top\hat{\boldsymbol{e}}$【即RSS】
-    + 这里定义了RSS，相应地也可以定义TSS（总平方和）和ESS（解释平方和）：$\text{TSS}=\boldsymbol{Y}^\top\boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{Y},\text{ESS}=\boldsymbol{Y}^\top(\boldsymbol{N}_{\mathbf{1}_n}-\boldsymbol{N})\boldsymbol{Y}$，其中$\boldsymbol{N}_{\mathbf{1}_n}=\mathbf{I}_n-\dfrac{1}{n}\mathbf{I}_n\mathbf{I}_n^\top$。那么便有经典等式$\text{TSS}=\text{RSS}+\text{ESS}$。又由Cochran定理（略）可以证明
+    + 这里定义了RSS，相应地也可以定义TSS（总平方和）和ESS（解释平方和）：$\text{TSS}=\boldsymbol{Y}^\top\boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{Y},\text{ESS}=\boldsymbol{Y}^\top(\boldsymbol{N}_{\mathbf{1}_n}-\boldsymbol{N})\boldsymbol{Y}$，其中$\boldsymbol{N}_{\mathbf{1}_n}=\mathbf{I}_n-\dfrac{1}{n}\mathbf{1}_n\mathbf{1}_n^\top$。那么便有经典等式$\text{TSS}=\text{RSS}+\text{ESS}$。又由Cochran定理（略）可以证明RSS与ESS相互独立。
 ### 线性估计与BLUE
 + 线性估计：对$\boldsymbol{\beta}$的任意线性函数$A\boldsymbol{\beta}$，其线性估计为$\boldsymbol{QY}+\boldsymbol{c}$（$\boldsymbol{Q},\boldsymbol{c}$为相容矩阵/向量）
 + 最优线性无偏估计（BLUE）：上述（无偏）线性估计中方差最小的估计。
     + BLUE与UMVUE类似，主要区别在于估计量的范围。
-+ 最小二乘与BLUE的关系：设$\boldsymbol{Y} = \boldsymbol{X\beta} + \boldsymbol{\epsilon}$，$\boldsymbol{\epsilon} \sim (0, \sigma^2 \mathbf{I}_n)$，且$\boldsymbol{P} = \boldsymbol{X}(\boldsymbol{X}^\top \boldsymbol{X})^- \boldsymbol{X}$。则：
-    1. $E(P\boldsymbol{Y}) = \boldsymbol{X\beta}$且$\mathrm{Var}(\boldsymbol{P}\boldsymbol{Y}) = \sigma^2 \boldsymbol{P}$。特别地，如果$\boldsymbol{X}$满列秩，则$\mathrm{Var}(\hat{\boldsymbol{\beta}}_{LS}) = \sigma^2(\boldsymbol{X}^\top \boldsymbol{X})^{-1}$。【本质是有效数据点越多，估计方差越小】
-    2. 对于任意矩阵$A$，$A\boldsymbol{X}\hat{\boldsymbol{\beta}}_{LS}$是$A\boldsymbol{X\beta}$的 BLUE。特别地，如果$\boldsymbol{X}$满列秩，那么$A\hat{\beta}_{LS}$是$A\beta$的 BLUE。【可看作高斯-马尔科夫定理的一般形式】
++ 最小二乘与BLUE的关系：设$\boldsymbol{Y} = \boldsymbol{X\beta} + \epsilon$，$\epsilon \sim (0, \sigma^2 \mathbf{I}_n)$，且$\boldsymbol{P} = \boldsymbol{X}(\boldsymbol{X}^\top \boldsymbol{X})^- \boldsymbol{X}$。则：
+    1. $\mathbb{E}(P\boldsymbol{Y}) = \boldsymbol{X\beta}$且$\mathrm{Var}(\boldsymbol{P}\boldsymbol{Y}) = \sigma^2 \boldsymbol{P}$。特别地，如果$\boldsymbol{X}$满列秩，则$\mathrm{Var}(\hat{\boldsymbol{\beta}}_{LS}) = \sigma^2(\boldsymbol{X}^\top \boldsymbol{X})^{-1}$。【本质是有效数据点越多，估计方差越小】
+    2. 对于任意矩阵$A$，$A\boldsymbol{X}\hat{\boldsymbol{\beta}}_{LS}$是$A\boldsymbol{X\beta}$的 BLUE。特别地，如果$\boldsymbol{X}$满列秩，那么$A\hat{\boldsymbol{\beta}}_{LS}$是$A\boldsymbol{\beta}$的 BLUE。【可看作高斯-马尔科夫定理的一般形式】
     3. $S^2 = \dfrac{1}{n - r(\boldsymbol{X})} \boldsymbol{Y}^\top \boldsymbol{NY}$是$\sigma^2$的无偏估计；也记作$\hat{\sigma}^2_{LS} = S^2 = \dfrac{1}{n - r(\boldsymbol{X})} \boldsymbol{Y}^\top\boldsymbol{NY}=\dfrac{\hat{\boldsymbol{e}}^\top\hat{\boldsymbol{e}}}{n - r(\boldsymbol{X})}$。
         + 当然，统计软件（如R语言）在进行线性回归时实际的输出往往是残差标准误，即$\text{RSE}=S=\sqrt{S^2}$；而更常用的则是均方误差$\text{RMSE}=\sqrt{\text{RSS}/n}$。
         + 可以证明，对于满足$\mu_4=3\sigma^4$（类似正态）或者$\boldsymbol{P}$对角元素相同的样本，上述$S^2$是$\sigma^2$的非负二次无偏估计中唯一的最小方差估计，其方差为
@@ -575,7 +575,7 @@ $$
 4. $\displaystyle\frac{\text{RSS}}{\sigma^2} = \frac{[n-\text{rank}(\boldsymbol{X})]S^2}{\sigma^2} \sim \chi^2_{n-\text{rank}(\boldsymbol{X})}$。
 5. $\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}}$是$\boldsymbol{X}\boldsymbol{\beta}$的MLE，且$\sigma^2$的MLE是$\dfrac{\text{RSS}}{n}$而不是$\dfrac{\text{RSS}}{n-\text{rank}(\boldsymbol{X})}$；若$\boldsymbol{X}$为列满秩，则$\hat{\boldsymbol{\beta}}_{\text{LS}}$是$\boldsymbol{\beta}$的MLE。
 5. $\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}}$不仅是$\boldsymbol{X}\boldsymbol{\beta}$的UMVUE，而且是其有效估计；$S^2$不仅是$\sigma^2$的UMVUE，而且是其渐近有效估计。若$\boldsymbol{X}$为列满秩，则$\hat{\boldsymbol{\beta}}_{\text{LS}}$是$\boldsymbol{\beta}$的UMVUE和有效估计。
-    + 实际上，$\boldsymbol{\beta}$的Fisher信息矩阵$\mathcal{F}_n(\boldsymbol{\beta})=\dfrac{1}{\sigma^2}\boldsymbol{X}^\top\boldsymbol{X}$，因此$\boldsymbol{X}$列满秩时$\hat{\boldsymbol{\beta}_{\text{LS}}}$方差恰好达到C-R下界。
+    + 实际上，$\boldsymbol{\beta}$的Fisher信息矩阵$\mathcal{F}_n(\boldsymbol{\beta})=\dfrac{1}{\sigma^2}\boldsymbol{X}^\top\boldsymbol{X}$，因此$\boldsymbol{X}$列满秩时$\hat{\boldsymbol{\beta}}_{\text{LS}}$方差恰好达到C-R下界。
 
 ### 渐近性质
 这里我们暂时用$\boldsymbol{X}_n,\boldsymbol{Y}_n,\epsilon_n$和$\hat{\boldsymbol{\beta}}_n$表示$\boldsymbol{X},\boldsymbol{Y},\epsilon$和$\hat{\boldsymbol{\beta}}_{\text{LS}}$，以表述当$n\to\infty$时的渐近性质（这里假设$\boldsymbol{X}_n$列满秩，这样$\hat{\boldsymbol{\beta}}_n$就可以唯一表示）。注意到
@@ -597,7 +597,7 @@ $$
     $$
     > 当然，在一定的条件下（允许$\boldsymbol{X}$随机且允许异方差），可以得到$\hat{\boldsymbol{\beta}}_n\xrightarrow{a.s.}\boldsymbol{\beta}$。具体可见[White 论文](https://www.jstor.org/stable/1912934)。
 + 然后我们再给出渐近正态性：若下述（充分）条件
-    1. Feller 条件：$\max_{1\leq i\leq n}\|\tilde{p}_{ni}\|^2\to 0$
+    1. Feller 条件：$\displaystyle\max_{1\leq i\leq n}\|\tilde{p}_{ni}\|^2\to 0$
     2. Lyapunov 条件：$\displaystyle\sum_{i=1}^n\|\tilde{p}_{ni}\|^{2+\delta}\to 0,\delta>0$
 
     中的任意一个满足，那么就有
@@ -607,22 +607,22 @@ $$
 ## 线性约束下的最小二乘估计
 有时我们在进行估计时需要对参数引入先验知识，此时便得到带约束的最小二乘估计。为方便讨论，这里只考虑线性约束。
 > 实际上，带线性约束的最小二乘估计也是后续假设检验、变量选择与模型诊断的重要基础。
-+ 模型与约束的形式化：$\boldsymbol{Y}=\boldsymbol{X\beta}+\epsilon,\ \text{s.t. } A\boldsymbol{\beta}=c$，其中假定$A$行满秩且约束至少有一个可行解$\boldsymbol{\beta}_0$。此时最小二乘估计可以用表述为
++ 模型与约束的形式化：$\boldsymbol{Y}=\boldsymbol{X\beta}+\epsilon,\ \text{s.t. } A\boldsymbol{\beta}=\boldsymbol{c}$，其中假定$A$行满秩且约束至少有一个可行解$\boldsymbol{\beta}_0$。此时最小二乘估计可以用表述为
     $$
-    \min_{A\boldsymbol{\beta}=c}(\boldsymbol{Y}-\boldsymbol{X\beta})^\top(\boldsymbol{Y}-\boldsymbol{X\beta})\quad\Longrightarrow\quad \min_{\boldsymbol{\beta},\lambda}(\boldsymbol{Y}-\boldsymbol{X\beta})^\top(\boldsymbol{Y}-\boldsymbol{X\beta})+2\lambda^\top(A\boldsymbol{\beta}-c)
+    \min_{A\boldsymbol{\beta}=\boldsymbol{c}}(\boldsymbol{Y}-\boldsymbol{X\beta})^\top(\boldsymbol{Y}-\boldsymbol{X\beta})\quad\Longrightarrow\quad \min_{\boldsymbol{\beta},\lambda}(\boldsymbol{Y}-\boldsymbol{X\beta})^\top(\boldsymbol{Y}-\boldsymbol{X\beta})+2\lambda^\top(A\boldsymbol{\beta}-\boldsymbol{c})
     $$
     这本质是一个凸二次规划问题。当$\boldsymbol{X}$列满秩时，可以解得
     $$
-    \hat{\boldsymbol{\beta}}_R = \hat{\boldsymbol{\beta}}_{\mathrm{LS}} - (\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\left[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\right]^{-1}\left(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - c\right).
+    \hat{\boldsymbol{\beta}}_R = \hat{\boldsymbol{\beta}}_{\mathrm{LS}} - (\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\left[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\right]^{-1}\left(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}\right).
     $$
     相应地，我们也可以计算加线性约束后的残差平方和：
     $$
-    \mathrm{RSS}_{\mathrm{R}} = \mathrm{RSS}_{\mathrm{F}} + \left(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - c\right)^\top \left[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\right]^{-1} \left(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - c\right),
+    \mathrm{RSS}_{\mathrm{R}} = \mathrm{RSS}_{\mathrm{F}} + \left(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}\right)^\top \left[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\right]^{-1} \left(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}\right),
     $$
     <Collapse title="证明">
     这里我们不直接用约束极值方法推导，转而从几何投影的视角进行推导：
     + 引理：如果$\mathcal{M}(\boldsymbol{X}_1) \subset \mathcal{M}(\boldsymbol{X}_2)$，那么在$\mathcal{M}^{\perp}(\boldsymbol{X}_1) \cap \mathcal{M}(\boldsymbol{X}_2)$上的投影矩阵为$\boldsymbol{P}_{X_2} - \boldsymbol{P}_{X_1}$。【证明很显然，故略】
-    + 记$\gamma=\boldsymbol{\beta}-\boldsymbol{\beta}_0$，其中$\boldsymbol{\beta}_0$是$A\boldsymbol{\beta}=c$的一个解。那么上述约束模型可以表述为
+    + 记$\gamma=\boldsymbol{\beta}-\boldsymbol{\beta}_0$，其中$\boldsymbol{\beta}_0$是$A\boldsymbol{\beta}=\boldsymbol{c}$的一个解。那么上述约束模型可以表述为
         $$
         \tilde{\boldsymbol{Y}}=\boldsymbol{Y}-\boldsymbol{X\beta}_0=\boldsymbol{X}\gamma+\epsilon\ \text{s.t. }A\gamma=0
         $$
@@ -688,7 +688,7 @@ $$
         \end{aligned}
         $$
         </Collapse>
-    + 在约束空间$\{A\boldsymbol{\beta}=c\}$里：
+    + 在约束空间$\{A\boldsymbol{\beta}=\boldsymbol{c}\}$里：
         + $\hat{\boldsymbol{\beta}}_R$是$\boldsymbol{\beta}$的一个无偏估计；
         + $\mathbb{E}[\text{RSS}_R]=[n-\text{rank}(\boldsymbol{X})+\text{rank}(A)]\sigma^2$，因此$\hat{\sigma}_R^2=\dfrac{\text{RSS}_R}{n-\text{rank}(\boldsymbol{X})+\text{rank}(A)}$是$\sigma^2$的一个无偏估计；
         + 当满足前面随机向量二次型方差条件且$\nu_4=3\sigma^4$时，有
@@ -715,13 +715,13 @@ $$
     而反过来，带线性约束的线性模型也可以表示成类似$F$到$R$的形式：
     $$
     \begin{aligned}
-    A\boldsymbol{\beta}=c\iff A\boldsymbol{\eta}=0,\boldsymbol{\eta}=\boldsymbol{\beta}-\boldsymbol{\beta}_0\iff\boldsymbol{\gamma} = \begin{pmatrix} \boldsymbol{\gamma}_1 \\ \boldsymbol{\gamma}_2 \end{pmatrix} = \begin{pmatrix} \tilde{A} \\ A \end{pmatrix} \boldsymbol{\eta},\boldsymbol{\gamma}_2=0.
+    A\boldsymbol{\beta}=\boldsymbol{c}\iff A\boldsymbol{\eta}=0,\boldsymbol{\eta}=\boldsymbol{\beta}-\boldsymbol{\beta}_0\iff\boldsymbol{\gamma} = \begin{pmatrix} \boldsymbol{\gamma}_1 \\ \boldsymbol{\gamma}_2 \end{pmatrix} = \begin{pmatrix} \tilde{A} \\ A \end{pmatrix} \boldsymbol{\eta},\boldsymbol{\gamma}_2=0.
     \end{aligned}
     $$
     设$\boldsymbol{\beta}$维数为$p$，$A$的秩为$k$，则$\tilde{A}$为$(p-k)\times k$维矩阵，且$\begin{pmatrix} \tilde{A} \\ A \end{pmatrix}$满秩。
 + 关于参数估计与残差平方和的计算，有下述定理：设$\begin{pmatrix}\boldsymbol{X}&\boldsymbol{Z}\end{pmatrix}$列满秩，则
     1. $\hat{\boldsymbol{\beta}}_F = \hat{\boldsymbol{\beta}}_R - (\boldsymbol{X}^\top \boldsymbol{X})^{-1}\boldsymbol{X}^\top \boldsymbol{Z}\hat{\boldsymbol{\gamma}}_{LS} , \quad \hat{\boldsymbol{\gamma}}_{LS} = (\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z})^{-1}\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}$；
-    2. $\text{RSS}_F = \text{RSS}_X - \hat{\boldsymbol{\gamma}}^\top _{LS}\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z}\hat{\boldsymbol{\gamma}}_{LS} = \text{RSS}_X - \boldsymbol{Y}^\top \boldsymbol{N}_{\boldsymbol{X}\boldsymbol{Z}}(\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z})^{-1}\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}$；
+    2. $\text{RSS}_F = \text{RSS}_X - \hat{\boldsymbol{\gamma}}^\top _{LS}\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z}\hat{\boldsymbol{\gamma}}_{LS} = \text{RSS}_X - \boldsymbol{Y}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z}(\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z})^{-1}\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}$；
     3. $\text{Var} \begin{pmatrix} \hat{\boldsymbol{\beta}}_F \\ \hat{\boldsymbol{\gamma}}_{LS} \end{pmatrix} = \sigma^2 \begin{pmatrix} (\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{Z}}\boldsymbol{X})^{-1} & -(\boldsymbol{X}^\top \boldsymbol{X})^{-1}\boldsymbol{X}^\top \boldsymbol{Z}(\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z})^{-1} \\ -(\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z})^{-1}\boldsymbol{Z}^\top \boldsymbol{X}(\boldsymbol{X}^\top \boldsymbol{X})^{-1} & (\boldsymbol{Z}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Z})^{-1} \end{pmatrix}$。
 
     实际上，这个定理也被称为Frisch-Waugh-Lovell定理（FWL定理），在计量经济学中有重要作用。
@@ -733,10 +733,11 @@ $$
     $$
     以及
     $$
-    \hat{\beta}_{-K} = \left(\boldsymbol{X}_{-K}^\top \boldsymbol{X}_{-K}\right)^{-1} \boldsymbol{X}_{-K}^\top \left[\mathbf{I}_n - \frac{\boldsymbol{X}_{(K)}^\top \boldsymbol{N}_{X_{-K}} \boldsymbol{X}_{(K)}}{\boldsymbol{X}_{(K)}^\top \boldsymbol{N}_{X_{-K}} \boldsymbol{X}_{(K)}}\right] \boldsymbol{Y}
+    \hat{\boldsymbol{\beta}}_{-K} = \left(\boldsymbol{X}_{-K}^\top \boldsymbol{X}_{-K}\right)^{-1} \boldsymbol{X}_{-K}^\top \left[\mathbf{I}_n - \frac{\boldsymbol{X}_{(K)}\boldsymbol{X}_{(K)}^\top \boldsymbol{N}_{X_{-K}} }{\boldsymbol{X}_{(K)}^\top \boldsymbol{N}_{X_{-K}} \boldsymbol{X}_{(K)}}\right] \boldsymbol{Y}
     $$
     这给出了一种无需计算逆矩阵$(\boldsymbol{X}^\top\boldsymbol{X})^{-1}$即可求得$\hat{\beta}_K$的算法，它与著名的施密特正交化过程相吻合，由此我们不仅可以得到$\hat{\beta}_K$，还可以得到残差。
     + 注意到$\boldsymbol{N}_{X_{-K}}\boldsymbol{X}_{(K)}$和$\boldsymbol{N}_{X_{-K}}\boldsymbol{Y}$分别表示$\boldsymbol{X}_{(K)}$和$\boldsymbol{Y}$对$\boldsymbol{X}_{-K}$回归后的残差，这可以理解为经过除$\boldsymbol{X}_{(K)}$之外的其他自变量调整后的变量。记$\tilde{\boldsymbol{x}}_{(K)}=\boldsymbol{N}_{X_{-K}}\boldsymbol{X}_{(K)}=(\tilde{x}_{1K},\tilde{x}_{2K},\ldots,\tilde{x}_{nK})^\top$和$\tilde{\boldsymbol{Y}}=\boldsymbol{N}_{X_{-K}}\boldsymbol{Y}=(\tilde{Y}_{1K},\tilde{Y}_{2K},\ldots,\tilde{Y}_{nK})$。则有
         $$
         \hat{\beta}_K = \frac{\sum_{i=1}^n \tilde{x}_{iK}\tilde{Y}_{iK}}{\sum_{i=1}^n \tilde{x}_{iK}^2} = \frac{\sum_{i=1}^n \tilde{x}_{iK}^2 \frac{\tilde{Y}_{iK}}{\tilde{x}_{ip}}}{\sum_{i=1}^n \tilde{x}_{iK}^2}.
         $$
+### 中心化与缩放

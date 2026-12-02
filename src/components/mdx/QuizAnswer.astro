@@ -1,3 +1,36 @@
-<div class="quiz-answer">
+---
+type QuizAnswerColor =
+  | "default"
+  | "primary"
+  | "info"
+  | "success"
+  | "warning"
+  | "danger"
+  | "blue"
+  | "purple"
+  | "red"
+  | "orange"
+  | "yellow"
+  | "green"
+  | "aqua"
+  | "grey";
+
+interface Props {
+  title?: string;
+  color?: QuizAnswerColor;
+  open?: boolean;
+  style?: string;
+}
+
+const { title, color, open = false, style }: Props = Astro.props;
+---
+
+<div
+  class="quiz-answer"
+  data-title={title}
+  data-color={color}
+  data-open={open ? "true" : undefined}
+  style={style}
+>
   <slot />
 </div>

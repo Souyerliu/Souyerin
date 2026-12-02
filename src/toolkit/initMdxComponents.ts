@@ -3,7 +3,7 @@ import { langBadgeColor } from "./langBadge";
 const QUIZ_DATA_BOUND_KEY = "quizBound";
 const TABS_DATA_BOUND_KEY = "tabsBound";
 
-type QuizType = "true" | "false" | "single" | "multi" | "fill";
+type QuizType = "true" | "false" | "single" | "multi" | "fill" | "short";
 type QuizItem = HTMLElement;
 type TabsRoot = HTMLElement;
 type TabItem = HTMLElement;
@@ -11,7 +11,7 @@ type TabItem = HTMLElement;
 let mdxInitBound = false;
 
 const isValidQuizType = (v: string): v is QuizType =>
-  ["true", "false", "single", "multi", "fill"].includes(v);
+  ["true", "false", "single", "multi", "fill", "short"].includes(v);
 
 const getQuizTypeLabel = (quizType: QuizType) => {
   switch (quizType) {
@@ -22,10 +22,45 @@ const getQuizTypeLabel = (quizType: QuizType) => {
       return "多选题";
     case "fill":
       return "填空题";
+    case "short":
+      return "简答题";
     case "single":
     default:
       return "单选题";
   }
+};
+
+const initShortQuizAnswers = (quizItem: QuizItem) => {
+  const answers = quizItem.querySelectorAll<HTMLElement>(":scope .quiz-answer");
+  answers.forEach((answer) => {
+    const details = document.createElement("details");
+    details.className = "mdx-collapse quiz-short-answer";
+
+    const color = answer.dataset.color?.trim();
+    if (color) {
+      details.dataset.color = color;
+    }
+
+    const inlineStyle = answer.getAttribute("style");
+    if (inlineStyle) {
+      details.setAttribute("style", inlineStyle);
+    }
+
+    if (answer.dataset.open === "true") {
+      details.open = true;
+    }
+
+    const summary = document.createElement("summary");
+    summary.className = "mdx-collapse__summary";
+    summary.textContent = answer.dataset.title?.trim() || "点击查看答案";
+
+    const content = document.createElement("div");
+    content.className = "mdx-collapse__content";
+    content.append(...Array.from(answer.childNodes));
+
+    details.append(summary, content);
+    answer.replaceWith(details);
+  });
 };
 
 const revealAnswer = (quizItem: QuizItem) => {
@@ -184,6 +219,10 @@ const bindQuizItem = (quizItem: QuizItem) => {
     });
   }
 
+  if (quizType === "short") {
+    initShortQuizAnswers(quizItem);
+  }
+
   quizItem.dataset[QUIZ_DATA_BOUND_KEY] = "true";
 };
 
@@ -308,7 +347,7 @@ const initAllTabs = () => {
   });
 };
 
-const initMdxComponents = () => {
+export const initMdxComponents = () => {
   initQuiz();
   initAllTabs();
 };

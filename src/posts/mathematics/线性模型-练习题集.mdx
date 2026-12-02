@@ -16,14 +16,14 @@ cover: ./线性模型-练习题集/lm.png
 > 特注 For Mid-term 复习：由于考试重点主要在第四章前半部分，因此前三章的习题会少收录一些，主要记录第四章习题。
 # 预备知识
 <div class="quiz-group">
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$A,B,C,D$分别为合适维度的分块矩阵，且$A,C$和$C-DA^{-1}B$均可逆。证明$A-BC^{-1}D$也可逆且
       $$
       (A - BC^{-1}D)^{-1} = A^{-1} + A^{-1}B(C - DA^{-1}B)^{-1}DA^{-1}.
       $$
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         证明：记$X=A-BC^{-1}D,S=C-DA^{-1}B,R=A^{-1}+A^{-1}B S^{-1}D A^{-1}$，那么上述命题可以转化为证明$XR=RX=I$。
@@ -64,13 +64,13 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       对任意矩阵$X\in\R^{n\times p}$，证明：
       1. $X(X^\top X)^-X^\top$与$(X^\top X)^-$的选取无关；
       2. $X(X^\top X)^-X^\top$是$\R^n$到$\mathcal{M}(X)$上的投影矩阵。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         证明：实际上只需要证明$P=X(X^\top X)^-X^\top$是$\R^n$到$\mathcal{M}(X)$的正交投影矩阵即可。由正交投影的唯一性即可得与广义逆选取无关。
@@ -101,14 +101,14 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$X\in\R^{n\times p}$可以分块表示为$X=\begin{pmatrix}X_1&X_2\end{pmatrix}$，证明：
       $$
       X(X^\top X)^-X^\top X_1=X_1,\quad X(X^\top X)^-X^\top X_2=X_2.
       $$
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         证明：这实际上就是上一道题证明里中间结果的一个推论。由上题推导可得$X(X^\top X)^-X^\top X=X$，因此
@@ -123,11 +123,11 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$A$和$B$为半正定矩阵，且$A\preceq B$（按Loewner序），证明：$AB^-A\preceq A$，且$AB^-A$的取值与$B^-$的选择无关。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         证明：对$B$的任意广义逆$B^-$，其满足$BB^-B=B$。另记$B^+$为$B$的M-P逆。
@@ -170,12 +170,12 @@ cover: ./线性模型-练习题集/lm.png
     </div>
 
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$\boldsymbol{X}$是一个随机向量，证明：$\boldsymbol{X}$非奇异当且仅当不存在确定性向量$\boldsymbol{a}\neq\mathbf{0}$和$\boldsymbol{b}$使得$\boldsymbol{a}^\top\boldsymbol{X}=\boldsymbol{b}$几乎必然成立。
       > 补充定义：$\boldsymbol{X}$非奇异是指其协方差矩阵非奇异（属于正定矩阵）。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         必要性（用反证法证明）：假设存在确定性向量$\boldsymbol{a}\neq\mathbf{0}$和$\boldsymbol{b}$使得$\boldsymbol{a}^\top\boldsymbol{X}=\boldsymbol{b},\ \text{a.s.}$，那么有$0=\mathrm{Var}(b)=\mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X})=\boldsymbol{a}^\top\Sigma\boldsymbol{a}$。而如果$\boldsymbol{X}$非奇异，那么$\Sigma$为正定矩阵，产生矛盾，故假设不成立。
@@ -187,7 +187,7 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$X_1,\cdots,X_n\stackrel{i.i.d}{\sim}N(\mu,\sigma^2)$，记
       $$
@@ -195,7 +195,7 @@ cover: ./线性模型-练习题集/lm.png
       $$
       计算$\mathrm{Var}(Q)$并说明随着$n\to\infty$，$Q$相对$S^2$的效率趋向$\dfrac{2}{3}$。【这里的效率指估计量的方差比】
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         $$
@@ -238,7 +238,7 @@ cover: ./线性模型-练习题集/lm.png
     </div>
 
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$X$为实值随机变量，$\mathbb{E}X=0$，且$a\le X\le b,\ \text{a.s.}$，其中$a<0<b$。记$M_X(t)=\mathbb{E}\left(e^{tX}\right)$。
 
@@ -252,7 +252,7 @@ cover: ./线性模型-练习题集/lm.png
           $$
 
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         1. 证明：记$\psi(\lambda)=\log M_X(\lambda)=\log\mathbb{E}\left(e^{\lambda X}\right)$。因$X$有界，$M_X(\lambda)<\infty$对一切$\lambda\in\mathbb{R}$成立，$\psi$在$\mathbb{R}$上光滑，且$\psi(0)=\log 1=0$。
@@ -303,11 +303,11 @@ cover: ./线性模型-练习题集/lm.png
 
 # 多元正态分布
 <div class="quiz-group">
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设 $Y_1,Y_2,\ldots,Y_n$ 是来自 $N(\mu,\sigma^2)$ 的独立同分布随机样本，证明$\overline{Y}$与$\displaystyle\sum_{i=1}^{n-1}(Y_i-Y_{i+1})^2$相互独立。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         证明：记$W_i=Y_i-Y_{i+1},i=1,\cdots,n-1$，则因为$\displaystyle\overline{Y}=\frac{1}{n}\sum_{i=1}^nY_i$与$W_i$都是$(Y_1,\cdots,Y_n)$的线性函数，而$(Y_1,\cdots,Y_n)$服从多元正态分布，因此$(\overline{Y},W_1,\cdots,W_{n-1})$服从多元正态分布。又因为
@@ -322,7 +322,7 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$\boldsymbol{Y}\sim N_n(\boldsymbol{0},\mathbf{I}_n)$，且$\boldsymbol{A}$为对称矩阵。
 
@@ -330,7 +330,7 @@ cover: ./线性模型-练习题集/lm.png
       2. 若$\boldsymbol{A}$是秩为$r$的幂等矩阵，证明其矩母函数为$(1-2t)^{-r/2}$。
       3. 求$\boldsymbol{Y}\sim N_n(\boldsymbol{0},\boldsymbol{\Sigma})$的矩母函数。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         1. 证明：因为$\boldsymbol{A}$为实对称矩阵，因此存在正交矩阵$\boldsymbol{P}$使得$\boldsymbol{P}^\top\boldsymbol{AP}=\boldsymbol{\Lambda}=\operatorname{diag}(\lambda_1,\cdots,\lambda_n)$（即矩阵谱分解）。  
@@ -371,11 +371,11 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$\boldsymbol{Y}\sim N_n(\boldsymbol{\mu},\boldsymbol{\Sigma})$，$\boldsymbol{\Sigma}$为半正定矩阵，证明：$(\boldsymbol{Y}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^-(\boldsymbol{Y}-\boldsymbol{\mu})\sim\chi^2_r$，其中$r=\text{rank}(\boldsymbol{\Sigma})$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         证明：因为$\boldsymbol{\Sigma}$为半正定矩阵，且$\text{rank}(\boldsymbol{\Sigma})=r$，所以可以进行分解：$\boldsymbol{\Sigma}=\boldsymbol{BB}^\top$，其中$\boldsymbol{B}\in\R^{n\times r}$且列满秩。  
@@ -403,14 +403,14 @@ cover: ./线性模型-练习题集/lm.png
 
 # 线性模型大观
 <div class="quiz-group">
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$(\boldsymbol{x}^\top,Y)^\top$是一个密度函数为$d(\boldsymbol{x}^\top,y)$的$p+1$维随机向量。
       1. 证明：对某个给定函数$f$，有$\mathbf{E}(Y|\boldsymbol{x})=f(\boldsymbol{x})$，当且仅当$Y$关于$\boldsymbol{x}$的条件密度函数具有形式$h(y-f(\boldsymbol{x});\boldsymbol{x})$，其中对任意固定的$\boldsymbol{x}$，$h(\cdot;\boldsymbol{x})$是某个均值为零的密度函数。
       2. 给出使$f$为线性函数的条件。
       3. 给出使$Y$关于$\boldsymbol{x}$的条件方差为常数的条件。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         记边缘概率密度函数$\displaystyle d_{\boldsymbol{x}}(\boldsymbol{x})=\int_{-\infty}^\infty d(\boldsymbol{x}^\top,y)\mathrm{d}y$，条件概率密度函数$g(y|\boldsymbol{x})=\dfrac{d(\boldsymbol{x}^\top,y)}{d_{\boldsymbol{x}}(\boldsymbol{x})}$。【默认条件期望存在】
@@ -475,11 +475,11 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       考虑总体层面的线性回归模型$Y=\boldsymbol{x}^\top\boldsymbol{\beta}+\epsilon$，其中$\boldsymbol{x}^\top=(x_1,x_2,\dots,x_p)^\top$是一个与误差项$\epsilon$不相关的随机向量。请举例说明：$\beta_i\neq 0$且$\mathrm{Var}(x_i)\neq 0$并不必然推出$\mathrm{Cov}(Y,x_i)\neq 0$，反之亦然。这一论断有何启示？
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         因为$\mathrm{Cov}(x_i,\epsilon)=0$，所以
@@ -503,13 +503,13 @@ cover: ./线性模型-练习题集/lm.png
 </div>
 # 参数估计与分布理论
 <div class="quiz-group">
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       【低效设计】考虑简单线性回归模型$Y_i=\beta_0+x_i\beta_1+\epsilon,i=1,\cdots,n$，其中$x_i$为标量，且$i\geq m$时都取值$x_m$。
       1. 讨论$n\to\infty$时$\mathrm{Var}(\hat{\beta}_0^{\text{LS}}),\mathrm{Var}(\hat{\beta}_1^{\text{LS}})$和$\mathrm{Var}(\hat{\beta}_0^{\text{LS}}+x_m\hat{\beta}_1^{\text{LS}})$的极限；
       2. 给出$\displaystyle\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_0^{\text{LS}})=\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_1^{\text{LS}})=0$的条件，并解释其原理。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         1. 记$\displaystyle S_{xx}=\sum_{i=1}^n(x_i-\overline{x})^2,S_{xy}=\sum_{i=1}^n(x_i-\overline{x})(Y_i-\overline{Y})$，则
@@ -551,7 +551,7 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       考虑线性回归模型
       $$
@@ -565,7 +565,7 @@ cover: ./线性模型-练习题集/lm.png
       2. 若$\epsilon$服从正态分布，则$\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2$与$\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$相互独立；
       3. $\dfrac{\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}_R\|^2}{\sigma^2}\sim\chi^2(\text{rank}(A))$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         1. 证明：线性回归的约束最小二乘法得到的参数估计为
@@ -620,14 +620,14 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$\boldsymbol{X}=(\mathbf{1}_n,\tilde{\boldsymbol{X}}_{n\times(p-1)})$，证明：
       $$
       \boldsymbol{P}_{\boldsymbol{X}} = \boldsymbol{P}_{\mathbf{1}_n} + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}} ,\quad \boldsymbol{N}_{\boldsymbol{X}} = \boldsymbol{N}_{\mathbf{1}_n} - \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}.
       $$
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         证明：记矩阵$\boldsymbol{A}= \boldsymbol{P}_{\mathbf{1}_n} + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}} $，下面我们证明$\boldsymbol{A}$为对称幂等矩阵，且$\mathcal{M}(\boldsymbol{A})=\mathcal{M}(\boldsymbol{X})$（这样由正交子空间唯一性可得$\boldsymbol{A}=\boldsymbol{P_X}$）：
@@ -672,7 +672,7 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       考虑包含截距项的多元线性回归模型：
       $$
@@ -688,7 +688,7 @@ cover: ./线性模型-练习题集/lm.png
       6. （Gauss-Markov 定理）：对任意常数矩阵$A \in \mathbb{R}^{q \times p}$，证明$A\hat{\boldsymbol{\beta}}_{\text{LS}}$是$A\boldsymbol{\beta}$的最佳线性无偏估计量（BLUE）。
       
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看1~3答案</summary>
         <div class="mdx-collapse__content">
         证明：
@@ -723,7 +723,7 @@ cover: ./线性模型-练习题集/lm.png
             $$
         </div>
       </details>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看4~6答案</summary>
         <div class="mdx-collapse__content">
         （4）由于模型包含截距项，全$1$向量$\mathbf{1}_n$是$\boldsymbol{X}$的一列（位于$\boldsymbol{X}$的列空间中），因此$\boldsymbol{P}_{\boldsymbol{X}}\mathbf{1}_n=\mathbf{1}_n$，进而$\boldsymbol{N}_{\boldsymbol{X}}\mathbf{1}_n=(\mathbf{I}_n-\boldsymbol{P}_{\boldsymbol{X}})\mathbf{1}_n=0$。于是：
@@ -746,7 +746,7 @@ cover: ./线性模型-练习题集/lm.png
             $$
             \begin{aligned}
             \mathbb{E}(e^\top e) &= \mathbb{E}(\epsilon^\top \boldsymbol{N}_{\boldsymbol{X}}\epsilon)=\mathbb{E}\big[\mathrm{tr}(\epsilon^\top \boldsymbol{N}_{\boldsymbol{X}}\epsilon)\big] \\
-            &= E\big[\mathrm{tr}(\boldsymbol{N}_{\boldsymbol{X}}\epsilon\epsilon^\top)\big]=\mathrm{tr}\big[\boldsymbol{N}_{\boldsymbol{X}}\mathbb{E}(\epsilon\epsilon^\top)\big] \\
+            &= \mathbb{E}\big[\mathrm{tr}(\boldsymbol{N}_{\boldsymbol{X}}\epsilon\epsilon^\top)\big]=\mathrm{tr}\big[\boldsymbol{N}_{\boldsymbol{X}}\mathbb{E}(\epsilon\epsilon^\top)\big] \\
             &= \sigma^2\mathrm{tr}(\boldsymbol{N}_{\boldsymbol{X}})
             \end{aligned}
             $$
@@ -793,7 +793,7 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       在上一题的模型设定下，进一步假设随机误差项服从多元正态分布：$\epsilon \sim N(0, \sigma^2 \mathbf{I}_n)$。请证明或推导以下结论：
       1. 推导$\hat{\boldsymbol{\beta}}_{\text{LS}}$的精确分布，并证明此时$\hat{\boldsymbol{\beta}}_{\text{LS}}$也是$\boldsymbol{\beta}$的UMVUE；
@@ -809,27 +809,27 @@ cover: ./线性模型-练习题集/lm.png
           \frac{(\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{\beta})^\top (\mathbf{X}^\top \mathbf{X}) (\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{\beta}) / p}{e^\top e / (n - p)} \sim F(p, n - p)
           $$
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看1~3答案</summary>
         <div class="mdx-collapse__content">
-        （1）$\hat{\boldsymbol{\beta}}$的精确分布：在多元正态假设下，$\boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\beta}+\epsilon\sim N(\boldsymbol{X}\boldsymbol{\beta},\sigma^2 \mathbf{I}_n)$。因为$\hat{\boldsymbol{\beta}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$是$\boldsymbol{Y}$的线性变换，所以$\hat{\boldsymbol{\beta}}$仍服从多元正态分布。结合上一题求得的均值与协方差矩阵，有：
+        （1）$\hat{\boldsymbol{\beta}}_{\text{LS}}$的精确分布：在多元正态假设下，$\boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\beta}+\epsilon\sim N(\boldsymbol{X}\boldsymbol{\beta},\sigma^2 \mathbf{I}_n)$。因为$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$是$\boldsymbol{Y}$的线性变换，所以$\hat{\boldsymbol{\beta}}_{\text{LS}}$仍服从多元正态分布。结合上一题求得的均值与协方差矩阵，有：
             $$
-            \hat{\boldsymbol{\beta}}\sim N\big(\boldsymbol{\beta},\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\big)
+            \hat{\boldsymbol{\beta}}_{\text{LS}}\sim N\big(\boldsymbol{\beta},\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\big)
             $$
-            另一方面，由于$\hat{\boldsymbol{\beta}}$的方差达到了C-R下界（推导留给读者），因此此时其也是$\boldsymbol{\beta}$的UMVUE。
+            另一方面，由于$\hat{\boldsymbol{\beta}}_{\text{LS}}$的方差达到了C-R下界（推导留给读者），因此此时其也是$\boldsymbol{\beta}$的UMVUE。
         （2）由于$\hat{\boldsymbol{Y}}=\boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{Y}$，$e=\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}$，二者均可表示为正态随机向量$\boldsymbol{Y}$的线性变换，因此$(\hat{\boldsymbol{Y}}^\top,e^\top)^\top$服从联合正态分布。计算二者的协方差矩阵：
             $$
             \mathrm{Cov}(e,\hat{\boldsymbol{Y}})=\boldsymbol{N}_{\boldsymbol{X}}\mathrm{Cov}(\boldsymbol{Y})\boldsymbol{P}_{\boldsymbol{X}}^\top=\sigma^2 \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{P}_{\boldsymbol{X}}=0
             $$
             联合正态分布且协方差矩阵为零，故$\hat{\boldsymbol{Y}}$与$e$相互独立。
-        （3）同理，$\hat{\boldsymbol{\beta}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$与$e=\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}$也是$\boldsymbol{Y}$的线性变换，故$(\hat{\boldsymbol{\beta}}^\top,e^\top)^\top$服从联合正态分布。计算二者的协方差矩阵：
+        （3）同理，$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$与$e=\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}$也是$\boldsymbol{Y}$的线性变换，故$(\hat{\boldsymbol{\beta}}_{\text{LS}}^\top,e^\top)^\top$服从联合正态分布。计算二者的协方差矩阵：
             $$
-            \mathrm{Cov}(\hat{\boldsymbol{\beta}},e)=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\mathrm{Cov}(\boldsymbol{Y})\boldsymbol{N}_{\boldsymbol{X}}^\top=\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{X}}=0
+            \mathrm{Cov}(\hat{\boldsymbol{\beta}}_{\text{LS}},e)=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\mathrm{Cov}(\boldsymbol{Y})\boldsymbol{N}_{\boldsymbol{X}}^\top=\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{X}}=0
             $$
-            （最后一步利用了$\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{X}}=0$）。联合正态且协方差为零，故$\hat{\boldsymbol{\beta}}$与$e$相互独立。进一步，因为$e^\top e$是$e$的可测函数，所以$\hat{\boldsymbol{\beta}}$与残差平方和$e^\top e$也相互独立。 
+            （最后一步利用了$\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{X}}=0$）。联合正态且协方差为零，故$\hat{\boldsymbol{\beta}}_{\text{LS}}$与$e$相互独立。进一步，因为$e^\top e$是$e$的可测函数，所以$\hat{\boldsymbol{\beta}}_{\text{LS}}$与残差平方和$e^\top e$也相互独立。 
         </div>
       </details>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看4~6答案</summary>
         <div class="mdx-collapse__content">
         （4） 将设计矩阵与参数按截距项和非截距项分块为$\boldsymbol{X}=(\mathbf{1}_n,\boldsymbol{X}_1)$，$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\hat{\beta}_0,\hat{\boldsymbol{\beta}}_1^\top)^\top$，其中$\hat{\boldsymbol{\beta}}_1\in\mathbb{R}^{p-1}$为非截距项估计；记样本均值$\overline{Y}=\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{Y}$。  
@@ -841,7 +841,7 @@ cover: ./线性模型-练习题集/lm.png
             &= \frac{\sigma^2}{n}e_1 = \begin{pmatrix}\dfrac{\sigma^2}{n}\\ \mathbf{0}_{p-1}\end{pmatrix}
             \end{aligned}
             $$
-            由此可知$\mathrm{Cov}(\hat{\boldsymbol{\beta}}_1,\overline{Y})=\mathbf{0}_{p-1}$。由联合正态性，协方差为零即得$\overline{Y}$（从而$\overline{\boldsymbol{Y}}=\overline{Y}\mathbf{1}_n$）与$\hat{\boldsymbol{\beta}}_1$相互独立。
+            由此可知$\mathrm{Cov}(\hat{\boldsymbol{\beta}}_1,\overline{Y})=\mathbf{0}_{p-1}$。由联合正态性，协方差为零即得$\overline{Y}$与$\hat{\boldsymbol{\beta}}_1$相互独立。
         + 法二：定义中心化矩阵$\boldsymbol{N}_{\mathbf{1}}=\mathbf{I}_n-\frac{1}{n}\mathbf{1}_n\mathbf{1}_n^\top$，易知$\boldsymbol{N}_{\mathbf{1}}$对称幂等且满足$\boldsymbol{N}_{\mathbf{1}}\mathbf{1}_n=0,\mathbf{1}_n^\top \boldsymbol{N}_{\mathbf{1}}=0$。将回归模型改写为：
             $$
             \boldsymbol{Y}=\mathbf{1}_n\alpha+\boldsymbol{N}_{\mathbf{1}}\boldsymbol{X}_1\boldsymbol{\beta}_1+\epsilon,\quad \alpha=\beta_0+\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{X}_1\boldsymbol{\beta}_1
@@ -901,7 +901,7 @@ cover: ./线性模型-练习题集/lm.png
     </div>
 
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       假设有两组独立样本：
       - Sample 1：$(y_1,\dots,y_n)$，$(x_1,\dots,x_n)$
@@ -916,7 +916,7 @@ cover: ./线性模型-练习题集/lm.png
       $$
       其中$\epsilon_i$独立同分布，均值为$0$，方差为$\sigma^2$。说明如何将两个分开的模型写成一个矩阵形式的多元线性回归模型。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         令响应向量、误差向量、参数向量与解释变量向量分别为：
@@ -941,7 +941,7 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       考虑以下两个模型，其中$\epsilon \sim N(0, \sigma^2 \mathbf{I}_n)$：
       - 模型 A：$\boldsymbol{Y} = \boldsymbol{X}_{n \times p}\boldsymbol{\beta} + \epsilon = \boldsymbol{X}_j \beta_j + \boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j} + \epsilon$
@@ -960,7 +960,7 @@ cover: ./线性模型-练习题集/lm.png
       3. 假设真实模型为 A，却拟合模型 B，所得到的估计在什么条件下是无偏的？
       4. 记模型 B 下的最小二乘估计为$\tilde{\boldsymbol{\beta}}_{-j}$，证明$\mathrm{Var}(\hat{\boldsymbol{\beta}}_{-j}) \ge \mathrm{Var}(\tilde{\boldsymbol{\beta}}_{-j})$。
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         1. 记$\boldsymbol{X}_j$列空间上的投影矩阵与正交补投影矩阵分别为：
@@ -1042,11 +1042,11 @@ cover: ./线性模型-练习题集/lm.png
       </details>
     </div>
 
-    <div class="quiz-item">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       
       </div>
-      <details class="mdx-collapse primary" style="--note-border: var(--color-orange);--note-bg: oklch(0.95 0.04 42.4);--note-text: var(--color-orange);--note-hover: oklch(0.75 0.18 42.4);">
+      <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
 

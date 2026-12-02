@@ -114,27 +114,336 @@
   padding: 0.625rem;
 }
 
-.md .mdx-collapse.primary,
-.md .mdx-collapse.info,
-.md .mdx-collapse.success,
-.md .mdx-collapse.warning,
-.md .mdx-collapse.danger {
+/* 折叠块预设颜色（与 test.mdx 及 palette.css 保持一致） */
+.md .mdx-collapse[data-color="primary"],
+.md .mdx-collapse:is(.purple, [data-color="purple"]) {
+  --note-border: oklch(0.759 0.09 332.2);
+  --note-bg: oklch(0.984 0.018 320.3);
+  --note-text: oklch(0.568 0.182 317.8);
+  --note-hover: oklch(0.597 0.176 316.4);
+}
+
+.md .mdx-collapse[data-color="info"] {
+  --note-border: oklch(0.725 0.108 274.3);
+  --note-bg: oklch(0.976 0.018 242.6);
+  --note-text: oklch(0.411 0.102 252.2);
+  --note-hover: oklch(0.5 0.158 256.1);
+}
+
+.md .mdx-collapse[data-color="success"] {
+  --note-border: oklch(0.793 0.092 130.4);
+  --note-bg: oklch(0.993 0.026 115.7);
+  --note-text: oklch(0.467 0.128 139.5);
+  --note-hover: oklch(0.554 0.158 141.7);
+}
+
+.md .mdx-collapse[data-color="warning"] {
+  --note-border: oklch(0.794 0.048 85.5);
+  --note-bg: oklch(0.987 0.035 97.8);
+  --note-text: oklch(0.611 0.152 88.6);
+  --note-hover: oklch(0.777 0.136 93.6);
+}
+
+.md .mdx-collapse[data-color="danger"] {
+  --note-border: oklch(0.817 0.114 0.7);
+  --note-bg: oklch(0.97 0.026 359.8);
+  --note-text: oklch(0.57 0.248 20.1);
+  --note-hover: oklch(0.653 0.238 18.8);
+}
+
+.md .mdx-collapse:is(.blue, [data-color="blue"]) {
+  --note-border: oklch(0.68 0.16 240);
+  --note-bg: oklch(0.95 0.03 240);
+  --note-text: oklch(0.45 0.12 240);
+  --note-hover: oklch(0.6 0.15 240);
+}
+
+.md .mdx-collapse:is(.red, [data-color="red"]) {
+  --note-border: var(--color-red);
+  --note-bg: var(--color-red-a1);
+  --note-text: var(--color-red);
+  --note-hover: oklch(0.65 0.22 20);
+}
+
+.md .mdx-collapse:is(.orange, [data-color="orange"]) {
+  --note-border: var(--color-orange);
+  --note-bg: oklch(0.95 0.04 42.4);
+  --note-text: var(--color-orange);
+  --note-hover: oklch(0.75 0.18 42.4);
+}
+
+.md .mdx-collapse:is(.yellow, [data-color="yellow"]) {
+  --note-border: var(--color-yellow);
+  --note-bg: oklch(0.97 0.04 91.8);
+  --note-text: oklch(0.6 0.15 90);
+  --note-hover: oklch(0.8 0.18 95);
+}
+
+.md .mdx-collapse:is(.green, [data-color="green"]) {
+  --note-border: var(--color-green);
+  --note-bg: oklch(0.96 0.03 130);
+  --note-text: var(--color-green);
+  --note-hover: oklch(0.6 0.16 140);
+}
+
+.md .mdx-collapse:is(.aqua, [data-color="aqua"]) {
+  --note-border: var(--color-aqua);
+  --note-bg: oklch(0.96 0.03 197);
+  --note-text: var(--color-aqua);
+  --note-hover: oklch(0.7 0.12 200);
+}
+
+.md .mdx-collapse:is(.grey, [data-color="grey"]) {
+  --note-border: var(--color-grey);
+  --note-bg: var(--grey-2);
+  --note-text: var(--grey-7);
+  --note-hover: var(--grey-5);
+}
+
+:root[data-theme="dark"] .md .mdx-collapse[data-color="primary"],
+:root[data-theme="dark"] .md .mdx-collapse:is(.purple, [data-color="purple"]) {
+  --note-border: oklch(0.72 0.078 332.2);
+  --note-bg: oklch(0.94 0.015 320.3);
+  --note-text: oklch(0.54 0.164 317.8);
+  --note-hover: oklch(0.57 0.158 316.4);
+}
+
+:root[data-theme="dark"] .md .mdx-collapse[data-color="info"] {
+  --note-border: oklch(0.69 0.094 274.3);
+  --note-bg: oklch(0.935 0.015 242.6);
+  --note-text: oklch(0.39 0.092 252.2);
+  --note-hover: oklch(0.47 0.142 256.1);
+}
+
+:root[data-theme="dark"] .md .mdx-collapse[data-color="success"] {
+  --note-border: oklch(0.755 0.081 130.4);
+  --note-bg: oklch(0.95 0.021 115.7);
+  --note-text: oklch(0.442 0.115 139.5);
+  --note-hover: oklch(0.525 0.142 141.7);
+}
+
+:root[data-theme="dark"] .md .mdx-collapse[data-color="warning"] {
+  --note-border: oklch(0.756 0.042 85.5);
+  --note-bg: oklch(0.944 0.029 97.8);
+  --note-text: oklch(0.58 0.136 88.6);
+  --note-hover: oklch(0.742 0.122 93.6);
+}
+
+:root[data-theme="dark"] .md .mdx-collapse[data-color="danger"] {
+  --note-border: oklch(0.776 0.099 0.7);
+  --note-bg: oklch(0.93 0.022 359.8);
+  --note-text: oklch(0.54 0.223 20.1);
+  --note-hover: oklch(0.62 0.214 18.8);
+}
+
+/* 简答题答案折叠块主题色（作用于 quiz-group 或 quiz-item.short，不污染题干中的 Note/Highlight） */
+.md :is(.quiz-group, .quiz-item.short):is([data-answer-color="primary"], [data-answer-color="purple"]) {
+  --quiz-answer-border: oklch(0.759 0.09 332.2);
+  --quiz-answer-bg: oklch(0.984 0.018 320.3);
+  --quiz-answer-text: oklch(0.568 0.182 317.8);
+  --quiz-answer-hover: oklch(0.597 0.176 316.4);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="info"] {
+  --quiz-answer-border: oklch(0.725 0.108 274.3);
+  --quiz-answer-bg: oklch(0.976 0.018 242.6);
+  --quiz-answer-text: oklch(0.411 0.102 252.2);
+  --quiz-answer-hover: oklch(0.5 0.158 256.1);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="success"] {
+  --quiz-answer-border: oklch(0.793 0.092 130.4);
+  --quiz-answer-bg: oklch(0.993 0.026 115.7);
+  --quiz-answer-text: oklch(0.467 0.128 139.5);
+  --quiz-answer-hover: oklch(0.554 0.158 141.7);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="warning"] {
+  --quiz-answer-border: oklch(0.794 0.048 85.5);
+  --quiz-answer-bg: oklch(0.987 0.035 97.8);
+  --quiz-answer-text: oklch(0.611 0.152 88.6);
+  --quiz-answer-hover: oklch(0.777 0.136 93.6);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="danger"] {
+  --quiz-answer-border: oklch(0.817 0.114 0.7);
+  --quiz-answer-bg: oklch(0.97 0.026 359.8);
+  --quiz-answer-text: oklch(0.57 0.248 20.1);
+  --quiz-answer-hover: oklch(0.653 0.238 18.8);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="blue"] {
+  --quiz-answer-border: oklch(0.68 0.16 240);
+  --quiz-answer-bg: oklch(0.95 0.03 240);
+  --quiz-answer-text: oklch(0.45 0.12 240);
+  --quiz-answer-hover: oklch(0.6 0.15 240);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="red"] {
+  --quiz-answer-border: var(--color-red);
+  --quiz-answer-bg: var(--color-red-a1);
+  --quiz-answer-text: var(--color-red);
+  --quiz-answer-hover: oklch(0.65 0.22 20);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="orange"] {
+  --quiz-answer-border: var(--color-orange);
+  --quiz-answer-bg: oklch(0.95 0.04 42.4);
+  --quiz-answer-text: var(--color-orange);
+  --quiz-answer-hover: oklch(0.75 0.18 42.4);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="yellow"] {
+  --quiz-answer-border: var(--color-yellow);
+  --quiz-answer-bg: oklch(0.97 0.04 91.8);
+  --quiz-answer-text: oklch(0.6 0.15 90);
+  --quiz-answer-hover: oklch(0.8 0.18 95);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="green"] {
+  --quiz-answer-border: var(--color-green);
+  --quiz-answer-bg: oklch(0.96 0.03 130);
+  --quiz-answer-text: var(--color-green);
+  --quiz-answer-hover: oklch(0.6 0.16 140);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="aqua"] {
+  --quiz-answer-border: var(--color-aqua);
+  --quiz-answer-bg: oklch(0.96 0.03 197);
+  --quiz-answer-text: var(--color-aqua);
+  --quiz-answer-hover: oklch(0.7 0.12 200);
+}
+
+.md :is(.quiz-group, .quiz-item.short)[data-answer-color="grey"] {
+  --quiz-answer-border: var(--color-grey);
+  --quiz-answer-bg: var(--grey-2);
+  --quiz-answer-text: var(--grey-7);
+  --quiz-answer-hover: var(--grey-5);
+}
+
+:root[data-theme="dark"] .md :is(.quiz-group, .quiz-item.short):is([data-answer-color="primary"], [data-answer-color="purple"]) {
+  --quiz-answer-border: oklch(0.72 0.078 332.2);
+  --quiz-answer-bg: oklch(0.94 0.015 320.3);
+  --quiz-answer-text: oklch(0.54 0.164 317.8);
+  --quiz-answer-hover: oklch(0.57 0.158 316.4);
+}
+
+:root[data-theme="dark"] .md :is(.quiz-group, .quiz-item.short)[data-answer-color="info"] {
+  --quiz-answer-border: oklch(0.69 0.094 274.3);
+  --quiz-answer-bg: oklch(0.935 0.015 242.6);
+  --quiz-answer-text: oklch(0.39 0.092 252.2);
+  --quiz-answer-hover: oklch(0.47 0.142 256.1);
+}
+
+:root[data-theme="dark"] .md :is(.quiz-group, .quiz-item.short)[data-answer-color="success"] {
+  --quiz-answer-border: oklch(0.755 0.081 130.4);
+  --quiz-answer-bg: oklch(0.95 0.021 115.7);
+  --quiz-answer-text: oklch(0.442 0.115 139.5);
+  --quiz-answer-hover: oklch(0.525 0.142 141.7);
+}
+
+:root[data-theme="dark"] .md :is(.quiz-group, .quiz-item.short)[data-answer-color="warning"] {
+  --quiz-answer-border: oklch(0.756 0.042 85.5);
+  --quiz-answer-bg: oklch(0.944 0.029 97.8);
+  --quiz-answer-text: oklch(0.58 0.136 88.6);
+  --quiz-answer-hover: oklch(0.742 0.122 93.6);
+}
+
+:root[data-theme="dark"] .md :is(.quiz-group, .quiz-item.short)[data-answer-color="danger"] {
+  --quiz-answer-border: oklch(0.776 0.099 0.7);
+  --quiz-answer-bg: oklch(0.93 0.022 359.8);
+  --quiz-answer-text: oklch(0.54 0.223 20.1);
+  --quiz-answer-hover: oklch(0.62 0.214 18.8);
+}
+
+/* 0 特异度继承父级简答题颜色，允许单个折叠块通过 class / data-color / style 覆盖 */
+:where(
+  .md .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
+  .md .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+  .md .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+  .md .quiz-item.short[style*="--quiz-answer-"]
+) :where(.mdx-collapse:not([data-color="default"])) {
+  --note-border: var(--quiz-answer-border);
+  --note-bg: var(--quiz-answer-bg);
+  --note-text: var(--quiz-answer-text);
+  --note-hover: var(--quiz-answer-hover);
+}
+
+.md .mdx-collapse:is(
+  .primary,
+  .info,
+  .success,
+  .warning,
+  .danger,
+  .blue,
+  .purple,
+  .red,
+  .orange,
+  .yellow,
+  .green,
+  .aqua,
+  .grey,
+  [data-color]:not([data-color="default"]),
+  [style*="--note-"]
+),
+.md :is(
+  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[style*="--quiz-answer-"]
+) .mdx-collapse:not([data-color="default"]) {
   margin: 0 0 0.8rem;
 }
 
-.md .mdx-collapse.primary .mdx-collapse__summary,
-.md .mdx-collapse.info .mdx-collapse__summary,
-.md .mdx-collapse.success .mdx-collapse__summary,
-.md .mdx-collapse.warning .mdx-collapse__summary,
-.md .mdx-collapse.danger .mdx-collapse__summary {
+.md .mdx-collapse:is(
+  .primary,
+  .info,
+  .success,
+  .warning,
+  .danger,
+  .blue,
+  .purple,
+  .red,
+  .orange,
+  .yellow,
+  .green,
+  .aqua,
+  .grey,
+  [data-color]:not([data-color="default"]),
+  [style*="--note-"]
+) > .mdx-collapse__summary,
+.md :is(
+  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[style*="--quiz-answer-"]
+) .mdx-collapse:not([data-color="default"]) > .mdx-collapse__summary {
   color: var(--note-text);
 }
 
-.md .mdx-collapse.primary .mdx-collapse__summary::before,
-.md .mdx-collapse.info .mdx-collapse__summary::before,
-.md .mdx-collapse.success .mdx-collapse__summary::before,
-.md .mdx-collapse.warning .mdx-collapse__summary::before,
-.md .mdx-collapse.danger .mdx-collapse__summary::before {
+.md .mdx-collapse:is(
+  .primary,
+  .info,
+  .success,
+  .warning,
+  .danger,
+  .blue,
+  .purple,
+  .red,
+  .orange,
+  .yellow,
+  .green,
+  .aqua,
+  .grey,
+  [data-color]:not([data-color="default"]),
+  [style*="--note-"]
+) > .mdx-collapse__summary::before,
+.md :is(
+  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[style*="--quiz-answer-"]
+) .mdx-collapse:not([data-color="default"]) > .mdx-collapse__summary::before {
   color: var(--note-text);
 }
 
@@ -158,28 +467,82 @@
   margin: 0 0 0.8rem;
 }
 
-.md .mdx-collapse[open].primary,
-.md .mdx-collapse[open].info,
-.md .mdx-collapse[open].success,
-.md .mdx-collapse[open].warning,
-.md .mdx-collapse[open].danger {
+.md .mdx-collapse[open]:is(
+  .primary,
+  .info,
+  .success,
+  .warning,
+  .danger,
+  .blue,
+  .purple,
+  .red,
+  .orange,
+  .yellow,
+  .green,
+  .aqua,
+  .grey,
+  [data-color]:not([data-color="default"]),
+  [style*="--note-"]
+),
+.md :is(
+  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[style*="--quiz-answer-"]
+) .mdx-collapse[open]:not([data-color="default"]) {
   color: var(--note-text);
 }
 
-.md .mdx-collapse[open].primary > .mdx-collapse__summary,
-.md .mdx-collapse[open].info > .mdx-collapse__summary,
-.md .mdx-collapse[open].success > .mdx-collapse__summary,
-.md .mdx-collapse[open].warning > .mdx-collapse__summary,
-.md .mdx-collapse[open].danger > .mdx-collapse__summary {
+.md .mdx-collapse[open]:is(
+  .primary,
+  .info,
+  .success,
+  .warning,
+  .danger,
+  .blue,
+  .purple,
+  .red,
+  .orange,
+  .yellow,
+  .green,
+  .aqua,
+  .grey,
+  [data-color]:not([data-color="default"]),
+  [style*="--note-"]
+) > .mdx-collapse__summary,
+.md :is(
+  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[style*="--quiz-answer-"]
+) .mdx-collapse[open]:not([data-color="default"]) > .mdx-collapse__summary {
   color: var(--grey-0);
   border-radius: 0.25rem 0.25rem 0 0;
 }
 
-.md .mdx-collapse[open].primary > .mdx-collapse__summary::before,
-.md .mdx-collapse[open].info > .mdx-collapse__summary::before,
-.md .mdx-collapse[open].success > .mdx-collapse__summary::before,
-.md .mdx-collapse[open].warning > .mdx-collapse__summary::before,
-.md .mdx-collapse[open].danger > .mdx-collapse__summary::before {
+.md .mdx-collapse[open]:is(
+  .primary,
+  .info,
+  .success,
+  .warning,
+  .danger,
+  .blue,
+  .purple,
+  .red,
+  .orange,
+  .yellow,
+  .green,
+  .aqua,
+  .grey,
+  [data-color]:not([data-color="default"]),
+  [style*="--note-"]
+) > .mdx-collapse__summary::before,
+.md :is(
+  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+  .quiz-item.short[style*="--quiz-answer-"]
+) .mdx-collapse[open]:not([data-color="default"]) > .mdx-collapse__summary::before {
   color: var(--grey-0);
 }
 
@@ -256,6 +619,18 @@ span.label {
 .md .quiz-group .quiz-item > .quiz-question > p:first-child {
   margin: 0;
   cursor: pointer;
+}
+
+.md .quiz-group .quiz-item.short > .quiz-question > p:first-child {
+  cursor: default;
+}
+
+.md .quiz-group .quiz-item.short .mdx-collapse {
+  margin: 0.5rem 0 0.8rem;
+}
+
+.md .quiz-group .quiz-item.short .mdx-collapse__content .quiz-mistake {
+  display: block;
 }
 
 .md .quiz-group .quiz-item > .quiz-question > p:first-child::before {

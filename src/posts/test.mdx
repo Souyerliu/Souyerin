@@ -308,6 +308,36 @@ Quiz测试：
       </div>
     </div>
   </div>
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+    <div class="quiz-question">
+      简述方差的基本性质并写出其展开式。
+    </div>
+    <details class="mdx-collapse">
+      <summary class="mdx-collapse__summary">点击查看答案</summary>
+      <div class="mdx-collapse__content">
+        $\mathrm{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$，且对任意常数 $a, b$ 有 $\mathrm{Var}(aX + b) = a^2\mathrm{Var}(X)$。
+      </div>
+    </details>
+  </div>
+  <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+    <div class="quiz-question">
+      设 $X, Y$ 为两个随机变量：
+    </div>
+    （1）写出协方差的定义；
+    <details class="mdx-collapse">
+      <summary class="mdx-collapse__summary">点击查看第1问答案</summary>
+      <div class="mdx-collapse__content">
+        $\mathrm{Cov}(X, Y) = \mathbb{E}[(X - \mathbb{E}X)(Y - \mathbb{E}Y)] = \mathbb{E}[XY] - \mathbb{E}[X]\mathbb{E}[Y]$。
+      </div>
+    </details>
+    （2）若 $X, Y$ 独立，其协方差为多少？（单个折叠块可单独覆盖颜色）
+    <details class="mdx-collapse green">
+      <summary class="mdx-collapse__summary">点击查看第2问答案</summary>
+      <div class="mdx-collapse__content">
+        若 $X, Y$ 相互独立，则 $\mathrm{Cov}(X, Y) = 0$（反之不一定成立）。
+      </div>
+    </details>
+  </div>
 </div>
 
 代码块（Tabs 切换）：

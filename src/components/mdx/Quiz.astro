@@ -1,12 +1,35 @@
 ---
+type QuizAnswerColor =
+  | "default"
+  | "primary"
+  | "info"
+  | "success"
+  | "warning"
+  | "danger"
+  | "blue"
+  | "purple"
+  | "red"
+  | "orange"
+  | "yellow"
+  | "green"
+  | "aqua"
+  | "grey";
+
 interface Props {
-  type?: "true" | "false" | "single" | "multi" | "fill";
+  type?: "true" | "false" | "single" | "multi" | "fill" | "short";
+  answerColor?: QuizAnswerColor;
+  style?: string;
 }
 
-const { type = "single" }: Props = Astro.props;
+const { type = "single", answerColor, style }: Props = Astro.props;
 ---
 
-<div class={`quiz-item ${type}`.trim()} data-quiz-type={type}>
+<div
+  class={`quiz-item ${type}`.trim()}
+  data-quiz-type={type}
+  data-answer-color={answerColor}
+  style={style}
+>
   <div class="quiz-question">
     <slot />
   </div>

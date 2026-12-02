@@ -1,3 +1,28 @@
-<div class="quiz-group">
+---
+type QuizAnswerColor =
+  | "default"
+  | "primary"
+  | "info"
+  | "success"
+  | "warning"
+  | "danger"
+  | "blue"
+  | "purple"
+  | "red"
+  | "orange"
+  | "yellow"
+  | "green"
+  | "aqua"
+  | "grey";
+
+interface Props {
+  answerColor?: QuizAnswerColor;
+  style?: string;
+}
+
+const { answerColor, style }: Props = Astro.props;
+---
+
+<div class="quiz-group" data-answer-color={answerColor} style={style}>
   <slot />
 </div>

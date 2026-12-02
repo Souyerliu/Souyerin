@@ -2,18 +2,34 @@
 interface Props {
   title?: string;
   open?: boolean;
-  type?: "primary" | "info" | "success" | "warning" | "danger" | "default";
+  type?:
+    | "primary"
+    | "info"
+    | "success"
+    | "warning"
+    | "danger"
+    | "blue"
+    | "purple"
+    | "red"
+    | "orange"
+    | "yellow"
+    | "green"
+    | "aqua"
+    | "grey"
+    | "default";
+  style?: string;
 }
 
 const {
   title = "折叠内容",
   open = false,
   type = "default",
+  style,
 }: Props = Astro.props;
 const typeClass = type === "default" ? "" : type;
 ---
 
-<details class={`mdx-collapse ${typeClass}`.trim()} open={open}>
+<details class={`mdx-collapse ${typeClass}`.trim()} open={open} style={style}>
   <summary class="mdx-collapse__summary">{title}</summary>
   <div class="mdx-collapse__content">
     <slot />

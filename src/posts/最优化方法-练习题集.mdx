@@ -1,9 +1,140 @@
 ---
 title: 最优化方法 练习题集
 date: 2026-11-05 12:34:34
-categories:
+categories: [数学,最优化]
 tags:
-# cover:
+    - 运筹学
+    - 最优化理论
+cover: ./最优化方法-练习题集/cover.jpg
 draft: true
 ---
 
+> 题目来源：课件例题、作业练习题、[最优化：建模、算法与理论（第二版）](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=690a3121e119ac97291c71df)教材习题
+
+
+<div class="quiz-group">
+    <div class="quiz-item false" data-quiz-type="false">
+        <div class="quiz-question">
+            <p>对所有向量 $\boldsymbol{x}$ 和实数 $a$，都有 $\|a\boldsymbol{x}\|_0=|a|\|\boldsymbol{x}\|_0$，因此 $\ell_0$ 是范数。</p>
+            <div class="quiz-answer">
+                反例：$\boldsymbol{x}=(1,1),a=2$，那么$\|a\boldsymbol{x}\|_0=2$，$|a|\|\boldsymbol{x}\|_0=4$，齐次性不成立。
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-item true" data-quiz-type="true">
+        <div class="quiz-question">
+            <p>对秩为 $r>0$ 的矩阵，$\|\boldsymbol{X}\|_F\le\|\boldsymbol{X}\|_*\le\sqrt r\|\boldsymbol{X}\|_F$。</p>
+            <div class="quiz-answer">
+                $$
+                \|\boldsymbol X\|_F
+                =\sqrt{\sum_{i=1}^{r}\sigma_i^2}
+                \le \sum_{i=1}^{r}\sigma_i
+                =\|\boldsymbol X\|_*
+                \le \sqrt{r}\sqrt{\sum_{i=1}^{r}\sigma_i^2}
+                =\sqrt{r}\,\|\boldsymbol X\|_F.
+                $$
+                第一个不等号两边平方易得，第二个不等号用柯西-施瓦茨不等式即可。
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-item false" data-quiz-type="false">
+        <div class="quiz-question">
+            <p>闭凸集在任意线性映射下的像一定是闭凸集。</p>
+            <div class="quiz-answer">
+            反例：$C=\{(x,y):x>0,xy\ge1\}$ 是闭凸集，其在第一坐标的投影为 $(0,\infty)$。
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-item false" data-quiz-type="false">
+        <div class="quiz-question">
+            <p>任意闭集的凸包一定是闭集。</p>
+            <div class="quiz-answer">
+            反例：取 $S=\{(0,0)\}\cup\{(1,y):y\ge0\}$，凸包包含 $\left(\dfrac1k,1\right)$（$k\ge1$），却不包含极限 $(0,1)$。
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-item false" data-quiz-type="false">
+        <div class="quiz-question">
+            <p>任意两个不相交的非空凸集都可以被一个超平面严格分割，且该平面与两个集合都不相交。</p>
+            <div class="quiz-answer">
+               反例：$C=\{(x,y):y=0\}$，$D=\{(x,y):y>0\}$，唯一可行的分割直线是 $y=0$，与 $C$ 相交。
+            </div>
+        </div>
+    </div>
+
+     <div class="quiz-item true" data-quiz-type="true">
+        <div class="quiz-question">
+            <p>若 $F(\boldsymbol{x},\boldsymbol{y})$ 联合凸、$C$ 为非空凸集，且 $\displaystyle g(\boldsymbol{x})=\inf_{\boldsymbol{y}\in C}F(\boldsymbol{x},\boldsymbol{y})$ 为有限值函数，则 $g$ 是凸函数。</p>
+            <div class="quiz-answer">
+            证明：设 $F$ 联合凸，即对任意 $t\in[0,1]$，
+            $$
+            F(tx_1+(1-t)x_2,\,ty_1+(1-t)y_2)\le tF(x_1,y_1)+(1-t)F(x_2,y_2).
+            $$
+            又 $C$ 为非空凸集，因此若 $y_1,y_2\in C$，则$ty_1+(1-t)y_2\in C.$
+
+            任取 $x_1,x_2$ 和 $t\in[0,1]$。因为$\displaystyle g(x_i)=\inf_{y\in C}F(x_i,y)$为有限值，所以对任意 $\epsilon>0$，存在 $y_1,y_2\in C$，使得
+            $$
+            F(x_1,y_1)\le g(x_1)+\epsilon,\qquad F(x_2,y_2)\le g(x_2)+\epsilon.
+            $$
+            令$x_t=tx_1+(1-t)x_2,y_t=ty_1+(1-t)y_2$。由 $C$ 凸可知 $y_t\in C$，于是$\displaystyle g(x_t)=\inf_{y\in C}F(x_t,y)\le F(x_t,y_t).$
+            再利用 $F$ 的联合凸性，得到
+            $$
+            \begin{aligned} g(x_t)&\le F(x_t,y_t)\\ &=F(tx_1+(1-t)x_2,\,ty_1+(1-t)y_2)\\ &\le tF(x_1,y_1)+(1-t)F(x_2,y_2)\\ &\le t\bigl(g(x_1)+\epsilon\bigr)+(1-t)\bigl(g(x_2)+\epsilon\bigr)\\ &=tg(x_1)+(1-t)g(x_2)+\epsilon. \end{aligned}
+            $$
+            因为 $\epsilon>0$ 任意，令 $\epsilon\to0^+$，得$g(tx_1+(1-t)x_2)\le tg(x_1)+(1-t)g(x_2).$
+            这正是 $g$ 的凸性定义。因此 $g$ 是凸函数。
+            </div>
+        </div>
+    </div>
+    <div class="quiz-item single" data-quiz-type="single">
+        <div class="quiz-question">
+            <p>在梯度非零的点，下列哪个方向一定是目标函数的下降方向？</p>
+            <ul class="quiz-options list-none">
+                <li class="quiz-option">梯度方向</li>
+                <li class="quiz-option" data-correct="true">负梯度方向</li>
+                <li class="quiz-option">任一与梯度正交的非零方向</li>
+                <li class="quiz-option">任一非零方向</li>
+            </ul>
+            <div class="quiz-answer">
+                正确答案是 B。梯度与负梯度的内积等于梯度范数平方的相反数。梯度非零时，该方向的方向导数严格为负，因此沿该方向走足够小的一步会降低函数值。
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-item false" data-quiz-type="false">
+        <div class="quiz-question">
+            <p>任意两个不相交的非空凸集都可以被一个超平面严格分割，且该平面与两个集合都不相交。</p>
+            <div class="quiz-answer">
+               反例：$C=\{(x,y):y=0\}$，$D=\{(x,y):y>0\}$，唯一可行的分割直线是 $y=0$，与 $C$ 相交。
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-item true" data-quiz-type="true">
+        <div class="quiz-question">
+            <p>在凸优化问题中，只要原、对偶可行性、平稳性和互补松弛均成立，就可判定原变量全局最优，不必额外验证 Slater 条件。</p>
+            <div class="quiz-answer">
+            KKT 的充分性来自 Lagrange 函数凸性及弱对偶；Slater 主要用于保证必要性及乘子的存在。
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-item multi" data-quiz-type="multi">
+        <div class="quiz-question">
+            <p>下列哪些操作对任意凸函数均保持凸性？</p>
+            <ul class="quiz-options list-none">
+                <li class="quiz-option" data-correct="true">在共同定义域上取非负加权和</li>
+                <li class="quiz-option">逐点取两个凸函数的较小值</li>
+                <li class="quiz-option" data-correct="true">在共同定义域上逐点取有限个凸函数的最大值</li>
+                <li class="quiz-option">乘以 −1</li>
+            </ul>
+            <div class="quiz-answer">
+                正确答案是 A、C。凸性不等式在非负加权求和和逐点取最大值时仍成立。逐点最小值可能在两者的交点破坏凸性，乘以 −1 则会反转凸性不等式。
+            </div>
+        </div>
+    </div>
+</div>

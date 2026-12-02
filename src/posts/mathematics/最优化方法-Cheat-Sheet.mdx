@@ -787,3 +787,76 @@ $$
     f_0(\boldsymbol{x})-g(\boldsymbol{\lambda},\boldsymbol{\nu})
     $$
     由弱对偶性可知：$f_0(\boldsymbol{x})-f^*\leq f_0(\boldsymbol{x})-g(\boldsymbol{\lambda},\boldsymbol{\nu})$，这可以为迭代算法的停机准则提供参考（让对偶间隔小于$\epsilon$即可）。
+
+# KKT条件
+在阐述KKT条件之前，我们先引入次梯度与次微分的概念：
+## 次梯度与次微分
+回顾可微凸函数的一阶凸性条件：$f(\boldsymbol{y})\geq f(\boldsymbol{x})+\nabla f(\boldsymbol{x})^\top(\boldsymbol{y}-\boldsymbol{x}),\forall\boldsymbol{x},\boldsymbol{y}$，我们将其推广到一般凸函数：
++ 对于一般凸函数$f$，若存在函数$g$使得
+    $$
+    f(\boldsymbol{y})\geq f(\boldsymbol{x})+g^\top(\boldsymbol{y}-\boldsymbol{x})
+    $$
+    那么就称$g$为$f$在$\boldsymbol{x}$处的次梯度。称$f$在$\boldsymbol{x}$处所有次梯度的集合为次微分，记作$\partial f(\boldsymbol{x})$。
+    + 可以证明，若$f:\R^n\to\R$为有限值凸函数，那么对任意$\boldsymbol{x}\in\R^n$，次微分$\partial f(\boldsymbol{x})$均非空。
+    + 若$f$在$\boldsymbol{x}$处可微，那么$\partial f(\boldsymbol{x})=\{\nabla f(\boldsymbol{x})\}$。
+    + 对非凸函数可用同一不等式定义次梯度，但其未必存在
++ 有了上述概念后，我们可以将一阶最优条件推广到次梯度最优条件：对任意函数$f$，有
+    $$
+    f(\boldsymbol{x}^*)=\min_{\boldsymbol{x}}f(\boldsymbol{x})\iff 0\in\partial f(\boldsymbol{x}^*)
+    $$
++ 运算性质：对定义域$\R^n$的两个凸函数$f_1,f_2$和$a>0$，有
+    $$
+    \partial (af_1)=a\partial f_1,\quad \partial (f_1+f_2)=\partial f_1+\partial f_2
+    $$
+## Karush-Kuhn-Tucker 条件
+对一般优化问题
+$$
+\begin{aligned}
+\min_{\boldsymbol{x} \in D} \quad & f_0(\boldsymbol{x}) \\
+\text{s.t.} \quad & f_i(\boldsymbol{x}) \leq 0, \quad i = 1, \dots, m, \\
+& h_j(\boldsymbol{x}) = 0, \quad j = 1, \dots, p
+\end{aligned}
+$$
+设其对偶问题变量为$\boldsymbol{\lambda},\boldsymbol{\nu}$，那么KKT条件为：
++ 平稳性：$\displaystyle\nabla_{\boldsymbol{x}}L(\boldsymbol{x},\boldsymbol{\lambda},\boldsymbol{\nu})=\nabla f_0(\boldsymbol{x}) + \sum_{i=1}^m \lambda_i \nabla f_i(\boldsymbol{x}) + \sum_{j=1}^p \nu_j \nabla h_j(\boldsymbol{x}) = 0$
+    + 若优化问题不可微，那么可用$\displaystyle 0\in\partial_{\boldsymbol{x}}\left(f_0(\boldsymbol{x}) + \sum_{i=1}^m \lambda_i \nabla f_i(\boldsymbol{x}) + \sum_{j=1}^p \nu_j \nabla h_j(\boldsymbol{x})\right)$替代。【当然也可以逐项拆开】
++ 互补松弛：$\lambda_i f_i(\boldsymbol{x}) = 0 \quad \forall i$
++ 原问题可行：$f_i(\boldsymbol{x}) \le 0, h_j(\boldsymbol{x}) = 0 \quad \forall i, j$
++ 对偶问题可行：$\lambda_i \ge 0 \quad \forall i$
+
+当强对偶性成立时（对偶间隔为$0$，如Slater条件），KKT条件就是最优解的必要条件。简单推导如下：设$\boldsymbol{x}^*,(\boldsymbol{\lambda}^*,\boldsymbol{\nu}^*)$分别为原问题与对偶问题的最优解，那么
+    $$
+    \begin{aligned}
+    f_0(\boldsymbol{x}^*) &= g(\boldsymbol{\lambda}^*, \boldsymbol{\nu}^*)=\min_{\boldsymbol{x}}L(\boldsymbol{x},\boldsymbol{\lambda}^*,\boldsymbol{\nu}^*) \\
+    &= \min_{\boldsymbol{x}}\left\{ f_0(\boldsymbol{x}) + \sum_{i=1}^m \lambda_i^* f_i(\boldsymbol{x}) + \sum_{j=1}^p \nu_j^* h_j(\boldsymbol{x})\right\} \\
+    &\le f_0(\boldsymbol{x}^*) + \underbrace{\sum_{i=1}^m \lambda_i^* f_i(\boldsymbol{x}^*)}_{\leq 0}+\underbrace{\sum_{j=1}^p \nu_j^* h_j(\boldsymbol{x}^*)}_{=0} \\
+    &\le f_0(\boldsymbol{x}^*)
+    \end{aligned}
+    $$
+    于是上述KKT条件易得。
+
+而在凸优化问题中，KKT条件也是最优解的充分条件（从而是充要条件）。
+
+特别地，对于无约束问题，KKT条件本质就是次梯度最优条件；而对于一般的凸优化，KKT条件可通过研究最优点处的次梯度得到：
+    $$
+    0 \in \partial f_0(\boldsymbol{x}^*) + \sum_{i=1}^m \mathcal{N}_{\{f_i \le 0\}}(\boldsymbol{x}^*) + \sum_{j=1}^p \mathcal{N}_{\{h_j = 0\}}(\boldsymbol{x}^*)
+    $$
+    其中$\mathcal{N}_C(\boldsymbol{x})$为集合$C$在$\boldsymbol{x}$的法向锥。
+## 简单应用
+在统计和机器学习中，我们经常在以下两种形式之间转换：
++ 约束形式：$\displaystyle\min_{\boldsymbol{x}}f(\boldsymbol{x})\ \text{s.t. }h(\boldsymbol{x})\leq t$
+    + 其对应拉格朗日函数为$L(\boldsymbol{x},\lambda)=f(\boldsymbol{x})+\lambda(h(\boldsymbol{x})-t)$
++ 拉格朗日形式：$\displaystyle\min_{\boldsymbol{x}}f(\boldsymbol{x})+\lambda h(\boldsymbol{x})\ \text{s.t. }\lambda\geq 0$
+
+假设$f,h$均为凸函数，那么由KKT条件可以证明：对固定的$\lambda$，$\boldsymbol{x}^*$极小化$L(\boldsymbol{x},\lambda)\iff \boldsymbol{x}^*$是拉格朗日形式问题的解。具体证明思路如下：
++ $\Longrightarrow$：设约束形式问题严格可行，$\boldsymbol{x}^*$为其解，那么由Slater条件，强对偶性成立，且存在对偶最优解$\lambda^*\geq 0$。又由上述KKT必要性推导可得$\boldsymbol{x}^*$极小化$L(\boldsymbol{x},\lambda^*)$，于是$\boldsymbol{x}^*$是拉格朗日形式问题的解（给定$\lambda=\lambda^*$）。
++ $\Longleftarrow$：由KKT条件充分性，设$\boldsymbol{x}^*$为拉格朗日形式问题的解，令$t=h(\boldsymbol{x}^*)$，则$(\boldsymbol{x}^*,\lambda)$满足约束形式问题的KKT条件：
+    + 平稳性：$\boldsymbol{x}^*$极小化$L(\boldsymbol{x}^*,\lambda)\Longrightarrow 0\in\partial_{\boldsymbol{x}}L(\boldsymbol{x}^*,\lambda)$
+    + 互补松弛：$\lambda(h(\boldsymbol{x})-t)=0$
+    + 原问题与对偶问题均可行（显然）
+
+    因此$\boldsymbol{x}^*$也是约束形式问题的解。
+
+也就是说，这两个形式问题的解的集合实际上只相差使约束形式问题可行但不严格可行的$t$对应的解。这种情况需要单独进行验证。
+
+> 更多应用示例请见练习题集。
