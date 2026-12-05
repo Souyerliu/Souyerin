@@ -119,7 +119,7 @@ sticky: true
     + 对上面的推论，我们还可以推广到分块协方差矩阵上：记$\mathrm{Cov}\begin{pmatrix}\boldsymbol{X}\\\boldsymbol{Y}\end{pmatrix}=\begin{pmatrix}\Sigma_{\boldsymbol{XX}}&\Sigma_{\boldsymbol{XY}}\\\Sigma_{\boldsymbol{YX}}&\Sigma_{\boldsymbol{YY}}\end{pmatrix}$，则$\Sigma_{\boldsymbol{YX}}\Sigma_{\boldsymbol{XX}}^-\Sigma_{\boldsymbol{XX}}(=\Sigma_{\boldsymbol{YX}})$与$\Sigma_{\boldsymbol{YX}}\Sigma_{\boldsymbol{XX}}^-(\boldsymbol{X}-\mathbb{E}(\boldsymbol{X}))$的结果与广义逆的选择无关。
         + 证明提示：$\boldsymbol{X}-\mathbb{E}\boldsymbol{X}\in\mathcal{M}(\Sigma_{\boldsymbol{XX}})\Longrightarrow \forall\boldsymbol{a}\in\mathcal{N}(\Sigma_{\boldsymbol{XX}}),\boldsymbol{a}^\top\boldsymbol{X}$为常数$\quad\text{a.s.}\Longrightarrow\Sigma_{\boldsymbol{YX}}\boldsymbol{a}=0,\mathcal{N}(\Sigma_{\boldsymbol{YX}})\subseteq\mathcal{N}(\Sigma_{\boldsymbol{XX}})\Longrightarrow \Sigma_{\boldsymbol{YX}}(\mathbf{I}-\Sigma_{\boldsymbol{XX}}^-\Sigma_{\boldsymbol{XX}})=0$
 4. 随机向量投影（逐渐接入线性回归）  
-    对于任意随机向量 $\boldsymbol{X}_{m \times 1}$ 和 $\boldsymbol{Y}_{n \times 1}$，定义最小化问题
+    对于任意随机向量 $\boldsymbol{X}_{m \times 1}$和 $\boldsymbol{Y}_{n \times 1}$，定义最小化问题
     $$
     \min_{\boldsymbol{Z}=\boldsymbol{M}\boldsymbol{X}+\boldsymbol{b}: \boldsymbol{M} \in \mathbb{R}^{n \times m}, \boldsymbol{b} \in \mathbb{R}^n} \mathbb{E} \left[ (\boldsymbol{Y} - \boldsymbol{Z})(\boldsymbol{Y} - \boldsymbol{Z})^\top \right]
     $$
@@ -432,7 +432,7 @@ $$
     \hat{g}(\boldsymbol{t}) &= (\boldsymbol{Y} - \boldsymbol{X}\boldsymbol{t})^\top (\boldsymbol{Y} - \boldsymbol{X}\boldsymbol{t}) = \boldsymbol{Y}^\top \boldsymbol{Y} - 2\boldsymbol{Y}^\top \boldsymbol{X}\boldsymbol{t} + \boldsymbol{t}^\top \boldsymbol{X}^\top \boldsymbol{X}\boldsymbol{t} \\[10pt]
     \boldsymbol{0}&=\frac{\partial \hat{g}(\boldsymbol{t})}{\partial \boldsymbol{t}} = 2\boldsymbol{X}^\top \boldsymbol{X}\boldsymbol{t} - 2\boldsymbol{X}^\top \boldsymbol{Y}\Longrightarrow\boldsymbol{X}^\top \boldsymbol{X}\boldsymbol{t} = \boldsymbol{X}^\top \boldsymbol{Y}.
     \end{aligned}
-    $$    
+    $$ 
     最后得到的方程$\boldsymbol{X}^\top\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}} = \boldsymbol{X}^\top \boldsymbol{Y}$称作线性模型最小二乘估计的正规方程。
     + 如果$\boldsymbol{X}$列满秩（$\boldsymbol{X}^\top\boldsymbol{X}$可逆），那么可直接得到$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$。
     + 我们也可以从几何角度理解最小二乘估计：实际上，$\hat{\boldsymbol{\beta}}_{\text{LS}}$就是$\boldsymbol{Y}$在$\mathcal{M}(\boldsymbol{X})$空间上的正交投影，即
@@ -671,7 +671,7 @@ $$
         我们可以沿用前面的投影矩阵证明：因为
         $$
         \boldsymbol{X}\hat{\gamma}_R=(\boldsymbol{P}_{\boldsymbol{X}}-\boldsymbol{P}_{A_1})\boldsymbol{Y}\Longrightarrow \boldsymbol{X}\hat{\boldsymbol{\beta}}_R= \boldsymbol{X}\boldsymbol{\beta}_0+ (\boldsymbol{P}_X - \boldsymbol{P}_{A_1})(\boldsymbol{Y} - \boldsymbol{X}\boldsymbol{\beta}_0).
-        $$ 
+        $$
         因此
         $$
         \mathrm{Var}(\boldsymbol X\hat{\boldsymbol\beta}_R)=\sigma^2(\boldsymbol{P}_{\boldsymbol{X}}-\boldsymbol P_{A_1})^2=\sigma^2(\boldsymbol{P}_{\boldsymbol{X}}-\boldsymbol P_{A_1}).
@@ -741,3 +741,94 @@ $$
         \hat{\beta}_K = \frac{\sum_{i=1}^n \tilde{x}_{iK}\tilde{Y}_{iK}}{\sum_{i=1}^n \tilde{x}_{iK}^2} = \frac{\sum_{i=1}^n \tilde{x}_{iK}^2 \frac{\tilde{Y}_{iK}}{\tilde{x}_{ip}}}{\sum_{i=1}^n \tilde{x}_{iK}^2}.
         $$
 ### 中心化与缩放
+考虑模型$\boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon},\ \boldsymbol{\epsilon} \sim (\mathbf{0}_n, \sigma^2\mathbf{I}_n)$，那么下面我们单独分离出截距项：
+$$
+\boldsymbol{X} = \left( \mathbf{1}_n, \tilde{\boldsymbol{X}} \right), \quad
+\tilde{\boldsymbol{X}} = \begin{pmatrix} \tilde{\boldsymbol{x}}_1^\top \\ \tilde{\boldsymbol{x}}_2^\top \\ \vdots \\ \tilde{\boldsymbol{x}}_n^\top \end{pmatrix} = \left( \boldsymbol{X}_1, \boldsymbol{X}_2, \cdots, \boldsymbol{X}_{p-1} \right), \quad
+\boldsymbol{\beta}^\top = \left( \beta_0, \beta_1, \cdots, \beta_{p-1} \right) \triangleq \left( \beta_0, \boldsymbol{\beta}_c^\top \right),
+$$
+其中$\tilde{\boldsymbol{x}}_i^\top$表示$\tilde{\boldsymbol{X}}$的第$i$行（$i=1,\cdots,n$），$\boldsymbol{X}_j$表示$\tilde{\boldsymbol{X}}$的第$j$列（$j=1,\cdots,p-1$），第$(i,j)$元记为$x_{ij}$。
+
+于是
+$$
+\begin{aligned}
+\boldsymbol{Y} &= \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon} = \mathbf{1}_n \beta_0 + \tilde{\boldsymbol{X}}\boldsymbol{\beta}_c + \boldsymbol{\epsilon} \\
+&= \mathbf{1}_n \beta_0 + \boldsymbol{P}_{\mathbf{1}_n} \tilde{\boldsymbol{X}}\boldsymbol{\beta}_c + \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}}\boldsymbol{\beta}_c + \boldsymbol{\epsilon} \\
+&\triangleq \mathbf{1}_n \alpha_0 + \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}}\boldsymbol{\beta}_c + \boldsymbol{\epsilon},
+\end{aligned}
+$$
+其中$\alpha_0 = \beta_0 + \dfrac{1}{n}\mathbf{1}_n^\top \tilde{\boldsymbol{X}}\boldsymbol{\beta}_c$。那么最小二乘估计分别为
+$$
+\hat{\alpha}_0 = \overline{Y}, \qquad
+\hat{\boldsymbol{\beta}}_c = \left( \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \right)^{-1} \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y},
+$$
+于是有
+$$
+\hat{\beta}_0 = \hat{\alpha}_0 - \frac{1}{n} \mathbf{1}_n^\top \tilde{\boldsymbol{X}} \hat{\boldsymbol{\beta}}_c = \overline{Y} - \sum_{j=1}^{p-1} \overline{x}_j \hat{\beta}_j.
+$$
+实际上，因为
+$$
+\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}
+= \left( \mathbf{I}_n - \frac{1}{n} \mathbf{1}_n \mathbf{1}_n^\top \right) \begin{pmatrix} \tilde{\boldsymbol{x}}_1^\top \\ \tilde{\boldsymbol{x}}_2^\top \\ \vdots \\ \tilde{\boldsymbol{x}}_n^\top \end{pmatrix}
+= \begin{pmatrix} \tilde{\boldsymbol{x}}_1^\top - \overline{\tilde{\boldsymbol{x}}}^\top \\ \tilde{\boldsymbol{x}}_2^\top - \overline{\tilde{\boldsymbol{x}}}^\top \\ \vdots \\ \tilde{\boldsymbol{x}}_n^\top - \overline{\tilde{\boldsymbol{x}}}^\top \end{pmatrix},
+$$
+其中$\overline{\tilde{\boldsymbol{x}}}^\top = (\overline{x}_1, \cdots, \overline{x}_{p-1})$，所以这可以看作一种中心化处理。
+
++ 另一方面，可以沿用上述残差平方和的计算方法得到
+    $$
+    \begin{aligned}
+    \mathrm{RSS} &= \boldsymbol{Y}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y}
+    - \boldsymbol{Y}^\top \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}}
+        \left( \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \right)^{-1}
+        \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y} \\
+    &= \sum_{i=1}^{n} \left( Y_i - \overline{Y} \right)^2
+    - \sum_{i=1}^{n} \left( \hat{Y}_i - \overline{Y} \right)^2.
+    \end{aligned}
+    $$
+    这本质上就是$\mathrm{TSS} = \mathrm{RSS} + \mathrm{ESS}$，由此也可得到决定系数$R^2 = \dfrac{\mathrm{TSS} - \mathrm{RSS}}{\mathrm{TSS}} = \dfrac{\mathrm{ESS}}{\mathrm{TSS}}$，与复相关系数$R = \sqrt{R^2}$。【后续内容会用上】
+
++ 在上述中心化的基础上，我们可以进一步将中心化后的各列向量$\boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{X}_j$（$j=1,\cdots,p-1$）的长度归一化：
+    $$
+    \begin{aligned}
+    \boldsymbol{Y} &= \mathbf{1}_n \alpha_0 + \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \boldsymbol{\beta}_c + \boldsymbol{\epsilon} \\
+    &= \mathbf{1}_n \alpha_0 + \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \boldsymbol{A}^{-1} \boldsymbol{A} \boldsymbol{\beta}_c + \boldsymbol{\epsilon} \\
+    &\triangleq \mathbf{1}_n \alpha_0 + \boldsymbol{Z}\boldsymbol{\gamma} + \boldsymbol{\epsilon},
+    \end{aligned}
+    $$
+    其中$\boldsymbol{Z} \triangleq \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}\boldsymbol{A}^{-1}$，$\boldsymbol{\gamma} \triangleq \boldsymbol{A}\boldsymbol{\beta}_c$，缩放矩阵为
+    $$
+    \boldsymbol{A} = \operatorname{diag}(s_1, \cdots, s_{p-1}), \quad
+    s_j^2 = \|\boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{X}_j\|_2^2 = \boldsymbol{X}_j^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{X}_j = \sum_{i=1}^{n} (x_{ij} - \overline{x}_j)^2.
+    $$
+    而$\boldsymbol{Z}^\top \boldsymbol{Z} = \boldsymbol{A}^{-1} \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \boldsymbol{A}^{-1}$
+    其第$(j,k)$元恰好为第$j$列与第$k$列解释变量的样本相关系数
+    $$
+    r_{jk} = \frac{\sum_{i=1}^{n} (x_{ij} - \overline{x}_j)(x_{ik} - \overline{x}_k)}{s_j s_k},
+    $$
+    因此这就是解释变量的样本相关系数矩阵$\boldsymbol{R}_{\boldsymbol{x}\boldsymbol{x}}$。又因为$\mathbf{1}_n^\top \boldsymbol{Z} = \mathbf{0}_{p-1}^\top$，从而 $\boldsymbol{\gamma}$的最小二乘估计为
+    $$
+    \hat{\boldsymbol{\gamma}}
+    = \left( \boldsymbol{Z}^\top \boldsymbol{Z} \right)^{-1} \boldsymbol{Z}^\top \boldsymbol{Y}
+    = \left( \boldsymbol{A}^{-1} \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \boldsymbol{A}^{-1} \right)^{-1} \boldsymbol{A}^{-1} \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y}
+    = \boldsymbol{R}_{\boldsymbol{x}\boldsymbol{x}}^{-1} \boldsymbol{Z}^\top \boldsymbol{Y},
+    $$
+    然后由$\hat{\boldsymbol{\beta}}_c = \boldsymbol{A}^{-1}\hat{\boldsymbol{\gamma}}$可还原回原斜率参数的估计。【本质是为了计算上的方便】
++ 我们还可以从线性回归的预测角度理解上述估计：考虑均值$\boldsymbol{\mu}$和方差矩阵$\Sigma$的总体$\begin{pmatrix} \tilde{\boldsymbol{x}} \\ Y \end{pmatrix}$中简单随机抽样得到的$n$个样本$\begin{pmatrix} \tilde{\boldsymbol{x}}_i \\ Y_i \end{pmatrix}$（$i = 1, 2, \ldots, n$）。记
+    $$
+    \begin{pmatrix} \tilde{\boldsymbol{X}}^\top \\ \boldsymbol{Y}^\top \end{pmatrix} = \begin{pmatrix} \tilde{\boldsymbol{x}}_1 & \tilde{\boldsymbol{x}}_2 & \cdots & \tilde{\boldsymbol{x}}_n \\ Y_1 & Y_2 & \cdots & Y_n \end{pmatrix}.
+    $$
+    我们可以用矩估计法得到$\boldsymbol{\mu}$和$\Sigma$的估计：
+    $$
+    \begin{aligned}
+    \hat{\boldsymbol{\mu}} &= \frac{1}{n} \begin{pmatrix} \tilde{\boldsymbol{x}}_1 & \tilde{\boldsymbol{x}}_2 & \cdots & \tilde{\boldsymbol{x}}_n \\ Y_1 & Y_2 & \cdots & Y_n \end{pmatrix} \mathbf{1}_n \triangleq \frac{1}{n} \begin{pmatrix} \tilde{\boldsymbol{X}}^\top \\ \boldsymbol{Y}^\top \end{pmatrix} \mathbf{1}_n,\\[5mm]
+    \hat{\Sigma} &= \frac{1}{n} \sum_{i=1}^n \left[ \begin{pmatrix} \tilde{\boldsymbol{x}}_i \\ Y_i \end{pmatrix} - \hat{\boldsymbol{\mu}} \right] \left[ \begin{pmatrix} \tilde{\boldsymbol{x}}_i \\ Y_i \end{pmatrix} - \hat{\boldsymbol{\mu}} \right]^\top \\
+    &= \frac{1}{n} \begin{pmatrix} \tilde{\boldsymbol{x}}_1 & \tilde{\boldsymbol{x}}_2 & \cdots & \tilde{\boldsymbol{x}}_n \\ Y_1 & Y_2 & \cdots & Y_n \end{pmatrix} (\mathbf{I}_n - \frac{1}{n}\mathbf{1}_n\mathbf{1}_n^\top) \begin{pmatrix} \tilde{\boldsymbol{x}}_1^\top & Y_1 \\ \tilde{\boldsymbol{x}}_2^\top & Y_2 \\ \cdots & \cdots \\ \tilde{\boldsymbol{x}}_n^\top & Y_n \end{pmatrix} \\
+    &\triangleq \frac{1}{n} \begin{pmatrix} \tilde{\boldsymbol{X}}^\top \\ \boldsymbol{Y}^\top \end{pmatrix} \boldsymbol{N}_{\mathbf{1}_n} \begin{pmatrix} \tilde{\boldsymbol{X}} & \boldsymbol{Y} \end{pmatrix} \\
+    &= \frac{1}{n} \begin{pmatrix} \tilde{\boldsymbol{X}}^\top\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}} & \tilde{\boldsymbol{X}}^\top\boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{Y} \\ \boldsymbol{Y}^\top\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}} & \boldsymbol{Y}^\top\boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{Y} \end{pmatrix},
+    \end{aligned}
+    $$
+    于是我们可以结合之前最佳线性预测的估计得到
+    $$
+    \hat{\boldsymbol{\beta}}_c = \hat{\Sigma}_{\boldsymbol{x}\boldsymbol{x}}^{-1}\hat{\Sigma}_{\boldsymbol{x}\boldsymbol{Y}} = \left( \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \right)^{-1} \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y}, \quad \hat{\beta}_0 = \hat{\mu}_Y - \hat{\Sigma}_{\boldsymbol{Y}\boldsymbol{x}}\hat{\Sigma}_{\boldsymbol{x}\boldsymbol{x}}^{-1}\mu_{\boldsymbol{x}} = \overline{Y} - \frac{1}{n}\mathbf{1}_n^\top\tilde{\boldsymbol{X}}\hat{\beta}_c.
+    $$
+    这与之前得到的结果一致。

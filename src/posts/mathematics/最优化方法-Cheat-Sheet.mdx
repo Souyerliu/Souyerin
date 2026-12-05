@@ -115,7 +115,7 @@ sticky: true
     同样在范数单位球上，核范数是秩函数的凸包络，因此其在优化中常被用来寻找低秩矩阵。
 + Frobenius范数（F范数）
     $$
-    \|A\|_F=\sqrt{\sum_{i=1}^m\sum_{j=1}^n|a_{ij}|^2}=\sqrt{\text{trace}(A^\top A)}=\sqrt{\sum_{i,j}a_{ij}^2}
+    \|A\|_F=\sqrt{\sum_{i=1}^m\sum_{j=1}^n|a_{ij}|^2}=\sqrt{\text{trace}(A^\top A)}=\sqrt{\sum_{i,j}a_{ij}^2}=\sqrt{\sum_{i=1}^{\min\{m,n\}}\sigma_i^2(A)}
     $$
     其可以看作向量$\ell_2$范数的推广。
     + F范数具有正交不变性：$\|UAV\|_F=\|A\|_F$
@@ -448,7 +448,7 @@ $$
 3. 更新：$\boldsymbol{x}^{(i+1)}=\boldsymbol{x}^{(i)}+t_i\Delta \boldsymbol{x}^{(i)}$
 
 重复直至预设停止条件满足，或者达到最大迭代次数。
-+ 那么为什么梯度下降算法有效？我们可以考虑函数在$\boldsymbol{x}$处的上抛物线包络：
++ 那么为什么梯度下降算法有效？我们可以考虑函数在$\boldsymbol{x}$处的上抛物线近似：
     $$
     g(\boldsymbol{y}) = f(\boldsymbol{x}) + \nabla f(\boldsymbol{x})^\top (\boldsymbol{y} - \boldsymbol{x}) + \frac{1}{2t} \|\boldsymbol{y} - \boldsymbol{x}\|^2
     $$
@@ -533,7 +533,7 @@ $$
 # 近端梯度下降与Nesterov加速
 ## 近端梯度下降
 上述梯度下降算法都假定目标函数可微。那么目标函数不可微时该如何进行迭代优化呢？这里我们就要对梯度下降算法进行推广，即近端梯度下降。
-+ 模型：$f(\boldsymbol{x})=g(\boldsymbol{x})+h(\boldsymbol{x})$，其中$g$为可微凸函数，$h$为正常闭凸函数（定义域非空且不取$-\infty$，可取到最小值）。对此，我们考虑单独对$g$取上抛物线包络：
++ 模型：$f(\boldsymbol{x})=g(\boldsymbol{x})+h(\boldsymbol{x})$，其中$g$为可微凸函数，$h$为正常闭凸函数（定义域非空且不取$-\infty$，可取到最小值）。对此，我们考虑单独对$g$取上抛物线近似：
     $$
     \begin{aligned}
     \boldsymbol{x}^+ &= \argmin_{\boldsymbol{z}} \bar{g}_t(\boldsymbol{z}) + h(\boldsymbol{z}) \\
@@ -860,3 +860,167 @@ $$
 也就是说，这两个形式问题的解的集合实际上只相差使约束形式问题可行但不严格可行的$t$对应的解。这种情况需要单独进行验证。
 
 > 更多应用示例请见练习题集。
+
+# 牛顿法
+> 本学期的DLC内容，但是也在考试范围之内（OMG！）
+
+回顾：对无约束光滑凸优化问题$\min_{\boldsymbol{x}}f(\boldsymbol{x})$，若$f$为可微函数（$\text{dom}f=\R^n$），那么可以用梯度下降算法：
+$$
+\boldsymbol{x}^{(k)} = \boldsymbol{x}^{(k-1)} - t_k \nabla f\bigl(\boldsymbol{x}^{(k-1)}\bigr), \quad k = 1, 2, \dots
+$$
+而进一步假设$f$二次可微，那么就可以采用牛顿法迭代：
+$$
+\boldsymbol{x}^{(k)} = \boldsymbol{x}^{(k-1)} - \left(\nabla^2 f\bigl(\boldsymbol{x}^{(k-1)}\bigr)\right)^{-1} \nabla f\bigl(\boldsymbol{x}^{(k-1)}\bigr), \quad k = 1, 2, \dots
+$$
+其中$\nabla^2 f\bigl(\boldsymbol{x}^{(k-1)}\bigr)$为$f$在$\boldsymbol{x}^{(k-1)}$处的Hessian矩阵。
++ 梯度下降算法的迭代有效性是通过上抛物线近似实现，而牛顿法的有效性则通过更好的二阶近似实现：
+    $$
+    f(\boldsymbol{y}) \approx f(\boldsymbol{x})
+    + \nabla f(\boldsymbol{x})^{\top} (\boldsymbol{y} - \boldsymbol{x})
+    + \frac{1}{2} (\boldsymbol{y} - \boldsymbol{x})^{\top}
+    \bigl(\nabla^{2} f(\boldsymbol{x})\bigr) (\boldsymbol{y} - \boldsymbol{x})
+    $$
+    对右式关于$\boldsymbol{y}$最小化即得上述迭代式。【实际上，如果目标函数是二次函数，那么就可以一步得到最优解】
++ 当然我们也可以从另一个角度理解牛顿法的迭代：寻找方向$\boldsymbol{\nu}$使得$\nabla f(\boldsymbol{x}+\boldsymbol{\nu}) = 0$。令$F(\boldsymbol{x}) = \nabla f(\boldsymbol{x})$，通过一阶近似，考虑$F$在$\boldsymbol{x}$附近的线性化：
+    $$
+    0=F(\boldsymbol{x}+\boldsymbol{\nu})\approx F(\boldsymbol{x})+\nabla F(\boldsymbol{x})\boldsymbol{\nu}
+    $$
+    由此可得$\boldsymbol{\nu} = -\bigl(\nabla F(\boldsymbol{x})\bigr)^{-1} F(\boldsymbol{x})= -\bigl(\nabla^{2} f(\boldsymbol{x})\bigr)^{-1} \nabla f(\boldsymbol{x})$。
+    + 实际上，牛顿等人最初发明这个方法时主要用来求解多项式的根（针对$F$），后来由辛普森将其应用于求解优化问题，从而有了现在的牛顿法。
++ 牛顿法具有仿射不变性：给定$f$，非奇异阵$A \in \mathbb{R}^{n\times n}$。令$\boldsymbol{x} = A\boldsymbol{y}, g(\boldsymbol{y}) = f(A\boldsymbol{y})$，则$g$的牛顿更新为
+    $$
+    \begin{aligned}
+    \boldsymbol{y}^{+}
+    &= \boldsymbol{y} - \bigl(\nabla^{2} g(\boldsymbol{y})\bigr)^{-1} \nabla g(\boldsymbol{y}) \\
+    &= \boldsymbol{y} - \bigl(A^{\top} \nabla^{2} f(A\boldsymbol{y}) A\bigr)^{-1} A^{\top} \nabla f(A\boldsymbol{y}) \\
+    &= \boldsymbol{y} - A^{-1} \bigl(\nabla^{2} f(A\boldsymbol{y})\bigr)^{-1} \nabla f(A\boldsymbol{y})
+    \end{aligned}
+    $$
+    因此
+    $$
+    A\boldsymbol{y}^{+} = A\boldsymbol{y} - \bigl(\nabla^{2} f(A\boldsymbol{y})\bigr)^{-1} \nabla f(A\boldsymbol{y})
+    $$
+    即
+    $$
+    \boldsymbol{x}^{+} = \boldsymbol{x} - \bigl(\nabla^{2} f(\boldsymbol{x})\bigr)^{-1} \nabla f(\boldsymbol{x})
+    $$  
+    故牛顿迭代的进度仿射不变，而梯度下降则没有此性质。其具有如下意义：
+    + 牛顿法的迭代不依赖于变量的坐标表示，例如变量的单位和尺度；
+    + 牛顿法不受条件数影响：条件数大的问题可经线性变换化为条件数小的问题，牛顿法在两个问题上的迭代点一一对应；
+    + 统计中对协变量做标准化或更换单位，相当于对参数做线性变换；这不改变牛顿法每步的拟合值，但会改变梯度下降的收敛速度。
+
+## 阻尼牛顿法
+上述牛顿法不一定收敛（如果初始点离最优点较远），因此实际中经常使用阻尼牛顿法
+$$
+\boldsymbol{x}^{+} = \boldsymbol{x} - t\left(\nabla^{2}f(\boldsymbol{x})\right)^{-1}\nabla f(\boldsymbol{x})
+$$
+这里的步长$t$可由回溯线搜索得到：参数$0< \alpha < \frac12,0< \beta< 1$，初始化步长$t=1$，若
+$$
+f(\boldsymbol{x} + t\boldsymbol{\nu}) > f(\boldsymbol{x}) + \alpha t \nabla f(\boldsymbol{x})^{\top}\boldsymbol{\nu},\quad \boldsymbol{\nu}=-\left(\nabla^{2}f(\boldsymbol{x})\right)^{-1}\nabla f(\boldsymbol{x})
+$$
+则缩减步长$t=\beta t$，否则进行牛顿法更新。
+## 收敛性分析
+在讨论牛顿法的收敛性之前，首先引入牛顿减量这个概念：在点$\boldsymbol{x}$，牛顿减量为
+$$
+\lambda(\boldsymbol{x}) = \left( \nabla f(\boldsymbol{x})^{\top} (\nabla^{2} f(\boldsymbol{x}))^{-1} \nabla f(\boldsymbol{x}) \right)^{1/2}
+$$
+这与 $f(\boldsymbol{x})$ 和其二阶近似的最小值的差有关：
+$$
+\begin{aligned}
+&f(\boldsymbol{x}) - \min_{\boldsymbol{y}} \left( f(\boldsymbol{x}) + \nabla f(\boldsymbol{x})^{\top}(\boldsymbol{y} - \boldsymbol{x}) + \frac{1}{2}(\boldsymbol{y} - \boldsymbol{x})^{\top} \nabla^{2} f(\boldsymbol{x}) (\boldsymbol{y} - \boldsymbol{x}) \right) \\
+&\quad = f(\boldsymbol{x}) - \left( f(\boldsymbol{x}) - \frac{1}{2} \nabla f(\boldsymbol{x})^{\top} (\nabla^{2} f(\boldsymbol{x}))^{-1} \nabla f(\boldsymbol{x}) \right) \\
+&\quad = \frac{1}{2} \lambda(\boldsymbol{x})^{2}
+\end{aligned}
+$$
+其可作为最优性差距$f(\boldsymbol{x})-f^*$的一个估计（$f$为二次函数时两者相等），也可用作停止条件。
++ 牛顿减量的另一种解释：如果更新方向为$\boldsymbol{\nu}=-(\nabla^{2}f(\boldsymbol{x}))^{-1}\nabla f(\boldsymbol{x})$，则
+    $$
+    \lambda(\boldsymbol{x})=\left(\boldsymbol{\nu}^{\top}\nabla^{2}f(\boldsymbol{x})\boldsymbol{\nu}\right)^{1/2}=\|\boldsymbol{\nu}\|_{\nabla^{2}f(\boldsymbol{x})}
+    $$
+    即$\lambda(\boldsymbol{x})$为牛顿方向在Hessian矩阵$\nabla^{2}f(\boldsymbol{x})$下的范数。
++ 牛顿减量也是仿射不变的，即如果$\boldsymbol{x}=A\boldsymbol{y}$，定义$g(\boldsymbol{y})=f(A\boldsymbol{y})$，则$\lambda_{g}(\boldsymbol{y})=\lambda_{f}(\boldsymbol{x})$。
+
+下面我们正式对牛顿法的收敛性进行讨论：假定$f$是二次可微凸函数，定义域$\text{dom}f=\R^n$，且
++ $\nabla f$是Lipschitz连续的，Lipschitz常数为$L$
++ $f$是以常数$m$的强凸性函数
++ $\nabla^2 f$是Lipschitz的，Lipschitz常数为$M$
+
+那么带回溯线搜索的牛顿法满足以下两阶段收敛性限定：
+$$
+f\left(\boldsymbol{x}^{(k)}\right)-f^{*}\leq
+\begin{cases}
+\left(f\left(\boldsymbol{x}^{(0)}\right)-f^{*}\right)-\gamma k & \text{if } k\leq k_{0}\\[6pt]
+\dfrac{2m^{3}}{M^{2}}\left(\dfrac{1}{2}\right)^{2^{k-k_{0}+1}} & \text{if } k>k_{0}
+\end{cases}
+$$
+其中$\displaystyle\gamma=\frac{\alpha\beta^{2}\eta^{2}m}{L^{2}}$，$\eta=\dfrac{\min\{1,3(1-2\alpha)\}m^{2}}{M}$，$k_{0}$为直到$\left\|\nabla f\left(\boldsymbol{x}^{(k_{0}+1)}\right)\right\|_{2}\leq\eta$ 的收敛步数。
+
+由此可得，收敛性满足以下两个阶段：
+- 阻尼阶段：$\left\|\nabla f\left(\boldsymbol{x}^{(k)}\right)\right\|_{2}\geq\eta$，
+    $$
+    f\left(\boldsymbol{x}^{(k+1)}\right)-f\left(\boldsymbol{x}^{(k)}\right)\leq-\gamma
+    $$
+- 纯收敛阶段：$\left\|\nabla f\left(\boldsymbol{x}^{(k)}\right)\right\|_{2}\leq\eta$，回溯性线搜索选择步长$t=1$，且
+    $$
+    \frac{M}{2m^{2}}\left\|\nabla f\left(\boldsymbol{x}^{(k+1)}\right)\right\|_{2}\leq\left(\frac{M}{2m^{2}}\left\|\nabla f\left(\boldsymbol{x}^{(k)}\right)\right\|_{2}\right)^{2}
+    $$
+    一旦进入纯收敛阶段便不会逃出，因为当$\eta\leq \dfrac{m^{2}}{M}$时$\displaystyle\frac{2m^{2}}{M}\left(\frac{M}{2m^{2}}\eta\right)^{2}\leq\eta$。
+    + 我们也可以用牛顿减量理解：由条件可得
+        $$
+        \frac{1}{\sqrt{M}} \left\| \nabla f(\boldsymbol{x}) \right\|_{2} \leq \lambda(\boldsymbol{x}) \leq \frac{1}{\sqrt{m}} \left\| \nabla f(\boldsymbol{x}) \right\|_{2}
+        $$
+        于是纯收敛阶段满足
+        $$
+        \lambda(\boldsymbol{x}) \leq \frac{1}{\sqrt{m}} \left( \frac{m^{2}}{M} \right) = \frac{m^{3/2}}{M}< \sqrt{m}< 1
+        $$
+        因此其落入二次收敛域中。
++ 根据此收敛性，要使得 $f(\boldsymbol{x}^{(k)}) - f^* \le \epsilon$，至多需要
+    $$
+    \underbrace{\frac{f(\boldsymbol{x}^{(0)})-f^{*}}{\gamma}}_{\text{阻尼阶段步数上界}}+\underbrace{\log\log\left(\frac{\epsilon_0}{\epsilon}\right)}_{\text{纯收敛阶段步数上界}}
+    $$
+    步，其中$\epsilon_0 = \dfrac{2m^3}{M^2}$。
+    - 这属于局部R-二次收敛，相比梯度下降的R-线性收敛更快。【注意只是局部收敛速率】
+    - 尽管上述的收敛性上界依赖于多个常量$m, L, M$，但算法的实际计算过程中并不需要考虑。
++ 前面的收敛性分析有两点不足：
+    + 上界依赖通常未知的常数$m, L, M$，且这些常数随坐标变换而改变，而牛顿法本身是仿射不变的
+    + 假设条件排除了$-\log\boldsymbol{x}$等函数（定义域不是全空间，Hessian矩阵在边界附近无界）
+
+    于是我们引入自协调函数（由Nesterov和Nemirovskii在1980年代末提出）：对于$\R$上凸函数$f$，若$|f'''(x)|\leq 2f''(x)^{3/2},\forall x$，则称$f$为自协调函数。【对于$\R^n$上函数，则需要限制到任意直线上均自协调】
+    + 若$g$是自协调的，则$f(x) = g(Ax + b)$也是；
+    + 如果将上述自协调定义中的系数$2$替换为$\kappa$，就会得到$\kappa$-自协调；若$g$是$\kappa$-自协调，则$f(x) =\dfrac{\kappa^2}{4}g(x)$是自协调的。
+
+    对于自协调函数，阻尼牛顿法至多需要
+    $$
+    C(\alpha,\beta)\left(f(\boldsymbol{x}^{(0)})-f^{*}\right)+\log\log\frac{1}{\epsilon}
+    $$
+    步迭代达到$f(\boldsymbol{x}^{(k)})-f^{*}\le\epsilon$，其中 $C(\alpha,\beta)$ 为只依赖于 $\alpha,\beta$ 的常数。
++ 牛顿法的收敛迭代步数往往低于梯度下降，但有两方面代价：
+    + 内存：每次牛顿法的迭代需要$O(n^2)$的内存（$n\times n$的Hessian矩阵）；每次梯度迭代需要$O(n)$的内存（$n$维梯度向量）
+    + 计算：每次牛顿迭代需要$O(n^3)$浮点运算（解稠密$n \times n$线性系统）；每次梯度迭代需要$O(n)$次浮点运算（缩放/加$n$维向量）
+
+    因此，当Hessian矩阵线性系统能够被高效算出时（比如稀疏矩阵或有特殊结构），牛顿法效果较好。
+## 等式约束牛顿法
+考虑问题$\displaystyle \min_{\boldsymbol{x}}f(\boldsymbol{x})\text{ s.t. }A\boldsymbol{x}=\boldsymbol{b}$，可以用变量代换或转化为对偶问题再使用牛顿法，但我们可以更直接地采用等式约束牛顿法。具体而言：
+从满足 $A\boldsymbol{x}^{(0)}=\boldsymbol{b}$ 的 $\boldsymbol{x}^{(0)}$ 开始，重复一下更新步骤
+$$
+\boldsymbol{x}^{+}=\boldsymbol{x}+t\boldsymbol{\nu},\quad\boldsymbol{\nu}=\argmin_{A\boldsymbol{z}=0}\ \nabla f(\boldsymbol{x})^{\top}\boldsymbol{z}+\frac{1}{2}\boldsymbol{z}^{\top}\nabla^{2}f(\boldsymbol{x})\boldsymbol{z}
+$$
+这将保持$\boldsymbol{x}^{+}$在可行集中（$A\boldsymbol{x}^{+}=A\boldsymbol{x}+tA\boldsymbol{\nu}=\boldsymbol{b}$）。而$\boldsymbol{\nu}$ 是等式约束下二次函数最小化问题，由 KKT 条件可知 $\boldsymbol{\nu}$ 满足
+$$
+\begin{bmatrix}
+\nabla^{2}f(\boldsymbol{x}) & A^{\top}\\
+A & 0
+\end{bmatrix}
+\begin{bmatrix}
+\boldsymbol{\nu}\\
+\boldsymbol{w}
+\end{bmatrix}
+=
+\begin{bmatrix}
+-\nabla f(\boldsymbol{x})\\
+0
+\end{bmatrix}
+$$
+因此牛顿法的方向可由求解一个线性系统得到（尽管维度更高）。
+## 拟牛顿法
+> 本部分不在考试范围内，但出于内容的完整性，笔者还是决定记一下。~留给考试后的自己吧~
