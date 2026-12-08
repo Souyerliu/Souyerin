@@ -345,7 +345,7 @@ $$
         $$
         \min_{\boldsymbol{x}} \quad f_0(\boldsymbol{x}) + I_C(\boldsymbol{x})
         $$
-        其中$I_C(\boldsymbol{x})$为指示函数（$I_C(\boldsymbol{x}) = \begin{cases}0&\text{if } \boldsymbol{x} \in C\\\infty,&\text{if }\boldsymbol{x} \notin C\end{cases}$）；
+        其中$I_C(\boldsymbol{x})$为指示函数（$I_C(\boldsymbol{x}) = \begin{cases}0&\text{if } \boldsymbol{x} \in C\\\infty,&\text{if }\boldsymbol{x} \not\in C\end{cases}$）；
         > 因为$C$为凸集时$I_C$为凸函数，所以凸优化问题总可写成无约束形式。
 4. 一阶最优条件：假设凸优化问题中的目标函数$f_0$可微分，则
     + 若$\boldsymbol{x}, \boldsymbol{y} \in \text{dom } f_0$，有
@@ -423,7 +423,7 @@ $$
 + 下面我们进一步讨论迭代算法的（渐近）收敛速度。首先定义两种收敛阶：
     + Q-收敛速度（这里的Q表示商，Quotient）：对于收敛于$\boldsymbol{x}^*$的迭代点列$\{\boldsymbol{x}^{(k)}\}$，如果满足
         $$
-        \lim_{k\to\infty}\frac{\left\| \boldsymbol{x}^{(k+1)} - \boldsymbol{x}^* \right\|}{\left\| \boldsymbol{x}^{(k)} - \boldsymbol{x}^* \right\|^q}\triangleq\lim_{k\to\infty}\frac{e_{k+1}}{e_k} = a
+        \lim_{k\to\infty}\frac{\left\| \boldsymbol{x}^{(k+1)} - \boldsymbol{x}^* \right\|}{\left\| \boldsymbol{x}^{(k)} - \boldsymbol{x}^* \right\|^q}\triangleq\lim_{k\to\infty}\frac{e_{k+1}}{e_k^q} = a
         $$
         其中$q>1,a\in(0,+\infty)$或$q=1,a\in[0,1]$，那么就称$\{\boldsymbol{x}^{(k)}\}$满足Q-收敛。（默认要求$\boldsymbol{x}^{(k)}\neq\boldsymbol{x}^*$）特别地，
         + 当$q=1,a\in(0,1)$时，称为Q-线性收敛；【当然也允许在$(0,a]$之间振荡】
@@ -569,7 +569,7 @@ $$
     2. $h = I_C$: 投影梯度下降   
         对于给定非空闭凸集$C\subseteq\R^n$，可定义投影算子
         $$
-        \operatorname{prox}_{I_C,t}(\boldsymbol{x}) = \argmin_{\boldsymbol{z}} \frac{1}{2t}\|\boldsymbol{x} - \boldsymbol{z}\|_2^2 + I_C(\boldsymbol{z})= \argmin_{\boldsymbol{z} \in C} \|\boldsymbol{x} - \boldsymbol{z}\|_2^2
+        \operatorname{prox}_{I_C,t}(\boldsymbol{x}) = \argmin_{\boldsymbol{z}} \left\{\frac{1}{2t}\|\boldsymbol{x} - \boldsymbol{z}\|_2^2 + I_C(\boldsymbol{z})\right\}= \argmin_{\boldsymbol{z} \in C} \|\boldsymbol{x} - \boldsymbol{z}\|_2^2
         $$
         于是梯度下降更新步骤为
         $$
@@ -1001,11 +1001,11 @@ $$
     因此，当Hessian矩阵线性系统能够被高效算出时（比如稀疏矩阵或有特殊结构），牛顿法效果较好。
 ## 等式约束牛顿法
 考虑问题$\displaystyle \min_{\boldsymbol{x}}f(\boldsymbol{x})\text{ s.t. }A\boldsymbol{x}=\boldsymbol{b}$，可以用变量代换或转化为对偶问题再使用牛顿法，但我们可以更直接地采用等式约束牛顿法。具体而言：
-从满足 $A\boldsymbol{x}^{(0)}=\boldsymbol{b}$ 的 $\boldsymbol{x}^{(0)}$ 开始，重复一下更新步骤
+从满足 $A\boldsymbol{x}^{(0)}=\boldsymbol{b}$ 的 $\boldsymbol{x}^{(0)}$ 开始，重复以下更新步骤
 $$
-\boldsymbol{x}^{+}=\boldsymbol{x}+t\boldsymbol{\nu},\quad\boldsymbol{\nu}=\argmin_{A\boldsymbol{z}=0}\ \nabla f(\boldsymbol{x})^{\top}\boldsymbol{z}+\frac{1}{2}\boldsymbol{z}^{\top}\nabla^{2}f(\boldsymbol{x})\boldsymbol{z}
+\boldsymbol{x}^{+}=\boldsymbol{x}+t\boldsymbol{\nu},\quad\boldsymbol{\nu}=\argmin_{A\boldsymbol{z}=0}\left\{ \nabla f(\boldsymbol{x})^{\top}\boldsymbol{z}+\frac{1}{2}\boldsymbol{z}^{\top}\nabla^{2}f(\boldsymbol{x})\boldsymbol{z}\right\}
 $$
-这将保持$\boldsymbol{x}^{+}$在可行集中（$A\boldsymbol{x}^{+}=A\boldsymbol{x}+tA\boldsymbol{\nu}=\boldsymbol{b}$）。而$\boldsymbol{\nu}$ 是等式约束下二次函数最小化问题，由 KKT 条件可知 $\boldsymbol{\nu}$ 满足
+这将保持$\boldsymbol{x}^{+}$在可行集中（$A\boldsymbol{x}^{+}=A\boldsymbol{x}+tA\boldsymbol{\nu}=\boldsymbol{b}$）。而$\boldsymbol{\nu}$是等式约束下二次函数最小化问题，由 KKT 条件可知$\boldsymbol{\nu}$满足
 $$
 \begin{bmatrix}
 \nabla^{2}f(\boldsymbol{x}) & A^{\top}\\

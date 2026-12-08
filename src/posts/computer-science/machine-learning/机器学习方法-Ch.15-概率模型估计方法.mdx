@@ -434,7 +434,7 @@ Metropolis-Hastings算法已经在[随机过程Cheat Sheet](https://souyerin.net
 在阐述吉布斯抽样之前，先介绍满条件分布：
 + 设$\mathbf{x} = (x_1, x_2, \cdots, x_k)^\top$为$k$维随机变量，对应的马尔科夫链平稳分布$\pi_{\mathbf{x}} = \pi_{(x_1, x_2, \cdots, x_k)}$。如果条件概率分布$p(\mathbf{x}_I | \mathbf{x}_{-I})$中所有$k$个分量全部出现，其中
     $$
-    \mathbf{x}_I = \{x_i, i \in I\},\,\mathbf{x}_{-I} = \{x_i, i \notin I\},\quad I \subseteq K = \{1, 2, \cdots, k\}
+    \mathbf{x}_I = \{x_i, i \in I\},\,\mathbf{x}_{-I} = \{x_i, i \not\in I\},\quad I \subseteq K = \{1, 2, \cdots, k\}
     $$
     那么称这种条件概率分布为满条件分布。
     + 满条件分布有以下性质：对任意的$\mathbf{x} \in \mathcal{X}$和任意的$I \subseteq K$，有

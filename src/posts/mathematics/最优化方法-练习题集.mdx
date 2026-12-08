@@ -6,6 +6,7 @@ tags:
     - 运筹学
     - 最优化理论
 cover: ./最优化方法-练习题集/cover.jpg
+sticky: true
 ---
 
 > 题目来源：课件例题、作业练习题、[最优化：建模、算法与理论（第二版）](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=690a3121e119ac97291c71df)教材习题
@@ -53,7 +54,7 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>某程序最小化 $f(x)=\frac12(x-10)^2$，从 $x=0$ 出发，固定步长 $10^{-8}$。第一步后发现相邻迭代点之差小于 $10^{-6}$，就宣布已收敛。计算第一步所得点、该点处梯度与实际目标误差，解释问题所在并提出更有意义的停机条件。</p>
+            <p>某程序最小化 $\displaystyle f(x)=\frac12(x-10)^2$，从 $x=0$ 出发，固定步长 $10^{-8}$。第一步后发现相邻迭代点之差小于 $10^{-6}$，就宣布已收敛。计算第一步所得点、该点处梯度与实际目标误差，解释问题所在并提出更有意义的停机条件。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -72,14 +73,14 @@ cover: ./最优化方法-练习题集/cover.jpg
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
-                设奇异值为 $\sigma_1,\dots,\sigma_r>0$。第一个不等号：$\bigl(\sum\sigma_i\bigr)^2=\sum\sigma_i^2+2\sum_{i<j}\sigma_i\sigma_j\ge\sum\sigma_i^2$。第二个不等号：由柯西-施瓦茨不等式 $\sum_{i=1}^r1\cdot\sigma_i\le\sqrt r\sqrt{\sum\sigma_i^2}$。
+                设奇异值为 $\sigma_1,\dots,\sigma_r>0$。第一个不等号：$\displaystyle \bigl(\sum\sigma_i\bigr)^2=\sum\sigma_i^2+2\sum_{i<j}\sigma_i\sigma_j\ge\sum\sigma_i^2$。第二个不等号：由柯西-施瓦茨不等式 $\displaystyle \sum_{i=1}^r1\cdot\sigma_i\le\sqrt r\sqrt{\sum\sigma_i^2}$。
             </div>
         </details>
     </div>
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>给定 $C=\{(x_1,x_2):x_1+x_2=1,\ x_1,x_2\ge0\}$，说明 $(1,0)^\top$ 是否为 $\min_{\boldsymbol{x}\in C}\frac12\|\boldsymbol{x}-(3,1)^\top\|_2^2$ 的解。要求使用约束问题的一阶最优性条件，不要枚举。</p>
+            <p>给定 $C=\{(x_1,x_2):x_1+x_2=1,\ x_1,x_2\ge0\}$，说明 $(1,0)^\top$ 是否为 $\displaystyle \min_{\boldsymbol{x}\in C}\frac12\|\boldsymbol{x}-(3,1)^\top\|_2^2$ 的解。要求使用约束问题的一阶最优性条件，不要枚举。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -91,12 +92,12 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>设 $\boldsymbol X=\begin{bmatrix}1&1\\1&1\\0&0\end{bmatrix}$。计算 $\boldsymbol X^\top\boldsymbol X$，求奇异值、秩及一个紧凑 SVD，并求谱范数、核范数、Frobenius 范数，验证 $\|\boldsymbol X\|_F^2=\operatorname{tr}(\boldsymbol X^\top\boldsymbol X)$。</p>
+            <p>设 $\displaystyle \boldsymbol X=\begin{bmatrix}1&1\\1&1\\0&0\end{bmatrix}$。计算 $\boldsymbol X^\top\boldsymbol X$，求奇异值、秩及一个紧凑 SVD，并求谱范数、核范数、Frobenius 范数，验证 $\|\boldsymbol X\|_F^2=\operatorname{tr}(\boldsymbol X^\top\boldsymbol X)$。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
-                $\boldsymbol X^\top\boldsymbol X=\begin{bmatrix}2&2\\2&2\end{bmatrix}$，特征值 4、0，奇异值 2、0，秩 1。紧凑 SVD：$\boldsymbol X=2\boldsymbol u\boldsymbol v^\top$，$\boldsymbol u=(1,1,0)^\top/\sqrt2,\ \boldsymbol v=(1,1)^\top/\sqrt2$。
+                $\displaystyle \boldsymbol X^\top\boldsymbol X=\begin{bmatrix}2&2\\2&2\end{bmatrix}$，特征值 4、0，奇异值 2、0，秩 1。紧凑 SVD：$\boldsymbol X=2\boldsymbol u\boldsymbol v^\top$，$\boldsymbol u=(1,1,0)^\top/\sqrt2,\ \boldsymbol v=(1,1)^\top/\sqrt2$。
 
                 三种范数均为 2；$\|\boldsymbol X\|_F^2=4=\operatorname{tr}(\boldsymbol X^\top\boldsymbol X)$。
             </div>
@@ -116,9 +117,95 @@ cover: ./最优化方法-练习题集/cover.jpg
         <div class="quiz-question">
             <p>若可微凸函数在闭凸集 $C$ 上最小化，则每个最优点都满足 $\nabla f(\boldsymbol{x}^*)=0$。</p>
             <div class="quiz-answer">
-                反例：$\min_{x\ge0}x$，最优点 $0$ 处导数为 1。约束问题的最优性条件是 $\nabla f(\boldsymbol{x}^*)^\top(\boldsymbol{y}-\boldsymbol{x}^*)\ge0,\ \forall\boldsymbol y\in C$。
+                反例：$\displaystyle \min_{x\ge0}x$，最优点 $0$ 处导数为 1。约束问题的最优性条件是 $\nabla f(\boldsymbol{x}^*)^\top(\boldsymbol{y}-\boldsymbol{x}^*)\ge0,\ \forall\boldsymbol y\in C$。
             </div>
         </div>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>设 $B_\infty=\{\boldsymbol x:\|\boldsymbol x\|_\infty\le1\}$。证明 $\|\boldsymbol x\|_1$ 是 $\|\boldsymbol x\|_0$ 在 $B_\infty$ 上的凸包络（最大的凸下界函数）。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                先说明 $\|\boldsymbol x\|_1$ 是凸函数，且在 $B_\infty$ 上 $\|\boldsymbol x\|_1\le\|\boldsymbol x\|_0$（非零坐标满足 $|x_i|\le1$），所以它是一个凸下界。
+
+                再设 $q$ 是 $B_\infty$ 上满足 $q\le\|\cdot\|_0$ 的任意凸函数。固定 $\boldsymbol x$ 所在的象限，$\boldsymbol x$ 可写成该象限内立方体顶点 $\boldsymbol\sigma_j$（坐标取 $0$ 或该象限对应的 $\pm1$）的凸组合 $\displaystyle \boldsymbol x=\sum_j\theta_j\boldsymbol\sigma_j$。顶点满足 $\|\boldsymbol\sigma_j\|_0=\|\boldsymbol\sigma_j\|_1$，由凸性
+                $$
+                q(\boldsymbol x)\le\sum_j\theta_jq(\boldsymbol\sigma_j)\le\sum_j\theta_j\|\boldsymbol\sigma_j\|_1=\|\boldsymbol x\|_1,
+                $$
+                最后一个等号是因为 $\ell_1$ 在固定象限上是线性函数。故任何凸下界都不超过 $\ell_1$，$\ell_1$ 是最大凸下界。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>考虑 $\min f(\boldsymbol x)=x_1^2+2x_2^2+4x_1+4x_2$。(a) 证明从 $\boldsymbol x^{(1)}=(0,0)^\top$ 出发、使用精确线搜索的最速下降法产生的点列为 $\displaystyle \boldsymbol x^{(k+1)}=\bigl(\frac2{3^k}-2,\ (-\frac13)^k-1\bigr)^\top$；(b) 该点列收敛到哪里？收敛速度如何？</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                最优解 $\boldsymbol x^*=(-2,-1)^\top$。记 $\boldsymbol e=\boldsymbol x-\boldsymbol x^*$，则 $f=e_1^2+2e_2^2+\text{常数}$，$\boldsymbol g=(2e_1,4e_2)^\top$，Hessian $\operatorname{diag}(2,4)$。精确步长 $\displaystyle t=\frac{\boldsymbol g^\top\boldsymbol g}{\boldsymbol g^\top\boldsymbol H\boldsymbol g}=\frac{4e_1^2+16e_2^2}{8e_1^2+64e_2^2}$。
+
+                归纳：断言 $\boldsymbol e^{(k+1)}=(2/3^k,(-1/3)^k)^\top$（$k\ge0$）。$k=0$ 时 $\boldsymbol e^{(1)}=\boldsymbol x^{(1)}-\boldsymbol x^*=(2,1)^\top$，成立。若 $\boldsymbol e^{(k+1)}=(2/3^k,(-1/3)^k)$，则 $e_1^2=4/9^k,\ e_2^2=1/9^k$，$t$ 的分子 $=16/9^k+16/9^k=32/9^k$，分母 $=32/9^k+64/9^k=96/9^k$，所以 $t=1/3$。于是
+                $$
+                \boldsymbol e^{(k+2)}=(e_1-\frac13\cdot2e_1,\ e_2-\frac13\cdot4e_2)=\bigl(\frac13e_1,-\frac13e_2\bigr)=\bigl(2/3^{k+1},(-1/3)^{k+1}\bigr),
+                $$
+                断言对 $k+1$ 成立，即 $\displaystyle \boldsymbol x^{(k+1)}=\boldsymbol x^*+(2/3^k,(-1/3)^k)=\bigl(\frac2{3^k}-2,(-\frac13)^k-1\bigr)$。
+
+                (b) 收敛到 $\boldsymbol x^*=(-2,-1)^\top$，且 $\displaystyle \|\boldsymbol e^{(k+1)}\|=\frac13\|\boldsymbol e^{(k)}\|$，为 Q-线性收敛，收敛比 $1/3$（条件数 $\kappa=2$，对应 $(\kappa-1)/(\kappa+1)=1/3$）。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>考虑 $f(\boldsymbol x)=x_1^2+x_2^2$ 与点列 $\boldsymbol x_k=(1+2^{-k})(\cos k,\sin k)^\top$。(a) $\{f(\boldsymbol x_k)\}$ 是否收敛？速度如何？(b) $\{\boldsymbol x_k\}$ 是否收敛？</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) $f(\boldsymbol x_k)=(1+2^{-k})^2\to1$。误差 $f(\boldsymbol x_k)-1=2^{1-k}+4^{-k}$，误差比 $\to1/2$，故 Q-线性收敛，比值 $1/2$。
+
+                (b) $\|\boldsymbol x_k\|\to1$，但方向 $(\cos k,\sin k)$ 在单位圆上不断转动（$k$ 取遍模 $2\pi$ 稠密），不收敛，所以 $\{\boldsymbol x_k\}$ 发散（只有函数值收敛）。这说明目标函数值收敛不蕴含迭代点收敛。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>(a) 给定 $\boldsymbol c\in\mathbb R^n$，讨论 $\displaystyle \min\boldsymbol c^\top\boldsymbol x\ \text{s.t. }\sum_ix_i=1,\ \boldsymbol x\succeq0$ 的最优解。(b) 给定 $\boldsymbol A\in\mathbb S^n,\ \boldsymbol c\ne0$，分情况讨论 $\min\boldsymbol c^\top\boldsymbol x\ \text{s.t. }\boldsymbol x^\top\boldsymbol A\boldsymbol x\le1$。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) 对可行 $\boldsymbol x$，$\displaystyle \boldsymbol c^\top\boldsymbol x\ge(\min_ic_i)\sum_ix_i=\min_ic_i$，在 $\boldsymbol x=\boldsymbol e_i$（$c_i=\min c$）处取等。最优值 $\displaystyle \min_ic_i$，最优解集为 $\displaystyle \operatorname{conv}\{\boldsymbol e_i:c_i=\min_jc_j\}$。
+
+                (b) 分情况：
+                - $\boldsymbol A\succ0$：最优解 $\displaystyle \boldsymbol x^*=-\frac{\boldsymbol A^{-1}\boldsymbol c}{\sqrt{\boldsymbol c^\top\boldsymbol A^{-1}\boldsymbol c}}$，最优值 $-\sqrt{\boldsymbol c^\top\boldsymbol A^{-1}\boldsymbol c}$（Lagrange 乘子法 / Cauchy–Schwarz）。
+                - $\boldsymbol A\succeq0$ 奇异：若 $\boldsymbol c\not\in\operatorname{Range}(\boldsymbol A)$，存在 $\boldsymbol d\in\operatorname{Null}(\boldsymbol A)$ 使 $\boldsymbol c^\top\boldsymbol d<0$，沿 $t\boldsymbol d$ 可行，无下界（最优值 $-\infty$）；若 $\boldsymbol c\in\operatorname{Range}(\boldsymbol A)$，最优解 $\displaystyle -\frac{\boldsymbol A^\dagger\boldsymbol c}{\sqrt{\boldsymbol c^\top\boldsymbol A^\dagger\boldsymbol c}}$，最优值 $-\sqrt{\boldsymbol c^\top\boldsymbol A^\dagger\boldsymbol c}$。
+                - $\boldsymbol A$ 有负特征值（取单位特征向量 $\boldsymbol v$）：对任意 $\boldsymbol y\perp\boldsymbol v$，当 $s$ 足够大时 $(\boldsymbol y+s\boldsymbol v)^\top\boldsymbol A(\boldsymbol y+s\boldsymbol v)\le1$ 可行，而 $\boldsymbol c^\top(\boldsymbol y+s\boldsymbol v)$ 可任意小（$\boldsymbol c$ 在 $\boldsymbol v^\perp$ 上有分量时让 $\boldsymbol y$ 趋于无穷，否则 $\boldsymbol c\parallel\boldsymbol v$ 时让 $s$ 取适当符号趋于无穷），无下界。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>分析对称矩阵特征值问题 $\min\boldsymbol x^\top\boldsymbol A\boldsymbol x\ \text{s.t. }\|\boldsymbol x\|_2=1$（$\boldsymbol A=\boldsymbol A^\top$）的所有局部极小点、鞍点和全局极小点。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                设特征值 $\lambda_1\le\dots\le\lambda_n$。一阶条件（KKT）：$\boldsymbol A\boldsymbol x=\lambda\boldsymbol x$，所以驻点就是单位特征向量。
+
+                设 $\boldsymbol x=\boldsymbol u_i$（对应 $\lambda_i$），在切空间 $\boldsymbol v\perp\boldsymbol x$ 上，Lagrange 函数 Hessian 的二次型为 $\displaystyle 2\boldsymbol v^\top(\boldsymbol A-\lambda_i\boldsymbol I)\boldsymbol v=2\sum_{j\ne i}(\lambda_j-\lambda_i)c_j^2$（$c_j$ 为 $\boldsymbol v$ 在特征向量基下的坐标）。
+
+                - 若 $\lambda_i=\lambda_1$（最小特征值）：二次型 $\ge0$，且目标值 $\boldsymbol x^\top\boldsymbol A\boldsymbol x\ge\lambda_1$，故该特征空间中的所有单位向量都是全局极小点，且没有其他局部极小点。
+                - 若存在 $\lambda_j<\lambda_i$：取 $\boldsymbol v=\boldsymbol u_j$ 二次型为负，说明存在下降方向，不是局部极小点；若同时存在 $\lambda_k>\lambda_i$，则为鞍点；$\lambda_i=\lambda_n$（最大特征值，且 $\lambda_n>\lambda_1$）对应全局极大点。
+            </div>
+        </details>
     </div>
 </div>
 
@@ -152,7 +239,7 @@ cover: ./最优化方法-练习题集/cover.jpg
             <div class="mdx-collapse__content">
                 $f$ 凸：指数函数凸且单调递增，内函数 $x^2$ 凸。
 
-                $g$ 非凸：$g''(x)=\dfrac{2(1-x^2)}{(1+x^2)^2}$ 在 $|x|>1$ 时为负。
+                $g$ 非凸：$\displaystyle g''(x)=\frac{2(1-x^2)}{(1+x^2)^2}$ 在 $|x|>1$ 时为负。
 
                 $h$ 凸：$1/u$ 在 $u>0$ 上凸且单调递减，$2-x^2$ 在定义域内为正的凹函数，满足“凸、递减函数复合凹函数仍为凸”的复合规则。
             </div>
@@ -184,7 +271,7 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>设 $F(\boldsymbol{x},\boldsymbol{y})$ 联合凸、$C$ 为非空凸集，$g(\boldsymbol{x})=\inf_{\boldsymbol{y}\in C}F(\boldsymbol{x},\boldsymbol{y})$ 为有限值函数。证明 $g$ 是凸函数。</p>
+            <p>设 $F(\boldsymbol{x},\boldsymbol{y})$ 联合凸、$C$ 为非空凸集，$\displaystyle g(\boldsymbol{x})=\inf_{\boldsymbol{y}\in C}F(\boldsymbol{x},\boldsymbol{y})$ 为有限值函数。证明 $g$ 是凸函数。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -228,37 +315,117 @@ cover: ./最优化方法-练习题集/cover.jpg
         </details>
     </div>
 
-    <div class="quiz-item false" data-quiz-type="false">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>闭凸集在任意线性映射下的像一定是闭凸集。</p>
-            <div class="quiz-answer">
-                凸性保持，闭性不一定。反例：$C=\{(x,y):x>0,xy\ge1\}$ 是闭凸集，其在第一坐标的投影为 $(0,\infty)$。
-            </div>
+            <p>(a) 设 $C$ 为凸集，$\boldsymbol x_1,\dots,\boldsymbol x_k\in C$，$\displaystyle \theta_i\ge0,\ \sum_i\theta_i=1$。证明 $\displaystyle \sum_i\theta_i\boldsymbol x_i\in C$（对任意 $k$）；</p>
+            <p>(b) 证明在有界多面体上，凸函数的最大值一定在某个顶点上取到（提示：有界多面体是其顶点的凸包）。</p>
         </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) 对 $k$ 归纳。$k=1,2$ 由定义成立。设对 $k-1$ 成立，若 $\theta_k=1$ 结论显然；否则令 $s=1-\theta_k>0$，则
+                $$
+                \sum_{i=1}^k\theta_i\boldsymbol x_i=s\sum_{i=1}^{k-1}\frac{\theta_i}{s}\boldsymbol x_i+\theta_k\boldsymbol x_k,
+                $$
+                括号内权重 $\theta_i/s$ 非负且和为 1，由归纳假设属于 $C$，再由 $k=2$ 的凸性定义得证。
+
+                (b) 设多面体为 $\operatorname{conv}\{\boldsymbol v_1,\dots,\boldsymbol v_k\}$，$f$ 凸。任一点 $\displaystyle \boldsymbol x=\sum_i\theta_i\boldsymbol v_i$，由 (a) 与 Jensen 不等式
+                $$
+                f(\boldsymbol x)\le\sum_i\theta_if(\boldsymbol v_i)\le\max_if(\boldsymbol v_i),
+                $$
+                故最大值在某个顶点取到。
+            </div>
+        </details>
     </div>
 
-    <div class="quiz-item false" data-quiz-type="false">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>任意闭集的凸包一定是闭集。</p>
-            <div class="quiz-answer">
-                反例：取 $S=\{(0,0)\}\cup\{(1,y):y\ge0\}$，凸包包含 $\left(\dfrac1k,1\right)$（$k\ge1$），却不包含极限 $(0,1)$。
-            </div>
+            <p>(a) 举例说明 $\mathbb R^2$ 上闭集的凸包不一定是闭集；</p>
+            <p>(b) 判断 $S=\{y_1\boldsymbol a_1+y_2\boldsymbol a_2:\ |y_1|\le1,|y_2|\le1\}$（$\boldsymbol a_1,\boldsymbol a_2\in\mathbb R^n$ 线性无关）是否为多面体，若是写成 $\{\boldsymbol x:\boldsymbol A\boldsymbol x\preceq\boldsymbol b,\boldsymbol F\boldsymbol x=\boldsymbol g\}$；</p>
+            <p>(c) 判断 $S'=\{\boldsymbol x\in\mathbb R^n:\boldsymbol x\succeq0,\ \boldsymbol x^\top\boldsymbol y\le1\ \text{对所有 }\|\boldsymbol y\|_2=1\}$（$n\ge2$）是否为多面体。</p>
         </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) 取 $S=\{(0,0)\}\cup\{(1,y):y\ge0\}$ 为闭集，凸包含 $(1/k,1)$（$k\ge1$），极限 $(0,1)$ 不在凸包中，故凸包不闭。
+
+                (b) 是。记 $\boldsymbol M=[\boldsymbol a_1\ \boldsymbol a_2]$，$\boldsymbol x\in S$ 当且仅当 $\boldsymbol x\in\operatorname{span}\{\boldsymbol a_1,\boldsymbol a_2\}$ 且系数 $\boldsymbol y=(\boldsymbol M^\top\boldsymbol M)^{-1}\boldsymbol M^\top\boldsymbol x$ 满足 $|y_i|\le1$。取 $\boldsymbol F$ 的行张成 $\operatorname{span}\{\boldsymbol a_1,\boldsymbol a_2\}$ 的正交补，$\boldsymbol g=0$（等式 $\boldsymbol F\boldsymbol x=0$ 保证 $\boldsymbol x$ 在该平面内），再取 $\displaystyle \boldsymbol A=\begin{bmatrix}\boldsymbol N\\-\boldsymbol N\end{bmatrix}$，$\boldsymbol N=(\boldsymbol M^\top\boldsymbol M)^{-1}\boldsymbol M^\top$，$\boldsymbol b=\boldsymbol 1$。
+
+                (c) 否。$\displaystyle \sup_{\|\boldsymbol y\|=1}\boldsymbol x^\top\boldsymbol y=\|\boldsymbol x\|_2$，故 $S'=\{\boldsymbol x\succeq0,\|\boldsymbol x\|_2\le1\}$，是单位球落在第一卦限的部分。它含有一段圆弧，有无穷多个极点，而多面体只有有限个顶点，所以不是多面体。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>(a) 举例说明严格凸函数不一定能取到极小值；(b) 举例说明二阶可微的严格凸函数其 Hessian 不一定处处正定（即“$\nabla^2f\succ0$ 处处成立 $\Rightarrow$ $f$ 严格凸”的逆命题不成立）。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) $f(x)=e^x$ 在 $\mathbb R$ 上严格凸（$f''=e^x>0$），$\inf f=0$ 但对任何 $x$ 都有 $f(x)>0$，下确界取不到。
+
+                (b) $f(x)=x^4$：$f'(x)=4x^3$ 严格单调递增，因此 $f$ 严格凸；但 $f''(0)=0$，Hessian 在 $x=0$ 处不正定。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>证明：$f$ 是凸函数当且仅当对任意 $\boldsymbol x\in\operatorname{dom}f,\ \boldsymbol v\in\mathbb R^n$，函数 $g(t)=f(\boldsymbol x+t\boldsymbol v)$，$\operatorname{dom}g=\{t:\boldsymbol x+t\boldsymbol v\in\operatorname{dom}f\}$ 是凸函数。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                必要性：$g$ 是 $f$ 与仿射映射 $t\mapsto\boldsymbol x+t\boldsymbol v$ 的复合，$\operatorname{dom}g$ 是凸集 $\operatorname{dom}f$ 的原像，故凸；且 $g(\theta t_1+(1-\theta)t_2)=f(\theta(\boldsymbol x+t_1\boldsymbol v)+(1-\theta)(\boldsymbol x+t_2\boldsymbol v))\le\theta g(t_1)+(1-\theta)g(t_2)$。
+
+                充分性：任取 $\boldsymbol x_1,\boldsymbol x_2\in\operatorname{dom}f$，令 $\boldsymbol x=\boldsymbol x_1,\ \boldsymbol v=\boldsymbol x_2-\boldsymbol x_1$，则 $0,1\in\operatorname{dom}g$，$\operatorname{dom}g$ 凸给出 $\theta\in[0,1]$ 时 $\theta\boldsymbol x_2+(1-\theta)\boldsymbol x_1\in\operatorname{dom}f$（即 $\operatorname{dom}f$ 为凸集），且 $g$ 凸给出 $f(\boldsymbol x_1+\theta\boldsymbol v)=g(\theta)\le(1-\theta)g(0)+\theta g(1)=(1-\theta)f(\boldsymbol x_1)+\theta f(\boldsymbol x_2)$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>(1) 证明 $\displaystyle f(\boldsymbol x)=\bigl(\sum_{i=1}^n x_i^{1/2}\bigr)^2$ 在 $\mathbb R^n_{++}$ 上为凹函数；(2) 证明 $\displaystyle f(\boldsymbol x)=-\bigl(\prod_{i=1}^nx_i\bigr)^{1/n}$ 在 $\mathbb R^n_{++}$ 上为凸函数。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (1) 记 $\displaystyle g=\sum_i\sqrt{x_i}$，$f=g^2$。$\nabla f=2g\nabla g$，$\nabla^2f=2\nabla g\nabla g^\top+2g\nabla^2g$，其中 $\displaystyle \nabla g_i=\frac1{2\sqrt{x_i}}$，$\displaystyle \nabla^2g=\operatorname{diag}\bigl(-\frac1{4x_i^{3/2}}\bigr)$。于是
+                $$
+                \boldsymbol v^\top\nabla^2f\,\boldsymbol v=\frac12\Bigl(\sum_i\frac{v_i}{\sqrt{x_i}}\Bigr)^2-\frac12\Bigl(\sum_j\sqrt{x_j}\Bigr)\Bigl(\sum_i\frac{v_i^2}{x_i^{3/2}}\Bigr).
+                $$
+                取 $a_i=v_i/x_i^{3/4},\ b_i=x_i^{1/4}$，Cauchy–Schwarz：$\displaystyle (\sum a_ib_i)^2\le\sum a_i^2\sum b_i^2$，正是 $\displaystyle (\sum v_i/\sqrt{x_i})^2\le(\sum v_i^2/x_i^{3/2})(\sum\sqrt{x_i})$。故 $\nabla^2f\preceq0$，$f$ 凹。
+
+                (2) 记 $\displaystyle G=(\prod x_i)^{1/n}$，则 $\displaystyle \nabla G_i=\frac{G}{nx_i}$，$\displaystyle \nabla^2G_{ij}=\frac G{n^2x_ix_j}-\delta_{ij}\frac G{nx_i^2}$，
+                $$
+                \boldsymbol v^\top\nabla^2G\,\boldsymbol v=\frac G{n^2}\Bigl[\Bigl(\sum_i\frac{v_i}{x_i}\Bigr)^2-n\sum_i\frac{v_i^2}{x_i^2}\Bigr]\le0
+                $$
+                （Cauchy–Schwarz）。所以 $G$ 凹，$-G$ 凸。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>(1) 证明 $f(\boldsymbol X)=-\log\det\boldsymbol X$ 在 $\mathbb S^n_{++}$ 上是凸函数；(2) 证明 $f(\boldsymbol X)=\operatorname{trace}(\boldsymbol X^{-1})$ 在 $\mathbb S^n_{++}$ 上是凸函数。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                利用“凸性等价于限制在任意直线上凸”：取 $\boldsymbol X\succ0$，$\boldsymbol V\in\mathbb S^n$，$t$ 使 $\boldsymbol X+t\boldsymbol V\succ0$。令 $\boldsymbol Z=\boldsymbol X^{-1/2}\boldsymbol V\boldsymbol X^{-1/2}=\boldsymbol Q\boldsymbol\Lambda\boldsymbol Q^\top$，$\boldsymbol X+t\boldsymbol V=\boldsymbol X^{1/2}(\boldsymbol I+t\boldsymbol Z)\boldsymbol X^{1/2}$。
+
+                (1) $\displaystyle g(t)=-\log\det(\boldsymbol X+t\boldsymbol V)=-\log\det\boldsymbol X-\sum_i\log(1+t\lambda_i)$，每项 $-\log(1+t\lambda_i)$ 关于 $t$ 凸，故 $g$ 凸。
+
+                (2) $\displaystyle g(t)=\operatorname{tr}\bigl(\boldsymbol X^{-1/2}(\boldsymbol I+t\boldsymbol Z)^{-1}\boldsymbol X^{-1/2}\bigr)=\sum_i\frac{\boldsymbol q_i^\top\boldsymbol X^{-1}\boldsymbol q_i}{1+t\lambda_i}$。系数 $\boldsymbol q_i^\top\boldsymbol X^{-1}\boldsymbol q_i>0$，而 $1/(1+t\lambda_i)$ 在 $1+t\lambda_i>0$ 时关于 $t$ 凸，故 $g$ 凸。
+            </div>
+        </details>
     </div>
 </div>
 
 # 梯度下降
 
 <div class="quiz-group">
-    <div class="quiz-item true" data-quiz-type="true">
-        <div class="quiz-question">
-            <p>对凸的二阶连续可微函数 $f:\mathbb R^n\to\mathbb R$，$\nabla f$ 为 $L$-Lipschitz 等价于 $0\preceq\nabla^2 f(\boldsymbol{x})\preceq L\boldsymbol I$ 处处成立。</p>
-            <div class="quiz-answer">
-                必要性：对任意方向 $\boldsymbol d$，$\|[\nabla f(\boldsymbol x+t\boldsymbol d)-\nabla f(\boldsymbol x)]/t\|\le L\|\boldsymbol d\|$，令 $t\to0$ 得 Hessian 谱范数 $\le L$；凸性保证 Hessian 半正定。充分性：沿线段积分 $\nabla f(\boldsymbol y)-\nabla f(\boldsymbol x)=\int_0^1\nabla^2f(\boldsymbol x+s(\boldsymbol y-\boldsymbol x))(\boldsymbol y-\boldsymbol x)\,ds$，取范数即得。
-            </div>
-        </div>
-    </div>
-
     <div class="quiz-item false" data-quiz-type="false">
         <div class="quiz-question">
             <p>加速近端梯度法在标准凸、光滑假设下的目标误差上界为 $O(1/k^2)$，因此每一步目标函数值一定单调不增。</p>
@@ -271,9 +438,9 @@ cover: ./最优化方法-练习题集/cover.jpg
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
             <p>设 $f$ 可微凸，$\nabla f$ 为 $L$-Lipschitz，存在最优解 $\boldsymbol x^*$，固定 $0<t\le1/L$，$\boldsymbol x^+=\boldsymbol x-t\nabla f(\boldsymbol x)$。</p>
-            <p>(a) 证明 $f(\boldsymbol x^+)\le f(\boldsymbol x)-\frac t2\|\nabla f(\boldsymbol x)\|^2$；</p>
-            <p>(b) 证明 $f(\boldsymbol x^+)-f^*\le\dfrac{\|\boldsymbol x-\boldsymbol x^*\|^2-\|\boldsymbol x^+-\boldsymbol x^*\|^2}{2t}$；</p>
-            <p>(c) 证明 $f(\boldsymbol x^{(k)})-f^*\le\dfrac{\|\boldsymbol x^{(0)}-\boldsymbol x^*\|^2}{2tk}$。</p>
+            <p>(a) 证明 $\displaystyle f(\boldsymbol x^+)\le f(\boldsymbol x)-\frac t2\|\nabla f(\boldsymbol x)\|^2$；</p>
+            <p>(b) 证明 $\displaystyle f(\boldsymbol x^+)-f^*\le\frac{\|\boldsymbol x-\boldsymbol x^*\|^2-\|\boldsymbol x^+-\boldsymbol x^*\|^2}{2t}$；</p>
+            <p>(c) 证明 $\displaystyle f(\boldsymbol x^{(k)})-f^*\le\frac{\|\boldsymbol x^{(0)}-\boldsymbol x^*\|^2}{2tk}$。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -295,21 +462,21 @@ cover: ./最优化方法-练习题集/cover.jpg
                 $$
                 解出右端并代入即得。
 
-                (c) 对 $i=0,\dots,k-1$ 将 (b) 求和，右侧望远镜相消：$\sum_{i=1}^k\bigl(f(\boldsymbol x^{(i)})-f^*\bigr)\le\frac{\|\boldsymbol x^{(0)}-\boldsymbol x^*\|^2}{2t}$。由 (a) 目标值单调不增，左边至少为 $k\bigl(f(\boldsymbol x^{(k)})-f^*\bigr)$。
+                (c) 对 $i=0,\dots,k-1$ 将 (b) 求和，右侧望远镜相消：$\displaystyle \sum_{i=1}^k\bigl(f(\boldsymbol x^{(i)})-f^*\bigr)\le\frac{\|\boldsymbol x^{(0)}-\boldsymbol x^*\|^2}{2t}$。由 (a) 目标值单调不增，左边至少为 $k\bigl(f(\boldsymbol x^{(k)})-f^*\bigr)$。
             </div>
         </details>
     </div>
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>设 $f$ 为 $m$-强凸且最优点 $\boldsymbol x^*$ 存在。证明 $f(\boldsymbol x)-f^*\le\dfrac{\|\nabla f(\boldsymbol x)\|^2}{2m}$。进一步，若 $f$ 又是 $L$-光滑的，证明固定步长 $t\le1/L$ 的梯度下降满足 $f(\boldsymbol x^{(k)})-f^*\le(1-mt)^k\bigl(f(\boldsymbol x^{(0)})-f^*\bigr)$。</p>
+            <p>设 $f$ 为 $m$-强凸且最优点 $\boldsymbol x^*$ 存在。证明 $\displaystyle f(\boldsymbol x)-f^*\le\frac{\|\nabla f(\boldsymbol x)\|^2}{2m}$。进一步，若 $f$ 又是 $L$-光滑的，证明固定步长 $t\le1/L$ 的梯度下降满足 $f(\boldsymbol x^{(k)})-f^*\le(1-mt)^k\bigl(f(\boldsymbol x^{(0)})-f^*\bigr)$。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
-                强凸给出对任意 $\boldsymbol y$：$f(\boldsymbol y)\ge f(\boldsymbol x)+\nabla f(\boldsymbol x)^\top(\boldsymbol y-\boldsymbol x)+\frac m2\|\boldsymbol y-\boldsymbol x\|^2$。右侧对 $\boldsymbol y$ 的最小值在 $\boldsymbol y=\boldsymbol x-\nabla f(\boldsymbol x)/m$ 取到，为 $f(\boldsymbol x)-\|\nabla f(\boldsymbol x)\|^2/(2m)$。取 $\boldsymbol y=\boldsymbol x^*$ 得 $f^*\ge f(\boldsymbol x)-\|\nabla f(\boldsymbol x)\|^2/(2m)$。
+                强凸给出对任意 $\boldsymbol y$：$\displaystyle f(\boldsymbol y)\ge f(\boldsymbol x)+\nabla f(\boldsymbol x)^\top(\boldsymbol y-\boldsymbol x)+\frac m2\|\boldsymbol y-\boldsymbol x\|^2$。右侧对 $\boldsymbol y$ 的最小值在 $\boldsymbol y=\boldsymbol x-\nabla f(\boldsymbol x)/m$ 取到，为 $f(\boldsymbol x)-\|\nabla f(\boldsymbol x)\|^2/(2m)$。取 $\boldsymbol y=\boldsymbol x^*$ 得 $f^*\ge f(\boldsymbol x)-\|\nabla f(\boldsymbol x)\|^2/(2m)$。
 
-                于是 $\|\nabla f\|^2\ge2m(f-f^*)$。代入下降不等式 $f(\boldsymbol x^+)\le f(\boldsymbol x)-\frac t2\|\nabla f(\boldsymbol x)\|^2$：
+                于是 $\|\nabla f\|^2\ge2m(f-f^*)$。代入下降不等式 $\displaystyle f(\boldsymbol x^+)\le f(\boldsymbol x)-\frac t2\|\nabla f(\boldsymbol x)\|^2$：
                 $$
                 f(\boldsymbol x^+)-f^*\le(1-mt)\bigl(f(\boldsymbol x)-f^*\bigr),
                 $$
@@ -320,14 +487,14 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>令 $f(\boldsymbol x)=\frac12\boldsymbol x^\top\boldsymbol Q\boldsymbol x$，$\boldsymbol Q=\operatorname{diag}(2,8)$，初始点 $\boldsymbol x^{(0)}=(2,1)^\top$。(a) 求 $m,L$ 及条件数；(b) 推导负梯度方向的精确线搜索步长并计算第一步；(c) 若改用 Armijo 回溯，$t_{\rm init}=1,\alpha=1/4,\beta=1/2$，求首次接受的步长与更新点。</p>
+            <p>令 $\displaystyle f(\boldsymbol x)=\frac12\boldsymbol x^\top\boldsymbol Q\boldsymbol x$，$\boldsymbol Q=\operatorname{diag}(2,8)$，初始点 $\boldsymbol x^{(0)}=(2,1)^\top$。(a) 求 $m,L$ 及条件数；(b) 推导负梯度方向的精确线搜索步长并计算第一步；(c) 若改用 Armijo 回溯，$t_{\rm init}=1,\alpha=1/4,\beta=1/2$，求首次接受的步长与更新点。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
                 (a) $\nabla f=(2x_1,8x_2)^\top$，Hessian 为 $\boldsymbol Q$，$m=2,L=8,\kappa=4$，最优解为 $\boldsymbol 0$。初始 $f=8$，$\boldsymbol g=(4,8)^\top$。
 
-                (b) 沿负梯度：$f(\boldsymbol x-t\boldsymbol g)=f(\boldsymbol x)-t\boldsymbol g^\top\boldsymbol g+\frac12t^2\boldsymbol g^\top\boldsymbol Q\boldsymbol g$，求导得 $t_*=\dfrac{\boldsymbol g^\top\boldsymbol g}{\boldsymbol g^\top\boldsymbol Q\boldsymbol g}$。这里 $\boldsymbol g^\top\boldsymbol g=80$，$\boldsymbol g^\top\boldsymbol Q\boldsymbol g=544$，$t_*=5/34$，下一点 $(24/17,-3/17)^\top$。
+                (b) 沿负梯度：$\displaystyle f(\boldsymbol x-t\boldsymbol g)=f(\boldsymbol x)-t\boldsymbol g^\top\boldsymbol g+\frac12t^2\boldsymbol g^\top\boldsymbol Q\boldsymbol g$，求导得 $\displaystyle t_*=\frac{\boldsymbol g^\top\boldsymbol g}{\boldsymbol g^\top\boldsymbol Q\boldsymbol g}$。这里 $\boldsymbol g^\top\boldsymbol g=80$，$\boldsymbol g^\top\boldsymbol Q\boldsymbol g=544$，$t_*=5/34$，下一点 $(24/17,-3/17)^\top$。
 
                 (c) Armijo 条件为 $f(\boldsymbol x-t\boldsymbol g)\le f(\boldsymbol x)-\alpha t\|\boldsymbol g\|^2$，即 $8-80t+272t^2\le8-20t$，等价于 $t\le15/68\approx0.2206$。依次试 $1,1/2,1/4,1/8$，首次接受 $t=1/8$，更新点 $(3/2,0)^\top$。
             </div>
@@ -336,12 +503,12 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>考虑 Lasso：$\min_{\boldsymbol x}\frac12\|\boldsymbol A\boldsymbol x-\boldsymbol b\|_2^2+\mu\|\boldsymbol x\|_1$，$\boldsymbol A=\operatorname{diag}(1,2)$，$\boldsymbol b=(3,1)^\top$，$\mu=1$。(a) 由标量近端子问题推出软阈值公式；(b) 求光滑部分最小的 $L$，从 $\boldsymbol x^{(0)}=\boldsymbol 0$、$t=1/L$ 出发，手算两步 ISTA。</p>
+            <p>考虑 Lasso：$\displaystyle \min_{\boldsymbol x}\frac12\|\boldsymbol A\boldsymbol x-\boldsymbol b\|_2^2+\mu\|\boldsymbol x\|_1$，$\boldsymbol A=\operatorname{diag}(1,2)$，$\boldsymbol b=(3,1)^\top$，$\mu=1$。(a) 由标量近端子问题推出软阈值公式；(b) 求光滑部分最小的 $L$，从 $\boldsymbol x^{(0)}=\boldsymbol 0$、$t=1/L$ 出发，手算两步 ISTA。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
-                (a) 最小化 $\frac{(z-v)^2}{2t}+\mu|z|$。若 $z>0$：平稳性给出 $z=v-t\mu$，需 $v>t\mu$；若 $z<0$：$z=v+t\mu$，需 $v<-t\mu$；若 $z=0$：需 $v/t\in\mu[-1,1]$。合并得 $S_{t\mu}(v)=\operatorname{sign}(v)\max(|v|-t\mu,0)$，向量逐坐标作用。
+                (a) 最小化 $\displaystyle \frac{(z-v)^2}{2t}+\mu|z|$。若 $z>0$：平稳性给出 $z=v-t\mu$，需 $v>t\mu$；若 $z<0$：$z=v+t\mu$，需 $v<-t\mu$；若 $z=0$：需 $v/t\in\mu[-1,1]$。合并得 $S_{t\mu}(v)=\operatorname{sign}(v)\max(|v|-t\mu,0)$，向量逐坐标作用。
 
                 (b) Hessian $\boldsymbol A^\top\boldsymbol A=\operatorname{diag}(1,4)$，$L=4$，$t=1/4$，梯度为 $(x_1-3,\,4x_2-2)^\top$，阈值为 $t\mu=1/4$。
 
@@ -354,27 +521,180 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>设 $f$ 可微，梯度 $L$-Lipschitz，但不假设凸性，且 $f_{\inf}>-\infty$。固定 $0<t\le1/L$。(a) 证明 $f(\boldsymbol x^{(i)})-f(\boldsymbol x^{(i+1)})\ge\frac t2\|\nabla f(\boldsymbol x^{(i)})\|^2$；(b) 证明 $\min_{0\le i\le k}\|\nabla f(\boldsymbol x^{(i)})\|\le\sqrt{2(f(\boldsymbol x^{(0)})-f_{\inf})/[t(k+1)]}$；(c) 若 $f(\boldsymbol x^{(0)})-f_{\inf}=2,\ t=1/4$，要使某点梯度范数 $\le0.1$，由该界至少需检查多少个迭代点？这是否证明了全局最优？</p>
+            <p>设 $f$ 可微，梯度 $L$-Lipschitz，但不假设凸性，且 $f_{\inf}>-\infty$。固定 $0<t\le1/L$。(a) 证明 $\displaystyle f(\boldsymbol x^{(i)})-f(\boldsymbol x^{(i+1)})\ge\frac t2\|\nabla f(\boldsymbol x^{(i)})\|^2$；(b) 证明 $\displaystyle \min_{0\le i\le k}\|\nabla f(\boldsymbol x^{(i)})\|\le\sqrt{2(f(\boldsymbol x^{(0)})-f_{\inf})/[t(k+1)]}$；(c) 若 $f(\boldsymbol x^{(0)})-f_{\inf}=2,\ t=1/4$，要使某点梯度范数 $\le0.1$，由该界至少需检查多少个迭代点？这是否证明了全局最优？</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
                 (a) 光滑性给出二次上界，不需要凸性，代入梯度更新得下降量系数 $t(1-Lt/2)\ge t/2$。
 
-                (b) 对 $i=0,\dots,k$ 求和得 $\sum_{i=0}^k\|\nabla f(\boldsymbol x^{(i)})\|^2\le2(f(\boldsymbol x^{(0)})-f_{\inf})/t$，最小值不超过平均值，再开方。
+                (b) 对 $i=0,\dots,k$ 求和得 $\displaystyle \sum_{i=0}^k\|\nabla f(\boldsymbol x^{(i)})\|^2\le2(f(\boldsymbol x^{(0)})-f_{\inf})/t$，最小值不超过平均值，再开方。
 
                 (c) $\sqrt{16/(k+1)}\le0.1$ 要求 $k+1\ge1600$，即检查 1600 个点。该结论只说明梯度小，驻点可能是鞍点或局部极大点，不是全局最优性证明。
             </div>
         </details>
     </div>
 
-    <div class="quiz-item false" data-quiz-type="false">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>$f(x)=x^4$ 在 $\mathbb R$ 上严格凸，故存在 $m>0$ 使其 $m$-强凸。</p>
-            <div class="quiz-answer">
-                $f''(x)=12x^2$，在 $x=0$ 处为 0，不可能对所有 $x$ 都满足 $f(x)\ge m>0$。严格凸不蕴含强凸。
-            </div>
+            <p>设 $f:\mathbb R^n\to\mathbb R$ 为二阶连续可微的凸函数。(a) 证明以下命题等价：(i) $\nabla f$ 为 $L$-Lipschitz；(ii) $(\nabla f(\boldsymbol x)-\nabla f(\boldsymbol y))^\top(\boldsymbol x-\boldsymbol y)\le L\|\boldsymbol x-\boldsymbol y\|^2$；(iii) $\nabla^2f(\boldsymbol x)\preceq L\boldsymbol I$；(iv) $\displaystyle f(\boldsymbol y)\le f(\boldsymbol x)+\nabla f(\boldsymbol x)^\top(\boldsymbol y-\boldsymbol x)+\frac L2\|\boldsymbol y-\boldsymbol x\|^2$。</p>
+            <p>(b) 简述 $m$-强凸（$\displaystyle f-\frac m2\|\cdot\|^2$ 凸）的类似等价刻画，并说明 $\displaystyle f(\boldsymbol y)\ge f(\boldsymbol x)+\nabla f(\boldsymbol x)^\top(\boldsymbol y-\boldsymbol x)+\frac m2\|\boldsymbol y-\boldsymbol x\|^2$ 的推导。</p>
         </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                记 $\boldsymbol d=\boldsymbol y-\boldsymbol x$。
+
+                (i)$\Rightarrow$(ii)：Cauchy–Schwarz 与 Lipschitz 条件，$(\nabla f(\boldsymbol x)-\nabla f(\boldsymbol y))^\top(\boldsymbol x-\boldsymbol y)\le\|\nabla f(\boldsymbol x)-\nabla f(\boldsymbol y)\|\|\boldsymbol x-\boldsymbol y\|\le L\|\boldsymbol x-\boldsymbol y\|^2$。
+
+                (ii)$\Rightarrow$(iii)：取两点 $\boldsymbol x+t\boldsymbol v,\boldsymbol x$，除以 $t^2$：$\displaystyle \bigl(\frac{\nabla f(\boldsymbol x+t\boldsymbol v)-\nabla f(\boldsymbol x)}{t}\bigr)^\top\boldsymbol v\le L\|\boldsymbol v\|^2$，令 $t\to0$ 得 $\boldsymbol v^\top\nabla^2f(\boldsymbol x)\boldsymbol v\le L\|\boldsymbol v\|^2$。
+
+                (iii)$\Rightarrow$(iv)：对 $\phi(t)=f(\boldsymbol x+t\boldsymbol d)$ 用积分余项 Taylor 公式：
+                $$
+                f(\boldsymbol y)-f(\boldsymbol x)-\nabla f(\boldsymbol x)^\top\boldsymbol d=\int_0^1(1-t)\boldsymbol d^\top\nabla^2f(\boldsymbol x+t\boldsymbol d)\boldsymbol d\,dt\le\frac L2\|\boldsymbol d\|^2.
+                $$
+
+                (iv)$\Rightarrow$(ii)：将 (iv) 与交换 $\boldsymbol x,\boldsymbol y$ 后的不等式相加，函数值相消，移项即得 (ii)。
+
+                (iii)$\Rightarrow$(i)：$f$ 凸给出 $\nabla^2f\succeq0$，故 $\|\nabla^2f\|_2\le L$。由 $\displaystyle \nabla f(\boldsymbol y)-\nabla f(\boldsymbol x)=\int_0^1\nabla^2f(\boldsymbol x+t\boldsymbol d)\boldsymbol d\,dt$ 取范数得 $\le L\|\boldsymbol d\|$。
+
+                (b) 令 $\displaystyle h=f-\frac m2\|\cdot\|^2$。强凸即 $h$ 凸，等价于 $\nabla^2f\succeq m\boldsymbol I$，也等价于 $(\nabla f(\boldsymbol x)-\nabla f(\boldsymbol y))^\top(\boldsymbol x-\boldsymbol y)\ge m\|\boldsymbol x-\boldsymbol y\|^2$（对 $h$ 的一阶不等式在两点处相加）。对 $h$ 用一阶条件 $h(\boldsymbol y)\ge h(\boldsymbol x)+\nabla h(\boldsymbol x)^\top\boldsymbol d$，再用恒等式 $\|\boldsymbol y\|^2-\|\boldsymbol x\|^2-2\boldsymbol x^\top\boldsymbol d=\|\boldsymbol d\|^2$ 即得二次下界。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>设 $h:\mathbb R^n\to\mathbb R$ 为凸函数，$t>0$，$\displaystyle \operatorname{prox}_{h,t}(\boldsymbol x)=\arg\min_{\boldsymbol z}\frac1{2t}\|\boldsymbol x-\boldsymbol z\|^2+h(\boldsymbol z)$。(a) 证明 $\operatorname{prox}_{h,t}$ 在 $\mathbb R^n$ 上良定义（存在且唯一）；(b) 对 $\displaystyle h(\boldsymbol x)=\frac12\boldsymbol x^\top\boldsymbol A\boldsymbol x-\boldsymbol b^\top\boldsymbol x$（$\boldsymbol A\succeq0$），证明近端最小化 $\boldsymbol x^{(k+1)}=\operatorname{prox}_{h,t}(\boldsymbol x^{(k)})$ 等价于迭代改进 $\boldsymbol x^{(k+1)}=\boldsymbol x^{(k)}+(\boldsymbol A+\epsilon\boldsymbol I)^{-1}(\boldsymbol b-\boldsymbol A\boldsymbol x^{(k)})$，$\epsilon=1/t$。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) 有限值凸函数在 $\mathbb R^n$ 上连续，且在原点有次梯度 $\boldsymbol s$，$h(\boldsymbol z)\ge h(0)+\boldsymbol s^\top\boldsymbol z$。于是子问题目标函数 $\displaystyle \ge\frac1{2t}\|\boldsymbol x-\boldsymbol z\|^2+h(0)+\boldsymbol s^\top\boldsymbol z\to\infty$（$\|\boldsymbol z\|\to\infty$），连续且强制，故最小值存在；目标是 $1/t$-强凸函数，最小点唯一。
+
+                (b) 一阶条件 $\displaystyle \boldsymbol A\boldsymbol z-\boldsymbol b+\frac1t(\boldsymbol z-\boldsymbol x)=0$，即 $(\boldsymbol A+\epsilon\boldsymbol I)\boldsymbol z=\boldsymbol b+\epsilon\boldsymbol x$，系数矩阵正定，故
+                $$
+                \operatorname{prox}_{h,t}(\boldsymbol x)=(\boldsymbol A+\epsilon\boldsymbol I)^{-1}(\boldsymbol b+\epsilon\boldsymbol x)=\boldsymbol x+(\boldsymbol A+\epsilon\boldsymbol I)^{-1}(\boldsymbol b-\boldsymbol A\boldsymbol x),
+                $$
+                最后一步把 $\boldsymbol b+\epsilon\boldsymbol x$ 写成 $(\boldsymbol A+\epsilon\boldsymbol I)\boldsymbol x+\boldsymbol b-\boldsymbol A\boldsymbol x$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>设 $f$ 二阶连续可微且 $\nabla^2f\succ0$。(a) 从二阶近似推导牛顿迭代 $\boldsymbol x^+=\boldsymbol x-(\nabla^2f(\boldsymbol x))^{-1}\nabla f(\boldsymbol x)$，并说明二次函数一步收敛；(b) 证明牛顿法的仿射不变性：令 $g(\boldsymbol y)=f(\boldsymbol A\boldsymbol y)$（$\boldsymbol A$ 非奇异），则 $\boldsymbol A\boldsymbol y^+=\boldsymbol x^+$；(c) 证明牛顿减量 $\lambda(\boldsymbol x)=(\nabla f^\top(\nabla^2f)^{-1}\nabla f)^{1/2}$ 满足 $\displaystyle f(\boldsymbol x)-\min_{\boldsymbol y}\hat f(\boldsymbol y)=\frac12\lambda(\boldsymbol x)^2$，其中 $\hat f$ 为 $f$ 在 $\boldsymbol x$ 处的二阶近似。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) 二阶近似 $\displaystyle \hat f(\boldsymbol y)=f(\boldsymbol x)+\nabla f(\boldsymbol x)^\top(\boldsymbol y-\boldsymbol x)+\frac12(\boldsymbol y-\boldsymbol x)^\top\nabla^2f(\boldsymbol x)(\boldsymbol y-\boldsymbol x)$，令梯度为零得 $\nabla f(\boldsymbol x)+\nabla^2f(\boldsymbol x)(\boldsymbol y-\boldsymbol x)=0$，即牛顿迭代。若 $f$ 本身是二次函数，则 $\hat f=f$，一步到达最优解。
+
+                (b) $\nabla g(\boldsymbol y)=\boldsymbol A^\top\nabla f(\boldsymbol A\boldsymbol y)$，$\nabla^2g(\boldsymbol y)=\boldsymbol A^\top\nabla^2f(\boldsymbol A\boldsymbol y)\boldsymbol A$，故
+                $$
+                \boldsymbol y^+=\boldsymbol y-\boldsymbol A^{-1}(\nabla^2f(\boldsymbol A\boldsymbol y))^{-1}\boldsymbol A^{-\top}\boldsymbol A^\top\nabla f(\boldsymbol A\boldsymbol y)=\boldsymbol y-\boldsymbol A^{-1}(\nabla^2f(\boldsymbol A\boldsymbol y))^{-1}\nabla f(\boldsymbol A\boldsymbol y),
+                $$
+                两边左乘 $\boldsymbol A$ 并记 $\boldsymbol x=\boldsymbol A\boldsymbol y$，得 $\boldsymbol A\boldsymbol y^+=\boldsymbol x-(\nabla^2f(\boldsymbol x))^{-1}\nabla f(\boldsymbol x)$。所以牛顿法与坐标尺度、条件数无关，而梯度下降没有这一性质。
+
+                (c) $\hat f$ 在 $\boldsymbol y=\boldsymbol x-(\nabla^2f)^{-1}\nabla f$ 取最小，最小值 $\displaystyle f(\boldsymbol x)-\frac12\nabla f^\top(\nabla^2f)^{-1}\nabla f$，故差为 $\displaystyle \frac12\lambda(\boldsymbol x)^2$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>(a) 令 $\displaystyle f(\boldsymbol x)=\frac12\boldsymbol x^\top\boldsymbol Q\boldsymbol x-\boldsymbol b^\top\boldsymbol x$，$\boldsymbol Q=\operatorname{diag}(10,1)$，$\boldsymbol b=(10,1)^\top$，从 $\boldsymbol x^{(0)}=\boldsymbol0$ 出发，比较步长 $t=1/L$ 的梯度下降一步与牛顿法一步；(b) 对 $f(x)=x^4$ 写出牛顿迭代，并说明其收敛速度及原因；(c) 比较牛顿法与梯度下降每步的计算与存储代价。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) $\nabla f=\boldsymbol Q\boldsymbol x-\boldsymbol b$，$L=10$，最优解 $\boldsymbol Q^{-1}\boldsymbol b=(1,1)^\top$。梯度下降：$\displaystyle \boldsymbol x^{(1)}=\boldsymbol0-\frac1{10}(-\boldsymbol b)=(1,0.1)^\top$，第二个坐标收敛慢（条件数 10）。牛顿法：$\boldsymbol x^{(1)}=\boldsymbol Q^{-1}\boldsymbol b=(1,1)^\top$，一步到达最优解。
+
+                (b) $\displaystyle x^+=x-\frac{4x^3}{12x^2}=\frac23x$，只是线性收敛。原因是 $f''(0)=0$，不满足强凸（$m>0$）假设，不能得到二次收敛。
+
+                (c) 牛顿法每步需存储 $O(n^2)$ 的 Hessian，解稠密线性系统需 $O(n^3)$ 运算；梯度下降每步存储 $O(n)$、计算 $O(n)$。牛顿法迭代步数少，但在 Hessian 稀疏或有结构时才划算。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>设 $f$ 为 $\mathbb R^n$ 上的凸可微函数，$\nabla f$ 为 $L$-Lipschitz。证明余强制性：$\displaystyle (\nabla f(\boldsymbol x)-\nabla f(\boldsymbol y))^\top(\boldsymbol x-\boldsymbol y)\ge\frac1L\|\nabla f(\boldsymbol x)-\nabla f(\boldsymbol y)\|^2$。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                固定 $\boldsymbol x$，令 $\phi(\boldsymbol z)=f(\boldsymbol z)-\nabla f(\boldsymbol x)^\top\boldsymbol z$。$\phi$ 凸、$\nabla\phi$ 也是 $L$-Lipschitz，且 $\nabla\phi(\boldsymbol x)=0$，故 $\boldsymbol x$ 是 $\phi$ 的全局最小点。由二次上界
+                $$
+                \phi(\boldsymbol x)\le\phi\bigl(\boldsymbol y-\frac1L\nabla\phi(\boldsymbol y)\bigr)\le\phi(\boldsymbol y)-\frac1{2L}\|\nabla\phi(\boldsymbol y)\|^2,
+                $$
+                即 $\displaystyle f(\boldsymbol y)-f(\boldsymbol x)-\nabla f(\boldsymbol x)^\top(\boldsymbol y-\boldsymbol x)\ge\frac1{2L}\|\nabla f(\boldsymbol y)-\nabla f(\boldsymbol x)\|^2$。交换 $\boldsymbol x,\boldsymbol y$ 再相加，函数值与线性项相消，得结论。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>设 $\nabla f$ 为 $L$-Lipschitz，且 $f$ 有全局极小点 $\boldsymbol x^*$。证明 $\displaystyle \frac1{2L}\|\nabla f(\boldsymbol x)\|^2\le f(\boldsymbol x)-f(\boldsymbol x^*)\le\frac L2\|\boldsymbol x-\boldsymbol x^*\|^2$。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                左边：由二次上界 $\displaystyle f(\boldsymbol x^*)\le f\bigl(\boldsymbol x-\frac1L\nabla f(\boldsymbol x)\bigr)\le f(\boldsymbol x)-\frac1{2L}\|\nabla f(\boldsymbol x)\|^2$。
+
+                右边：二次上界在 $\boldsymbol x^*$ 处展开，$\nabla f(\boldsymbol x^*)=0$，故 $\displaystyle f(\boldsymbol x)\le f(\boldsymbol x^*)+\frac L2\|\boldsymbol x-\boldsymbol x^*\|^2$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>设 $\nabla f$ 为 $L$-Lipschitz。回退线搜索从 $t=\hat t$ 出发，若 $\displaystyle f(\boldsymbol x-t\nabla f(\boldsymbol x))<f(\boldsymbol x)-\frac t2\|\nabla f(\boldsymbol x)\|^2$ 不成立，则令 $t\leftarrow\beta t$（$\beta\in(0,1)$）。证明最终步长 $t\ge\min\{\hat t,\beta/L\}$。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                设 $\nabla f(\boldsymbol x)\ne0$。由二次上界，当 $0<t<1/L$ 时 $\displaystyle f(\boldsymbol x-t\nabla f)\le f(\boldsymbol x)-t(1-\frac{Lt}2)\|\nabla f\|^2<f(\boldsymbol x)-\frac t2\|\nabla f\|^2$，条件成立。若最终步长 $t=\hat t$，结论成立；否则 $t=\beta t'$，其中 $t'$ 是上一轮被拒绝的步长，因此 $t'\ge1/L$（小于 $1/L$ 的步长必被接受），故 $t\ge\beta/L$。综上 $t\ge\min\{\hat t,\beta/L\}$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>设 $f(\boldsymbol x)=\|\boldsymbol x\|^\beta$（$\beta>0$），对其用步长为 1 的牛顿法，初值 $\boldsymbol x^{(0)}\ne0$。求迭代式，并讨论：(a) $\beta>1,\beta\ne2$ 时的收敛性；(b) $0<\beta<1$ 时的收敛性。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                $\nabla f=\beta\|\boldsymbol x\|^{\beta-2}\boldsymbol x$，$\displaystyle \nabla^2f=\beta\|\boldsymbol x\|^{\beta-2}\bigl(\boldsymbol I+(\beta-2)\frac{\boldsymbol x\boldsymbol x^\top}{\|\boldsymbol x\|^2}\bigr)$，因 $\nabla^2f\,\boldsymbol x=\beta(\beta-1)\|\boldsymbol x\|^{\beta-2}\boldsymbol x$，有 $(\nabla^2f)^{-1}\nabla f=\boldsymbol x/(\beta-1)$（$\beta\ne1$），所以
+                $$
+                \boldsymbol x^+=\boldsymbol x-\frac{\boldsymbol x}{\beta-1}=\frac{\beta-2}{\beta-1}\boldsymbol x.
+                $$
+                (a) $\displaystyle \|\boldsymbol x^{(k)}\|=\bigl|\frac{\beta-2}{\beta-1}\bigr|^k\|\boldsymbol x^{(0)}\|$，线性收敛到 0 当且仅当 $|\beta-2|<|\beta-1|$，即 $\beta>3/2$（$\beta=2$ 时一步到 0）。（若 $1<\beta\le3/2$，比值 $\ge1$，不收敛；原命题需 $\beta>3/2$ 才成立。）
+
+                (b) $0<\beta<1$ 时 $\nabla^2f$ 沿 $\boldsymbol x$ 方向的特征值 $\beta(\beta-1)\|\boldsymbol x\|^{\beta-2}<0$，$f$ 非凸；比值 $\displaystyle \frac{2-\beta}{1-\beta}>1$，$\|\boldsymbol x^{(k)}\|$ 几何增长，牛顿法发散。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>设 $f$ 凸可微、$\nabla f$ 为 $L$-Lipschitz，$h$ 为正常闭凸函数，$\psi=f+h$，最优解 $\boldsymbol x^*$ 存在。取 $t\in(0,1/L]$，$\displaystyle G_t(\boldsymbol x)=\frac1t\bigl(\boldsymbol x-\operatorname{prox}_{th}(\boldsymbol x-t\nabla f(\boldsymbol x))\bigr)$，$\boldsymbol x^+=\operatorname{prox}_{th}(\boldsymbol x-t\nabla f(\boldsymbol x))$。(a) 证明 $G_t(\boldsymbol x)=0\iff0\in\nabla f(\boldsymbol x)+\partial h(\boldsymbol x)\iff\boldsymbol x$ 最优；(b) 证明对任意 $\boldsymbol y\in\operatorname{dom}\psi$：$\displaystyle \psi(\boldsymbol x^+)\le\psi(\boldsymbol y)+\frac1{2t}(\|\boldsymbol y-\boldsymbol x\|^2-\|\boldsymbol y-\boldsymbol x^+\|^2)$；(c) 由此证明 $\displaystyle \psi(\boldsymbol x^{(k)})-\psi^*\le\frac{\|\boldsymbol x^{(0)}-\boldsymbol x^*\|^2}{2tk}$。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) $\boldsymbol x^+=\operatorname{prox}_{th}(\boldsymbol u)$ 的最优性条件是 $\displaystyle \frac{\boldsymbol u-\boldsymbol x^+}t\in\partial h(\boldsymbol x^+)$，取 $\boldsymbol u=\boldsymbol x-t\nabla f(\boldsymbol x)$：$G_t(\boldsymbol x)-\nabla f(\boldsymbol x)\in\partial h(\boldsymbol x^+)$。若 $G_t(\boldsymbol x)=0$，则 $\boldsymbol x^+=\boldsymbol x$ 且 $-\nabla f(\boldsymbol x)\in\partial h(\boldsymbol x)$；反之若 $0\in\nabla f(\boldsymbol x)+\partial h(\boldsymbol x)$，则 $\boldsymbol x$ 满足近端子问题的最优性条件，由唯一性 $\boldsymbol x^+=\boldsymbol x$。凸问题中 $0\in\nabla f+\partial h$ 即全局最优。
+
+                (b) 记 $\boldsymbol s=G_t(\boldsymbol x)-\nabla f(\boldsymbol x)\in\partial h(\boldsymbol x^+)$。光滑性与凸性给出 $\displaystyle f(\boldsymbol x^+)\le f(\boldsymbol x)+\nabla f(\boldsymbol x)^\top(\boldsymbol x^+-\boldsymbol x)+\frac1{2t}\|\boldsymbol x^+-\boldsymbol x\|^2$，$f(\boldsymbol y)\ge f(\boldsymbol x)+\nabla f(\boldsymbol x)^\top(\boldsymbol y-\boldsymbol x)$；次梯度不等式 $h(\boldsymbol x^+)\le h(\boldsymbol y)+\boldsymbol s^\top(\boldsymbol x^+-\boldsymbol y)$。相加得
+                $$
+                \psi(\boldsymbol x^+)-\psi(\boldsymbol y)\le G_t(\boldsymbol x)^\top(\boldsymbol x^+-\boldsymbol y)+\frac t2\|G_t(\boldsymbol x)\|^2.
+                $$
+                代入 $\boldsymbol x^+=\boldsymbol x-tG_t$ 并配方得 $\displaystyle \le\frac1{2t}(\|\boldsymbol y-\boldsymbol x\|^2-\|\boldsymbol y-\boldsymbol x^+\|^2)$。
+
+                (c) 取 $\boldsymbol y=\boldsymbol x$ 得 $\psi(\boldsymbol x^+)\le\psi(\boldsymbol x)$（单调）；取 $\boldsymbol y=\boldsymbol x^*$，对 $i=0,\dots,k-1$ 求和（望远镜）得 $\displaystyle \sum_{i=1}^k(\psi(\boldsymbol x^{(i)})-\psi^*)\le\frac{\|\boldsymbol x^{(0)}-\boldsymbol x^*\|^2}{2t}$，再由单调性左边 $\ge k(\psi(\boldsymbol x^{(k)})-\psi^*)$。
+            </div>
+        </details>
     </div>
 </div>
 
@@ -385,7 +705,7 @@ cover: ./最优化方法-练习题集/cover.jpg
         <div class="quiz-question">
             <p>Lasso 含绝对值项，因而不能转化为二次规划。</p>
             <div class="quiz-answer">
-                引入辅助变量 $u_i$，令 $-u_i\le x_i\le u_i$，则 $\min\frac12\|\boldsymbol A\boldsymbol x-\boldsymbol b\|^2+\mu\boldsymbol 1^\top\boldsymbol u$，目标为二次函数加线性项，约束为线性，即为二次规划。
+                引入辅助变量 $u_i$，令 $-u_i\le x_i\le u_i$，则 $\displaystyle \min\frac12\|\boldsymbol A\boldsymbol x-\boldsymbol b\|^2+\mu\boldsymbol 1^\top\boldsymbol u$，目标为二次函数加线性项，约束为线性，即为二次规划。
             </div>
         </div>
     </div>
@@ -413,7 +733,7 @@ cover: ./最优化方法-练习题集/cover.jpg
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
-                (a) 取 $\min_{x,u}u$，约束 $2x+1\le u,\ -x+4\le u,\ x-1\le u$。固定 $x$ 时最优的 $u$ 恰好等于三者的最大值，故等价。
+                (a) 取 $\displaystyle \min_{x,u}u$，约束 $2x+1\le u,\ -x+4\le u,\ x-1\le u$。固定 $x$ 时最优的 $u$ 恰好等于三者的最大值，故等价。
 
                 (b) 前两条直线的交点为 $x=1$，共同值 3；第三条在该点为 0。当 $x<1$ 时 $-x+4>3$，当 $x>1$ 时 $2x+1>3$，故唯一最优解 $x=1$，最优值 3。
             </div>
@@ -422,7 +742,7 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>设 $a,b>0$，$F(x,s)=ax^2/s+bs$（$s>0$），并约定 $F(0,0)=0$，其余点取 $+\infty$。(a) 求 $\min_{s\ge0}F(x,s)$ 及最优 $s^*(x)$；(b) 若 $f(\boldsymbol\beta)$ 凸、$\lambda>0$，将 $\min_{\boldsymbol\beta,\boldsymbol s\succeq0}f(\boldsymbol\beta)+\frac\lambda2\sum_iF(\beta_i,s_i)$ 化为只含 $\boldsymbol\beta$ 的问题。</p>
+            <p>设 $a,b>0$，$F(x,s)=ax^2/s+bs$（$s>0$），并约定 $F(0,0)=0$，其余点取 $+\infty$。(a) 求 $\displaystyle \min_{s\ge0}F(x,s)$ 及最优 $s^*(x)$；(b) 若 $f(\boldsymbol\beta)$ 凸、$\lambda>0$，将 $\displaystyle \min_{\boldsymbol\beta,\boldsymbol s\succeq0}f(\boldsymbol\beta)+\frac\lambda2\sum_iF(\beta_i,s_i)$ 化为只含 $\boldsymbol\beta$ 的问题。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -440,7 +760,7 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>零和博弈收益矩阵 $\boldsymbol A=\begin{bmatrix}2&0\\0&1\end{bmatrix}$，行玩家最大化期望收益 $\boldsymbol p^\top\boldsymbol A\boldsymbol q$，列玩家最小化，$\boldsymbol p,\boldsymbol q$ 为概率向量。将两方的最优化问题分别写成 LP，并求最优混合策略与博弈值。</p>
+            <p>零和博弈收益矩阵 $\displaystyle \boldsymbol A=\begin{bmatrix}2&0\\0&1\end{bmatrix}$，行玩家最大化期望收益 $\boldsymbol p^\top\boldsymbol A\boldsymbol q$，列玩家最小化，$\boldsymbol p,\boldsymbol q$ 为概率向量。将两方的最优化问题分别写成 LP，并求最优混合策略与博弈值。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -456,7 +776,7 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>设 $\boldsymbol{x}_\lambda$ 最小化 $f(\boldsymbol{x})+\lambda h(\boldsymbol{x})$（$\lambda\ge0$）。证明 $\boldsymbol{x}_\lambda$ 也是 $\min f(\boldsymbol{x})\ \text{s.t. }h(\boldsymbol{x})\le h(\boldsymbol{x}_\lambda)$ 的最优解。并以 $f=\frac12(x-3)^2,h=|x|$ 为例，求 $\min f\ \text{s.t. }|x|\le1$ 的解及对应的 $\lambda$。</p>
+            <p>设 $\boldsymbol{x}_\lambda$ 最小化 $f(\boldsymbol{x})+\lambda h(\boldsymbol{x})$（$\lambda\ge0$）。证明 $\boldsymbol{x}_\lambda$ 也是 $\min f(\boldsymbol{x})\ \text{s.t. }h(\boldsymbol{x})\le h(\boldsymbol{x}_\lambda)$ 的最优解。并以 $\displaystyle f=\frac12(x-3)^2,h=|x|$ 为例，求 $\min f\ \text{s.t. }|x|\le1$ 的解及对应的 $\lambda$。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -475,6 +795,72 @@ cover: ./最优化方法-练习题集/cover.jpg
                 还需要可行域为凸集（不等式约束 $f_i\le0$ 中 $f_i$ 凸，等式约束仿射）。反例：$\min x^2\ \text{s.t. }x^2\ge1$，目标凸，但可行域 $(-\infty,-1]\cup[1,\infty)$ 非凸。
             </div>
         </div>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>把软间隔 SVM $\displaystyle \min_{\boldsymbol\beta,\beta_0,\boldsymbol\xi}\frac12\|\boldsymbol\beta\|^2+C\sum_i\xi_i\ \text{s.t. }\xi_i\ge0,\ y_i(\boldsymbol x_i^\top\boldsymbol\beta+\beta_0)\ge1-\xi_i$ 写成标准二次规划，并说明它是凸优化问题。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                令 $\boldsymbol z=(\boldsymbol\beta,\beta_0,\boldsymbol\xi)$，目标为 $\displaystyle \frac12\boldsymbol z^\top\operatorname{diag}(\boldsymbol I_p,0,\boldsymbol0)\boldsymbol z+C\boldsymbol1^\top\boldsymbol\xi$，二次项矩阵半正定；约束 $-\boldsymbol\xi\preceq0$ 以及 $-y_i\boldsymbol x_i^\top\boldsymbol\beta-y_i\beta_0-\xi_i+1\le0$ 均关于 $\boldsymbol z$ 线性。因此是（凸）二次规划：凸二次目标加线性不等式约束。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>投资组合优化：$n$ 种资产的期望收益向量为 $\boldsymbol\mu$，收益协方差矩阵 $\boldsymbol\Sigma\succeq0$。要求期望收益不低于 $r$、不允许卖空、总投资比例为 1，最小化组合方差。写出该优化问题，并说明其类型。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                $$
+                \min_{\boldsymbol x}\ \boldsymbol x^\top\boldsymbol\Sigma\boldsymbol x\quad\text{s.t. }\boldsymbol\mu^\top\boldsymbol x\ge r,\ \boldsymbol1^\top\boldsymbol x=1,\ \boldsymbol x\succeq0.
+                $$
+                目标是半正定二次型（凸），约束全为线性，所以是凸二次规划（QP）。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>给定 $\boldsymbol A,\boldsymbol a,\boldsymbol b,\ \boldsymbol Q\succeq0,\ \mu>0,\beta$。将 $\displaystyle \min_{\boldsymbol x}\frac12\|\boldsymbol A\boldsymbol x-\boldsymbol b\|_2^2+\mu\|\boldsymbol x\|_1\ \text{s.t. }\boldsymbol x^\top\boldsymbol Q\boldsymbol x+\boldsymbol a^\top\boldsymbol x+\beta\le0$ 明确写成二次锥（SOC）规划。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                基本事实：$\|\boldsymbol y\|^2\le r\iff\|(2\boldsymbol y,\ r-1)\|_2\le r+1$（两边平方，化简得 $4\|\boldsymbol y\|^2+(r-1)^2\le(r+1)^2\iff\|\boldsymbol y\|^2\le r$，且 $r+1\ge0$）。
+
+                引入 $s,\ \boldsymbol u$：
+                $$
+                \begin{aligned}
+                \min_{\boldsymbol x,s,\boldsymbol u}\ &\frac12s+\mu\boldsymbol1^\top\boldsymbol u\\
+                \text{s.t. }&\|(2(\boldsymbol A\boldsymbol x-\boldsymbol b),\ s-1)\|_2\le s+1,\\
+                &-\boldsymbol u\preceq\boldsymbol x\preceq\boldsymbol u,\\
+                &\|(2\boldsymbol Q^{1/2}\boldsymbol x,\ r-1)\|_2\le r+1,\quad r=-\boldsymbol a^\top\boldsymbol x-\beta.
+                \end{aligned}
+                $$
+                第一条是 $\|\boldsymbol A\boldsymbol x-\boldsymbol b\|^2\le s$；第二条给出 $|x_i|\le u_i$；第三条是 $\boldsymbol x^\top\boldsymbol Q\boldsymbol x\le r$，等价于原二次约束。所有约束均为线性函数的二阶锥约束或线性约束。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>令 $\boldsymbol A_i\in\mathbb S^m$，$\boldsymbol A(\boldsymbol x)=\boldsymbol A_0+x_1\boldsymbol A_1+\dots+x_n\boldsymbol A_n$。证明 $\displaystyle \min_{\boldsymbol x}\lambda_{\max}(\boldsymbol A(\boldsymbol x))$ 可以写成半定规划。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                $\lambda_{\max}(\boldsymbol A(\boldsymbol x))\le s\iff s\boldsymbol I-\boldsymbol A(\boldsymbol x)\succeq0$（所有特征值 $\le s$）。因此
+                $$
+                \min_{\boldsymbol x}\lambda_{\max}(\boldsymbol A(\boldsymbol x))=\min_{\boldsymbol x,s}\ s\quad\text{s.t. }s\boldsymbol I-\boldsymbol A_0-\sum_ix_i\boldsymbol A_i\succeq0,
+                $$
+                目标线性，约束是变量 $(\boldsymbol x,s)$ 的线性矩阵不等式，即半定规划（最优时 $s=\lambda_{\max}$）。
+            </div>
+        </details>
     </div>
 </div>
 
@@ -537,36 +923,36 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>考虑 $\min_{x_1,x_2}\frac12(x_1^2+2x_2^2)\ \text{s.t. }x_1+x_2=3,\ x_1,x_2\ge0$。写出对偶函数与对偶问题，并求原、对偶最优值及对偶间隙。</p>
+            <p>考虑 $\displaystyle \min_{x_1,x_2}\frac12(x_1^2+2x_2^2)\ \text{s.t. }x_1+x_2=3,\ x_1,x_2\ge0$。写出对偶函数与对偶问题，并求原、对偶最优值及对偶间隙。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
                 Lagrange 函数（$\nu$ 对应等式，$\lambda_i\ge0$ 对应 $-x_i\le0$）：
                 $$
-                L=\tfrac12x_1^2+x_2^2+\nu(3-x_1-x_2)-\lambda_1x_1-\lambda_2x_2.
+                L=\frac12x_1^2+x_2^2+\nu(3-x_1-x_2)-\lambda_1x_1-\lambda_2x_2.
                 $$
                 对 $\boldsymbol x$ 求最小：$x_1=\nu+\lambda_1,\ x_2=(\nu+\lambda_2)/2$，得
                 $$
-                g(\nu,\boldsymbol\lambda)=3\nu-\tfrac12(\nu+\lambda_1)^2-\tfrac14(\nu+\lambda_2)^2.
+                g(\nu,\boldsymbol\lambda)=3\nu-\frac12(\nu+\lambda_1)^2-\frac14(\nu+\lambda_2)^2.
                 $$
-                对偶问题 $\max g$ s.t. $\boldsymbol\lambda\ge0$。显然取 $\boldsymbol\lambda=0$ 最优，$g=3\nu-\frac34\nu^2$，在 $\nu=2$ 得 $d^*=3$。
+                对偶问题 $\max g$ s.t. $\boldsymbol\lambda\ge0$。显然取 $\boldsymbol\lambda=0$ 最优，$\displaystyle g=3\nu-\frac34\nu^2$，在 $\nu=2$ 得 $d^*=3$。
 
-                原问题：KKT 得 $x_1=\nu,x_2=\nu/2$，$x_1+x_2=3$ 得 $\nu=2$，$\boldsymbol x^*=(2,1)$，$p^*=\frac12(4+2)=3$。对偶间隙为 0（凸且 $(2,1)$ 为严格可行点，Slater 成立）。
+                原问题：KKT 得 $x_1=\nu,x_2=\nu/2$，$x_1+x_2=3$ 得 $\nu=2$，$\boldsymbol x^*=(2,1)$，$\displaystyle p^*=\frac12(4+2)=3$。对偶间隙为 0（凸且 $(2,1)$ 为严格可行点，Slater 成立）。
             </div>
         </details>
     </div>
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>考虑非凸问题 $\min_{x\in\mathbb R}(x^2-4)^2\ \text{s.t. }x=1$。求原问题最优值，写出对偶函数 $g(\nu)$，并求 $d^*$ 与对偶间隙。</p>
+            <p>考虑非凸问题 $\displaystyle \min_{x\in\mathbb R}(x^2-4)^2\ \text{s.t. }x=1$。求原问题最优值，写出对偶函数 $g(\nu)$，并求 $d^*$ 与对偶间隙。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
                 可行点唯一为 $x=1$，$p^*=(1-4)^2=9$。目标函数在 $x=\pm2$ 处取 0，在 $x=0$ 处局部极大，故非凸。
 
-                $g(\nu)=\inf_x\{(x^2-4)^2+\nu(x-1)\}$。取 $x=2$ 和 $x=-2$ 分别得 $g(\nu)\le\nu$ 与 $g(\nu)\le-3\nu$，故 $g(\nu)\le\min(\nu,-3\nu)\le0$。又 $g(0)=0$，所以 $d^*=0$。
+                $\displaystyle g(\nu)=\inf_x\{(x^2-4)^2+\nu(x-1)\}$。取 $x=2$ 和 $x=-2$ 分别得 $g(\nu)\le\nu$ 与 $g(\nu)\le-3\nu$，故 $g(\nu)\le\min(\nu,-3\nu)\le0$。又 $g(0)=0$，所以 $d^*=0$。
 
                 对偶间隙 $p^*-d^*=9>0$。原问题非凸，强对偶不成立，也不能套用凸问题 KKT 的充分性结论。
             </div>
@@ -580,9 +966,9 @@ cover: ./最优化方法-练习题集/cover.jpg
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
-                乘子 $\lambda_j\ge0$：$L=(1-\sum_j\lambda_j)u+(2\lambda_1-\lambda_2+\lambda_3)x+\lambda_1+4\lambda_2-\lambda_3$。对 $(x,u)$ 取下确界有限，要求 $\sum_j\lambda_j=1,\ 2\lambda_1-\lambda_2+\lambda_3=0$。对偶问题：
+                乘子 $\lambda_j\ge0$：$\displaystyle L=(1-\sum_j\lambda_j)u+(2\lambda_1-\lambda_2+\lambda_3)x+\lambda_1+4\lambda_2-\lambda_3$。对 $(x,u)$ 取下确界有限，要求 $\displaystyle \sum_j\lambda_j=1,\ 2\lambda_1-\lambda_2+\lambda_3=0$。对偶问题：
                 $$
-                \max\ \lambda_1+4\lambda_2-\lambda_3\quad\text{s.t. }\textstyle\sum_j\lambda_j=1,\ 2\lambda_1-\lambda_2+\lambda_3=0,\ \boldsymbol\lambda\succeq0.
+                \max\ \lambda_1+4\lambda_2-\lambda_3\quad\text{s.t. }\sum_j\lambda_j=1,\ 2\lambda_1-\lambda_2+\lambda_3=0,\ \boldsymbol\lambda\succeq0.
                 $$
                 取 $\boldsymbol\lambda=(1/3,2/3,0)$：可行，对偶值 $1/3+8/3=3$，等于原可行点 $(1,3)$ 的目标值，由弱对偶二者均最优。
             </div>
@@ -596,6 +982,115 @@ cover: ./最优化方法-练习题集/cover.jpg
                 弱对偶给出 $g(\boldsymbol\lambda,\boldsymbol\nu)\le d^*\le p^*\le f_0(\boldsymbol x)$。两端相等使所有不等号取等，故两点均最优且对偶间隙为 0。
             </div>
         </div>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>推导软间隔 SVM 的 Lagrange 对偶：写出 Lagrange 函数，对 $(\boldsymbol\beta,\beta_0,\boldsymbol\xi)$ 求下确界，并写出对偶问题。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                间隔约束乘子 $\nu_i\ge0$，$\xi_i\ge0$ 的乘子 $\eta_i\ge0$：
+                $$
+                L=\frac12\|\boldsymbol\beta\|^2+C\sum_i\xi_i+\sum_i\nu_i\bigl(1-\xi_i-y_i(\boldsymbol x_i^\top\boldsymbol\beta+\beta_0)\bigr)-\sum_i\eta_i\xi_i.
+                $$
+                对各变量求偏导为零：$\displaystyle \boldsymbol\beta=\sum_i\nu_iy_i\boldsymbol x_i$；$\displaystyle \sum_i\nu_iy_i=0$（对 $\beta_0$）；$C-\nu_i-\eta_i=0$（对 $\xi_i$），所以 $0\le\nu_i\le C$。代回得
+                $$
+                \max_{\boldsymbol\nu}\ \sum_i\nu_i-\frac12\sum_{i,j}\nu_i\nu_jy_iy_j\boldsymbol x_i^\top\boldsymbol x_j\quad\text{s.t. }0\le\nu_i\le C,\ \sum_i\nu_iy_i=0.
+                $$
+                这也就是 $\displaystyle \max-\frac12\boldsymbol w^\top\tilde{\boldsymbol X}\tilde{\boldsymbol X}^\top\boldsymbol w+\boldsymbol1^\top\boldsymbol w$，$\ \tilde{\boldsymbol x}_i=y_i\boldsymbol x_i$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>某最小化问题的原可行点目标值为 5，两个对偶可行点的值分别为 3.8、4.95。说明哪个对偶点给出更强的证书；若容差为 0.1，能否据此停机？如果某候选乘子给出的对偶值为 5.2，应当检查什么？</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                由弱对偶，最优值 $p^*\in[\text{对偶值},\,5]$，因此 4.95 给出更紧的下界，$5-4.95=0.05\le0.1$，当前原可行点已被证明是 0.1-次优的，可以停机。
+
+                对偶值 5.2 超过原可行值 5，违反弱对偶，说明有错误：应检查原可行性、乘子符号（$\boldsymbol\lambda\succeq0$）、对偶函数是否确实取到全局下确界以及数值误差。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>推导下列 SVM 变体的对偶问题：(a) $\displaystyle \min\|\boldsymbol w\|_1+C_1\sum_i\xi_i$；(b) $\displaystyle \min\frac12\|\boldsymbol w\|_2^2+C_1\sum_i\xi_i+C_2\sum_i\xi_i^2$。约束均为 $y_i(\boldsymbol a_i^\top\boldsymbol w+b)\ge1-\xi_i,\ \xi_i\ge0$。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                统一 Lagrange 函数（$\nu_i\ge0$ 对应间隔约束，$\eta_i\ge0$ 对应 $\xi_i\ge0$）：关于 $\boldsymbol w$ 的项 $\displaystyle -\bigl(\sum_i\nu_iy_i\boldsymbol a_i\bigr)^\top\boldsymbol w$，关于 $b$ 的项 $\displaystyle -b\sum_i\nu_iy_i$，常数项 $\displaystyle \sum_i\nu_i$。对 $b$ 取下确界要求 $\displaystyle \sum_i\nu_iy_i=0$。
+
+                (a) $\displaystyle \inf_{\boldsymbol w}\bigl(\|\boldsymbol w\|_1-\boldsymbol q^\top\boldsymbol w\bigr)$（$\displaystyle \boldsymbol q=\sum\nu_iy_i\boldsymbol a_i$）当 $\|\boldsymbol q\|_\infty\le1$ 时为 0，否则为 $-\infty$。对 $\xi_i$：$(C_1-\nu_i-\eta_i)\xi_i$，要求 $\nu_i\le C_1$。对偶：
+                $$
+                \max_{\boldsymbol\nu}\ \sum_i\nu_i\quad\text{s.t. }\Bigl\|\sum_i\nu_iy_i\boldsymbol a_i\Bigr\|_\infty\le1,\ \sum_i\nu_iy_i=0,\ 0\le\nu_i\le C_1.
+                $$
+                最优性条件：互补松弛 $\nu_i(1-\xi_i-y_i(\boldsymbol a_i^\top\boldsymbol w+b))=0$，$(C_1-\nu_i)\xi_i=0$，且 $\boldsymbol q\in\partial\|\boldsymbol w\|_1$。
+
+                (b) $\boldsymbol w=\boldsymbol q$。对每个 $\xi_i\ge0$ 最小化 $(C_1-\nu_i)\xi_i+C_2\xi_i^2$：若 $\nu_i\le C_1$ 取 $\xi_i=0$，值 0；若 $\nu_i>C_1$ 取 $\displaystyle \xi_i=\frac{\nu_i-C_1}{2C_2}$，值 $\displaystyle -\frac{(\nu_i-C_1)^2}{4C_2}$。对偶：
+                $$
+                \max_{\boldsymbol\nu\succeq0}\ \sum_i\nu_i-\frac12\Bigl\|\sum_i\nu_iy_i\boldsymbol a_i\Bigr\|^2-\frac1{4C_2}\sum_i(\nu_i-C_1)_+^2\quad\text{s.t. }\sum_i\nu_iy_i=0.
+                $$
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>写出 $\min\|\boldsymbol x\|_1\ \text{s.t. }\|\boldsymbol A\boldsymbol x-\boldsymbol b\|_2\le\sigma$ 的对偶问题及最优性条件。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                引入 $\boldsymbol z=\boldsymbol A\boldsymbol x-\boldsymbol b$，$\|\boldsymbol z\|\le\sigma$。Lagrange 函数 $L=\|\boldsymbol x\|_1+\boldsymbol y^\top(\boldsymbol A\boldsymbol x-\boldsymbol b-\boldsymbol z)$。$\displaystyle \inf_{\boldsymbol x}(\|\boldsymbol x\|_1+(\boldsymbol A^\top\boldsymbol y)^\top\boldsymbol x)$ 在 $\|\boldsymbol A^\top\boldsymbol y\|_\infty\le1$ 时为 0，否则 $-\infty$；$\displaystyle \inf_{\|\boldsymbol z\|\le\sigma}(-\boldsymbol y^\top\boldsymbol z)=-\sigma\|\boldsymbol y\|_2$。故 $g(\boldsymbol y)=-\boldsymbol b^\top\boldsymbol y-\sigma\|\boldsymbol y\|_2$，令 $\boldsymbol w=-\boldsymbol y$，对偶问题为
+                $$
+                \max_{\boldsymbol w}\ \boldsymbol b^\top\boldsymbol w-\sigma\|\boldsymbol w\|_2\quad\text{s.t. }\|\boldsymbol A^\top\boldsymbol w\|_\infty\le1.
+                $$
+                （若存在 $\|\boldsymbol A\boldsymbol x-\boldsymbol b\|<\sigma$，Slater 成立，强对偶。）最优性条件：$\|\boldsymbol A\boldsymbol x-\boldsymbol b\|\le\sigma$，$\|\boldsymbol A^\top\boldsymbol w\|_\infty\le1$，$\boldsymbol A^\top\boldsymbol w\in\partial\|\boldsymbol x\|_1$（即 $x_i\ne0$ 时 $(\boldsymbol A^\top\boldsymbol w)_i=\operatorname{sign}x_i$），以及 $\boldsymbol w\ne0$ 时 $\boldsymbol A\boldsymbol x-\boldsymbol b=\sigma\boldsymbol w/\|\boldsymbol w\|$，$\boldsymbol w=0$ 时约束可以不紧。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>推导 $\min\boldsymbol x^\top\boldsymbol C\boldsymbol x\ \text{s.t. }x_i^2=1\ (i=1,\dots,n)$ 的对偶问题，以及该对偶问题的对偶问题。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                Lagrange 函数 $\displaystyle L=\boldsymbol x^\top\boldsymbol C\boldsymbol x+\sum_i\nu_i(x_i^2-1)=\boldsymbol x^\top(\boldsymbol C+\operatorname{diag}\boldsymbol\nu)\boldsymbol x-\boldsymbol1^\top\boldsymbol\nu$。对 $\boldsymbol x$ 取下确界：当 $\boldsymbol C+\operatorname{diag}\boldsymbol\nu\succeq0$ 时为 $-\boldsymbol1^\top\boldsymbol\nu$，否则 $-\infty$。对偶问题
+                $$
+                \max_{\boldsymbol\nu}\ -\boldsymbol1^\top\boldsymbol\nu\quad\text{s.t. }\boldsymbol C+\operatorname{diag}(\boldsymbol\nu)\succeq0,
+                $$
+                这是一个 SDP。
+
+                写成 $-\min\ \boldsymbol1^\top\boldsymbol\nu\ \text{s.t. }\boldsymbol C+\operatorname{diag}\boldsymbol\nu\succeq0$，取乘子 $\boldsymbol X\succeq0$：$\displaystyle L'=\boldsymbol1^\top\boldsymbol\nu-\langle\boldsymbol X,\boldsymbol C+\operatorname{diag}\boldsymbol\nu\rangle=-\langle\boldsymbol C,\boldsymbol X\rangle+\sum_i\nu_i(1-X_{ii})$，对 $\boldsymbol\nu$ 取下确界要求 $X_{ii}=1$。因此对偶的对偶为
+                $$
+                \min_{\boldsymbol X}\ \langle\boldsymbol C,\boldsymbol X\rangle\quad\text{s.t. }X_{ii}=1,\ \boldsymbol X\succeq0,
+                $$
+                即原问题（$\boldsymbol X=\boldsymbol x\boldsymbol x^\top$）的 SDP 松弛。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>给定 $\boldsymbol A,\boldsymbol b,\boldsymbol c,d$，且至少存在一个 $\boldsymbol x$ 满足 $\boldsymbol A\boldsymbol x\le\boldsymbol b$。证明：(a) $\boldsymbol A\boldsymbol x\le\boldsymbol b$ 的任意可行解满足 $\boldsymbol c^\top\boldsymbol x\le d$，与 (b) 存在 $\boldsymbol p\ge0$ 使 $\boldsymbol A^\top\boldsymbol p=\boldsymbol c$，$\boldsymbol b^\top\boldsymbol p\le d$ 等价。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (b)$\Rightarrow$(a)：对可行 $\boldsymbol x$，$\boldsymbol c^\top\boldsymbol x=\boldsymbol p^\top\boldsymbol A\boldsymbol x\le\boldsymbol p^\top\boldsymbol b\le d$（用到 $\boldsymbol p\ge0$）。
+
+                (a)$\Rightarrow$(b)：考虑 LP $\max\boldsymbol c^\top\boldsymbol x\ \text{s.t. }\boldsymbol A\boldsymbol x\le\boldsymbol b$。它可行且（由 (a)）有上界 $d$，所以有最优解且最优值 $\le d$。其对偶为 $\min\boldsymbol b^\top\boldsymbol p\ \text{s.t. }\boldsymbol A^\top\boldsymbol p=\boldsymbol c,\ \boldsymbol p\ge0$。由 LP 强对偶，对偶问题有最优解 $\boldsymbol p^*$，且 $\boldsymbol b^\top\boldsymbol p^*=$ 原最优值 $\le d$，即 (b)。
+            </div>
+        </details>
     </div>
 </div>
 
@@ -636,7 +1131,7 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>考虑注水问题 $\min_{\boldsymbol x\succeq0}-\sum_{i=1}^3\log(\alpha_i+x_i)\ \text{s.t. }\sum_ix_i=1$，$\boldsymbol\alpha=(1,1.5,3)^\top$。写出 KKT 条件，推导 $x_i^*=(w-\alpha_i)_+$，并求水位、最优分配与乘子。</p>
+            <p>考虑注水问题 $\displaystyle \min_{\boldsymbol x\succeq0}-\sum_{i=1}^3\log(\alpha_i+x_i)\ \text{s.t. }\sum_ix_i=1$，$\boldsymbol\alpha=(1,1.5,3)^\top$。写出 KKT 条件，推导 $x_i^*=(w-\alpha_i)_+$，并求水位、最优分配与乘子。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -645,7 +1140,7 @@ cover: ./最优化方法-练习题集/cover.jpg
                 $$
                 x_i\ge0,\ \sum_ix_i=1,\ \lambda_i\ge0,\ \lambda_ix_i=0,\ -\frac1{\alpha_i+x_i}-\lambda_i+\nu=0.
                 $$
-                若 $x_i>0$，则 $\lambda_i=0$，$\alpha_i+x_i=1/\nu\triangleq w$；若 $x_i=0$，则 $\lambda_i=\nu-1/\alpha_i\ge0$，即 $\alpha_i\ge w$。合并得 $x_i^*=(w-\alpha_i)_+$，水位方程 $\sum_i(w-\alpha_i)_+=1$。
+                若 $x_i>0$，则 $\lambda_i=0$，$\alpha_i+x_i=1/\nu\triangleq w$；若 $x_i=0$，则 $\lambda_i=\nu-1/\alpha_i\ge0$，即 $\alpha_i\ge w$。合并得 $x_i^*=(w-\alpha_i)_+$，水位方程 $\displaystyle \sum_i(w-\alpha_i)_+=1$。
 
                 试 $w$：若前两项为正，$(w-1)+(w-1.5)=1$，$w=1.75<3$，自洽。故 $\boldsymbol x^*=(0.75,0.25,0)$，$\nu=1/w=4/7$，$\lambda_3=4/7-1/3=5/21>0$，$\lambda_1=\lambda_2=0$。
             </div>
@@ -654,7 +1149,7 @@ cover: ./最优化方法-练习题集/cover.jpg
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>软间隔 SVM：$\min\frac12\|\boldsymbol\beta\|^2+C\sum_i\xi_i\ \text{s.t. }\xi_i\ge0,\ y_i(\boldsymbol x_i^\top\boldsymbol\beta+\beta_0)\ge1-\xi_i$。(a) 写出互补松弛条件，说明 $0<\nu_i<C$ 与 $\xi_i>0$ 分别蕴含什么；(b) 对一维数据 $(x_1,y_1)=(-1,-1),(x_2,y_2)=(1,1)$，取 $C=1$，求对偶乘子及原问题最优解。</p>
+            <p>软间隔 SVM：$\displaystyle \min\frac12\|\boldsymbol\beta\|^2+C\sum_i\xi_i\ \text{s.t. }\xi_i\ge0,\ y_i(\boldsymbol x_i^\top\boldsymbol\beta+\beta_0)\ge1-\xi_i$。(a) 写出互补松弛条件，说明 $0<\nu_i<C$ 与 $\xi_i>0$ 分别蕴含什么；(b) 对一维数据 $(x_1,y_1)=(-1,-1),(x_2,y_2)=(1,1)$，取 $C=1$，求对偶乘子及原问题最优解。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
@@ -665,23 +1160,23 @@ cover: ./最优化方法-练习题集/cover.jpg
                 $$
                 若 $0<\nu_i<C$，则 $\xi_i=0$ 且间隔约束取等，即样本恰在间隔边界上；若 $\xi_i>0$，则 $\nu_i=C$，样本位于间隔内或被误分，必为支持向量。
 
-                (b) 平稳性 $\boldsymbol\beta=\sum_i\nu_iy_i\boldsymbol x_i$，$\sum_i\nu_iy_i=0$ 得 $\nu_1=\nu_2=\nu$。对偶目标 $2\nu-\frac12(2\nu)^2=2\nu-2\nu^2$，在 $\nu=1/2\le C$ 最大，值 $1/2$。故 $\beta=\nu(1)+\nu(1)=1$（因 $y_ix_i=1$），间隔约束取等，$\beta_0=0$，$\boldsymbol\xi=0$，原目标 $\frac12\beta^2=1/2$，与对偶值相等。
+                (b) 平稳性 $\displaystyle \boldsymbol\beta=\sum_i\nu_iy_i\boldsymbol x_i$，$\displaystyle \sum_i\nu_iy_i=0$ 得 $\nu_1=\nu_2=\nu$。对偶目标 $\displaystyle 2\nu-\frac12(2\nu)^2=2\nu-2\nu^2$，在 $\nu=1/2\le C$ 最大，值 $1/2$。故 $\beta=\nu(1)+\nu(1)=1$（因 $y_ix_i=1$），间隔约束取等，$\beta_0=0$，$\boldsymbol\xi=0$，原目标 $\displaystyle \frac12\beta^2=1/2$，与对偶值相等。
             </div>
         </details>
     </div>
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>令 $c_i>0,\boldsymbol a\ne0$，考虑 $\min\sum_{i=1}^n\frac12c_ix_i^2\ \text{s.t. }\sum_ia_ix_i=b$。用 KKT 条件求最优解的一般公式，并取 $\boldsymbol c=(1,2,4)^\top,\boldsymbol a=(1,2,2)^\top,b=8$ 求具体解。</p>
+            <p>令 $c_i>0,\boldsymbol a\ne0$，考虑 $\displaystyle \min\sum_{i=1}^n\frac12c_ix_i^2\ \text{s.t. }\sum_ia_ix_i=b$。用 KKT 条件求最优解的一般公式，并取 $\boldsymbol c=(1,2,4)^\top,\boldsymbol a=(1,2,2)^\top,b=8$ 求具体解。</p>
         </div>
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
-                Lagrange 函数 $L=\sum_i\frac12c_ix_i^2+\nu(b-\boldsymbol a^\top\boldsymbol x)$，平稳性 $c_ix_i=\nu a_i$，即 $x_i=\nu a_i/c_i$。代入约束 $\sum_ia_ix_i=\nu\sum_ia_i^2/c_i=b$，得
+                Lagrange 函数 $\displaystyle L=\sum_i\frac12c_ix_i^2+\nu(b-\boldsymbol a^\top\boldsymbol x)$，平稳性 $c_ix_i=\nu a_i$，即 $x_i=\nu a_i/c_i$。代入约束 $\displaystyle \sum_ia_ix_i=\nu\sum_ia_i^2/c_i=b$，得
                 $$
                 \nu^*=\frac{b}{\sum_ia_i^2/c_i},\qquad x_i^*=\frac{a_i}{c_i}\nu^*,\qquad p^*=\frac{b^2}{2\sum_ia_i^2/c_i}.
                 $$
-                具体地：$\sum_ia_i^2/c_i=1+2+1=4$，$\nu^*=2$，$\boldsymbol x^*=(2,2,1)^\top$，验证 $2+4+2=8$。最优值 $\frac12(4+8+4)=8$，等于 $b^2/(2\cdot4)=8$。目标严格凸、约束仿射，KKT 为充要条件。
+                具体地：$\displaystyle \sum_ia_i^2/c_i=1+2+1=4$，$\nu^*=2$，$\boldsymbol x^*=(2,2,1)^\top$，验证 $2+4+2=8$。最优值 $\displaystyle \frac12(4+8+4)=8$，等于 $b^2/(2\cdot4)=8$。目标严格凸、约束仿射，KKT 为充要条件。
             </div>
         </details>
     </div>
@@ -693,7 +1188,7 @@ cover: ./最优化方法-练习题集/cover.jpg
         <details class="mdx-collapse">
             <summary class="mdx-collapse__summary">点击查看答案</summary>
             <div class="mdx-collapse__content">
-                取 $L(\boldsymbol x,\boldsymbol\lambda^*,\boldsymbol\nu^*)=f_0+\sum\lambda_i^*f_i+\sum\nu_j^*h_j$。因 $\lambda_i^*\ge0$，它关于 $\boldsymbol x$ 是凸函数；平稳性 $\nabla_{\boldsymbol x}L(\boldsymbol x^*,\boldsymbol\lambda^*,\boldsymbol\nu^*)=0$ 说明 $\boldsymbol x^*$ 是它的全局极小点，故
+                取 $\displaystyle L(\boldsymbol x,\boldsymbol\lambda^*,\boldsymbol\nu^*)=f_0+\sum\lambda_i^*f_i+\sum\nu_j^*h_j$。因 $\lambda_i^*\ge0$，它关于 $\boldsymbol x$ 是凸函数；平稳性 $\nabla_{\boldsymbol x}L(\boldsymbol x^*,\boldsymbol\lambda^*,\boldsymbol\nu^*)=0$ 说明 $\boldsymbol x^*$ 是它的全局极小点，故
                 $$
                 g(\boldsymbol\lambda^*,\boldsymbol\nu^*)=L(\boldsymbol x^*,\boldsymbol\lambda^*,\boldsymbol\nu^*)=f_0(\boldsymbol x^*)+\sum_i\lambda_i^*f_i(\boldsymbol x^*)+\sum_j\nu_j^*h_j(\boldsymbol x^*)=f_0(\boldsymbol x^*),
                 $$
@@ -702,12 +1197,128 @@ cover: ./最优化方法-练习题集/cover.jpg
         </details>
     </div>
 
-    <div class="quiz-item true" data-quiz-type="true">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
         <div class="quiz-question">
-            <p>$0\in\partial f(\boldsymbol{x}^*)$ 是无约束凸函数 $f$ 在 $\boldsymbol x^*$ 处取全局最小的充要条件。</p>
-            <div class="quiz-answer">
-                $0\in\partial f(\boldsymbol x^*)$ 即 $f(\boldsymbol y)\ge f(\boldsymbol x^*)+0^\top(\boldsymbol y-\boldsymbol x^*)$ 对所有 $\boldsymbol y$ 成立，这正是全局最小点的定义，直接由次梯度定义得到。
-            </div>
+            <p>(a) 求 $|x|$ 在 $x=0$ 与 $x\ne0$ 处、$\|\boldsymbol x\|_2$ 在 $\boldsymbol x=0$ 与 $\boldsymbol x\ne0$ 处、$\|\boldsymbol x\|_1$ 的次微分；(b) 利用次梯度最优性条件，推导 $\displaystyle \min_{\boldsymbol z}\frac1{2t}\|\boldsymbol z-\boldsymbol v\|^2+\lambda\|\boldsymbol z\|_2$ 的解（组软阈值）；(c) 若 $\boldsymbol v=(2,3,4,1,0)^\top$，首个坐标为不惩罚的截距，后四个坐标分成两组 $(3,4),(1,0)$，$t\lambda w_1=2,\ t\lambda w_2=1$，求更新点。</p>
         </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) $\partial|x|(0)=[-1,1]$，$x\ne0$ 时为 $\{\operatorname{sign}x\}$；$\partial\|\boldsymbol x\|_2(0)=\{\boldsymbol g:\|\boldsymbol g\|_2\le1\}$，$\boldsymbol x\ne0$ 时为 $\{\boldsymbol x/\|\boldsymbol x\|_2\}$；$\displaystyle \partial\|\boldsymbol x\|_1=\prod_i\partial|x_i|$（逐坐标）。
+
+                (b) 最优性条件 $\displaystyle 0\in\frac1t(\boldsymbol z-\boldsymbol v)+\lambda\partial\|\boldsymbol z\|_2$。若 $\boldsymbol z=0$，需 $\boldsymbol v/(t\lambda)$ 属于单位球，即 $\|\boldsymbol v\|\le t\lambda$。否则 $\boldsymbol v=(1+t\lambda/\|\boldsymbol z\|)\boldsymbol z$，故 $\boldsymbol z$ 与 $\boldsymbol v$ 同向且 $\|\boldsymbol z\|=\|\boldsymbol v\|-t\lambda$。合并：
+                $$
+                \boldsymbol z=\Bigl(1-\frac{t\lambda}{\|\boldsymbol v\|}\Bigr)_+\boldsymbol v.
+                $$
+
+                (c) 截距不变，仍为 2。第一组范数 5，阈值 2，缩放系数 $3/5$，得 $(9/5,12/5)$；第二组范数 1，阈值 1，整组变为 0。更新点 $(2,9/5,12/5,0,0)^\top$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>考虑等式约束问题 $\min f(\boldsymbol x)\ \text{s.t. }\boldsymbol A\boldsymbol x=\boldsymbol b$ 的牛顿法：$\displaystyle \boldsymbol\nu=\arg\min_{\boldsymbol A\boldsymbol z=0}\nabla f(\boldsymbol x)^\top\boldsymbol z+\frac12\boldsymbol z^\top\nabla^2f(\boldsymbol x)\boldsymbol z$。(a) 由 KKT 条件推出 $\boldsymbol\nu$ 满足的线性方程组，并说明 $\boldsymbol x+t\boldsymbol\nu$ 保持可行；(b) 取 $\displaystyle f=\frac12\|\boldsymbol x\|^2$，$\boldsymbol A=(1,1)$，$b=1$，$\boldsymbol x^{(0)}=(1,0)^\top$，求一步牛顿更新。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) 子问题的 Lagrange 函数 $\displaystyle \nabla f^\top\boldsymbol z+\frac12\boldsymbol z^\top\nabla^2f\,\boldsymbol z+\boldsymbol w^\top\boldsymbol A\boldsymbol z$，平稳性 $\nabla^2f\,\boldsymbol\nu+\boldsymbol A^\top\boldsymbol w=-\nabla f$，加上可行性 $\boldsymbol A\boldsymbol\nu=0$，即
+                $$
+                \begin{bmatrix}\nabla^2f(\boldsymbol x)&\boldsymbol A^\top\\\boldsymbol A&0\end{bmatrix}\begin{bmatrix}\boldsymbol\nu\\\boldsymbol w\end{bmatrix}=\begin{bmatrix}-\nabla f(\boldsymbol x)\\0\end{bmatrix}.
+                $$
+                因 $\boldsymbol A\boldsymbol\nu=0$，$\boldsymbol A(\boldsymbol x+t\boldsymbol\nu)=\boldsymbol b$，可行性保持。
+
+                (b) $\nabla f=(1,0)^\top$，Hessian 为 $\boldsymbol I$。方程为 $\boldsymbol\nu+w(1,1)^\top=(-1,0)^\top$，$\nu_1+\nu_2=0$。解得 $w=-1/2$，$\boldsymbol\nu=(-1/2,1/2)^\top$。取 $t=1$：$\boldsymbol x^+=(1/2,1/2)^\top$，恰为最优解（目标为二次函数，一步到位）。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>给定 $\boldsymbol y\in\mathbb R^n$，求 $\displaystyle \min_{\boldsymbol x}\max_ix_i+\frac12\|\boldsymbol x-\boldsymbol y\|_2^2$ 的最优解的具体形式。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                等价于 $\displaystyle \min_{\boldsymbol x,s}\ s+\frac12\|\boldsymbol x-\boldsymbol y\|^2\ \text{s.t. }x_i\le s$（严格凸，Slater 成立）。Lagrange 函数 $\displaystyle s+\frac12\|\boldsymbol x-\boldsymbol y\|^2+\sum_i\lambda_i(x_i-s)$，KKT：
+                $$
+                x_i-y_i+\lambda_i=0,\quad1-\sum_i\lambda_i=0,\quad\lambda_i\ge0,\ \lambda_i(x_i-s)=0,\ x_i\le s.
+                $$
+                若 $\lambda_i>0$ 则 $x_i=s$，$\lambda_i=y_i-s>0$；若 $\lambda_i=0$ 则 $x_i=y_i\le s$。故 $\lambda_i=(y_i-s)_+$，$x_i=\min(y_i,s)$，而 $s$ 由 $\displaystyle \sum_i(y_i-s)_+=1$ 唯一确定（左端关于 $s$ 连续、严格递减且在 $s\le\max y_i$ 区间取遍 $[0,\infty)$）。可将 $y_i$ 降序排列后逐个尝试：$\displaystyle s=\frac1k\bigl(\sum_{i\le k}y_{(i)}-1\bigr)$ 满足 $y_{(k)}>s\ge y_{(k+1)}$ 的 $k$ 即为所求。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>令 $\displaystyle h(\boldsymbol x)=\sum_ix_i\log x_i$（$\operatorname{dom}h=\mathbb R^n_{++}$），Bregman 距离 $D(\boldsymbol x,\boldsymbol y)=h(\boldsymbol x)-h(\boldsymbol y)-\nabla h(\boldsymbol y)^\top(\boldsymbol x-\boldsymbol y)$。给定 $\boldsymbol a,\ \boldsymbol y\in\mathbb R^n_{++},\ \tau>0$，求 $\displaystyle \min\boldsymbol a^\top\boldsymbol x+\frac1\tau D(\boldsymbol x,\boldsymbol y)\ \text{s.t. }\sum_ix_i=1,\ \boldsymbol x\succ0$ 的最优解。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                $\displaystyle D(\boldsymbol x,\boldsymbol y)=\sum_i\bigl(x_i\log\frac{x_i}{y_i}-x_i+y_i\bigr)$，目标严格凸（定义域为开集，$\boldsymbol x\succ0$ 自动保证非负约束不活跃）。Lagrange 函数 $\displaystyle \boldsymbol a^\top\boldsymbol x+\frac1\tau D+\nu(\sum_ix_i-1)$，平稳性：
+                $$
+                a_i+\frac1\tau\log\frac{x_i}{y_i}+\nu=0\ \Longrightarrow\ x_i=y_ie^{-\tau a_i}e^{-\tau\nu}.
+                $$
+                由 $\displaystyle \sum_ix_i=1$ 得 $\displaystyle e^{-\tau\nu}=1/\sum_jy_je^{-\tau a_j}$，故
+                $$
+                x_i^*=\frac{y_ie^{-\tau a_i}}{\sum_jy_je^{-\tau a_j}}.
+                $$
+                （即 softmax 形式的熵镜像下降/指数权重更新。）
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>(a) 给定 $a_i,b_i$，写出 $\displaystyle \min_{\boldsymbol x}f(\boldsymbol x)=\max_{i}(\boldsymbol a_i^\top\boldsymbol x+b_i)$ 的一阶最优性条件；(b) 令 $\displaystyle A(\boldsymbol x)=A_0+\sum_ix_iA_i$（$A_i$ 对称），$\displaystyle f(\boldsymbol x)=\lambda_{\max}(A(\boldsymbol x))=\sup_{\|\boldsymbol y\|=1}\boldsymbol y^\top A(\boldsymbol x)\boldsymbol y$，求 $f$ 的一个次梯度。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                (a) 记活跃指标集 $I(\boldsymbol x)=\{i:\boldsymbol a_i^\top\boldsymbol x+b_i=f(\boldsymbol x)\}$。逐点最大值函数的次微分 $\partial f(\boldsymbol x)=\operatorname{conv}\{\boldsymbol a_i:i\in I(\boldsymbol x)\}$，最优性条件 $0\in\partial f(\boldsymbol x^*)$，即存在 $\lambda_i\ge0$（$i\in I$），$\displaystyle \sum_{i\in I}\lambda_i=1$，$\displaystyle \sum_{i\in I}\lambda_i\boldsymbol a_i=0$。
+
+                (b) 取 $\boldsymbol y^*$ 为 $A(\boldsymbol x)$ 最大特征值的单位特征向量。对任意 $\boldsymbol z$，$\displaystyle f(\boldsymbol z)\ge\boldsymbol y^{*\top}A(\boldsymbol z)\boldsymbol y^*=f(\boldsymbol x)+\sum_i(z_i-x_i)\,\boldsymbol y^{*\top}A_i\boldsymbol y^*$（因 $\displaystyle A(\boldsymbol z)-A(\boldsymbol x)=\sum(z_i-x_i)A_i$）。所以 $\boldsymbol g=(\boldsymbol y^{*\top}A_1\boldsymbol y^*,\dots,\boldsymbol y^{*\top}A_n\boldsymbol y^*)^\top\in\partial f(\boldsymbol x)$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>推导 $\displaystyle \min\frac12\|\boldsymbol x-\boldsymbol z\|^2\ \text{s.t. }\boldsymbol1^\top\boldsymbol x=1,\ \boldsymbol x\succeq0$（投影到概率单纯形）的显式解，并完整给出其中参数的具体形式。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                严格凸，约束线性，KKT 为充要。Lagrange 函数 $\displaystyle \frac12\|\boldsymbol x-\boldsymbol z\|^2+\nu(\boldsymbol1^\top\boldsymbol x-1)-\boldsymbol\lambda^\top\boldsymbol x$，平稳性 $x_i-z_i+\nu-\lambda_i=0$，$\lambda_i\ge0$，$\lambda_ix_i=0$。若 $x_i>0$ 则 $x_i=z_i-\nu$；若 $x_i=0$ 则 $\lambda_i=\nu-z_i\ge0$，即 $z_i\le\nu$。合并：
+                $$
+                x_i^*=(z_i-\nu)_+,\qquad\sum_i(z_i-\nu)_+=1.
+                $$
+                $\displaystyle \varphi(\nu)=\sum_i(z_i-\nu)_+$ 连续、单调递减（$\varphi(\nu)>0$ 时严格递减），$\nu\to-\infty$ 时 $\to\infty$，$\nu\ge\max z_i$ 时为 0，故根唯一。显式求法：将 $z$ 降序排列 $z_{(1)}\ge\dots\ge z_{(n)}$，令
+                $$
+                \rho=\max\Bigl\{j:\ z_{(j)}-\frac1j\Bigl(\sum_{i\le j}z_{(i)}-1\Bigr)>0\Bigr\},\qquad\nu=\frac1\rho\Bigl(\sum_{i\le\rho}z_{(i)}-1\Bigr).
+                $$
+                此时恰有 $\rho$ 个正分量，满足 $z_{(\rho)}>\nu\ge z_{(\rho+1)}$。
+            </div>
+        </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="blue">
+        <div class="quiz-question">
+            <p>考虑 $\displaystyle \min_{\boldsymbol x\in\mathbb R^2}f=-2x_1+x_2\ \text{s.t. }c_1=(1-x_1)^3-x_2\ge0,\ c_2=x_2+0.25x_1^2-1\ge0$，最优解 $\boldsymbol x^*=(0,1)^\top$。判断在 $\boldsymbol x^*$ 处：(a) LICQ 是否成立；(b) KKT 条件是否成立；(c)(d) 二阶必要、充分条件是否成立。</p>
+        </div>
+        <details class="mdx-collapse">
+            <summary class="mdx-collapse__summary">点击查看答案</summary>
+            <div class="mdx-collapse__content">
+                $c_1(\boldsymbol x^*)=0,\ c_2(\boldsymbol x^*)=0$，两个约束都活跃。$\nabla c_1=(-3(1-x_1)^2,-1)=(-3,-1)$，$\nabla c_2=(0.5x_1,1)=(0,1)$。
+
+                (a) 两梯度线性无关，LICQ 成立。
+
+                (b) $\nabla f=(-2,1)=\lambda_1(-3,-1)+\lambda_2(0,1)$（约束形式 $c_i\ge0$ 时 $\displaystyle \nabla f=\sum\lambda_i\nabla c_i$，$\lambda_i\ge0$）。解得 $\lambda_1=2/3>0$，$\lambda_2=5/3>0$，KKT 成立，且严格互补。
+
+                (c)(d) 临界锥 $\{\boldsymbol d:\nabla c_1^\top\boldsymbol d=0,\nabla c_2^\top\boldsymbol d=0\}$：$-3d_1-d_2=0,\ d_2=0$，故 $\boldsymbol d=0$，临界锥为 $\{0\}$。因此二阶必要条件与二阶充分条件（对任意非零临界方向）都空真成立，$\boldsymbol x^*$ 是严格局部极小点。
+            </div>
+        </details>
     </div>
 </div>
