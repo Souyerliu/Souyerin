@@ -175,3 +175,14 @@ $$
 $$
 其中$\ell_{(i)}$为$L$的第$i$行。将$\ell_{(i)}^\top \ell_{(i)}$称为公因子方差（记作$h_i$），将$\psi_i$称为特殊方差。
 + 实际上，因子模型的本质是用参数量$p\times m$的矩阵$L$和参数量$p$的矩阵$\boldsymbol{\Psi}$表示参数量$\dfrac{p(p+1)}{2}$的协方差矩阵$\Sigma$。特别地，当$m=p$时，有$\Sigma=LL^\top,\boldsymbol{\Psi}=0$。【即谱分解】
++ 注意上述因子模型并不总是存在。当$m$太小时，上述协方差分解不一定合法（相关性失真）。
++ 另一方面，因子载荷矩阵$L$并不唯一。实际上，我们可以对其施加任意正交变换$T$，得到
+    $$
+    \begin{aligned}
+    \mathbf{x}-\boldsymbol{\mu}&=L^*\mathbf{F}^*+\boldsymbol{\epsilon},\\
+     \Sigma&=L^*L^{*\top}+\boldsymbol{\Psi}=LL^{\top}+\boldsymbol{\Psi},\\
+     h_i^2 & = \mathbf{e}_i^\top L^* {L^*}^\top \mathbf{e}_i=\mathbf{e}_i^\top L L^\top \mathbf{e}_i
+    \end{aligned}
+    $$
+    其中$L^*=LT,\mathbf{F}^*=T^\top\mathbf{F}$，$\mathbf{e}_i$为$\mathbf{I}_p$第$i$列。
+## 估计方法
