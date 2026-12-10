@@ -141,3 +141,37 @@ T = \frac{(n-1)}{(1-\overline{r})^{2}}\left\{\sum_{i<k}\left(r_{ik}-\overline{r}
 $$
 
 # 因子分析
+因子分析源自心理学研究，其核心目标是用少数潜在的不可观测随机变量（称为因子）来描述众多变量之间的协方差关系。其可以看作主成分分析在协方差估计上的扩展。
+## 正交因子模型
+假设$p$维向量$\mathbf{x}\sim(\boldsymbol{\mu},\Sigma)$，因子模型假定$\mathbf{x}$可以用若干不可观测的随机变量$F_1,\cdots,F_m$（称为共同因子）表示：
+$$
+\mathbf{x}-\boldsymbol{\mu}=L\mathbf{F}+\boldsymbol{\epsilon}
+$$
+其中$\mathbf{F}=(F_1,\cdots,F_m)^\top\in\R^{m\times 1}$为因子向量，$L=(\ell_{ij})_{p\times m}$称为因子载荷矩阵，$\ell_{ij}$为变量$i$在因子$j$上的载荷，$\boldsymbol{\epsilon}=(\epsilon_1,\cdots,\epsilon_p)^\top$称为特殊因子。假定
+$$
+\begin{aligned}
+\mathbb{E}(\mathbf{F}) &= \mathbf{0}, \quad \mathrm{cov}(\mathbf{F}) = \mathbf{I}_m, \\
+\mathbb{E}(\boldsymbol{\epsilon}) &= \mathbf{0}, \quad \mathrm{cov}(\boldsymbol{\epsilon}) = \boldsymbol{\Psi}_{p \times p} = \mathrm{diag}(\psi_1, \dots, \psi_p), \\
+\mathrm{cov}(\boldsymbol{\epsilon}, \mathbf{F}) &= \mathbb{E}(\boldsymbol{\epsilon}\mathbf{F}^\top) = \mathbf{0}.
+\end{aligned}
+$$
+### 协方差估计
+基于上述模型与假设，我们可以对$\Sigma$与$\mathrm{Cov}(\mathbf{x},\mathbf{F})$进行推导：
+$$
+\begin{aligned}
+\Sigma&=\mathbb{E}[(\boldsymbol{x}-\boldsymbol{\mu})(\boldsymbol{x}-\boldsymbol{\mu})^\top]=\mathbb{E}[(L\mathbf{F}+\boldsymbol{\epsilon})(L\mathbf{F}+\boldsymbol{\epsilon})^\top]\\
+&=\mathbb{E}[L\mathbf{F}(L\mathbf{F})^\top + \boldsymbol{\epsilon}(L\mathbf{F})^\top + L\mathbf{F}\boldsymbol{\epsilon}^\top + \boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top]\\
+&= L \mathbb{E}(\mathbf{F}\mathbf{F}^\top)L^\top + \underbrace{\mathbb{E}(\boldsymbol{\epsilon}\mathbf{F}^\top)}_{=0}L^\top +L \underbrace{\mathbb{E}(\mathbf{F}\boldsymbol{\epsilon}^\top)}_{=0} + \mathbb{E}(\boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top) \\
+&= LL^\top + \boldsymbol{\Psi},\\[5pt]
+\mathrm{Cov}(\mathbf{x},\mathbf{F})&=\mathbb{E}[(\mathbf{x} - \boldsymbol{\mu})\mathbf{F}^\top] = L \mathbb{E}(\mathbf{F}\mathbf{F}^\top) + \mathbb{E}(\boldsymbol{\epsilon}\mathbf{F}^\top) = L.
+\end{aligned}
+$$
+由此可得$\mathbf{x}$各分量的方差与协方差：
+$$
+\begin{aligned}
+\operatorname{Var}(x_i) &= \ell_{i1}^2 + \cdots + \ell_{im}^2 + \psi_i = \ell_{(i)}^\top \ell_{(i)} + \psi_i, \\
+\operatorname{Cov}(x_i, x_k) &= \ell_{(i)}^\top \ell_{(k)}.
+\end{aligned}
+$$
+其中$\ell_{(i)}$为$L$的第$i$行。将$\ell_{(i)}^\top \ell_{(i)}$称为公因子方差（记作$h_i$），将$\psi_i$称为特殊方差。
++ 实际上，因子模型的本质是用参数量$p\times m$的矩阵$L$和参数量$p$的矩阵$\boldsymbol{\Psi}$表示参数量$\dfrac{p(p+1)}{2}$的协方差矩阵$\Sigma$。特别地，当$m=p$时，有$\Sigma=LL^\top,\boldsymbol{\Psi}=0$。【即谱分解】
