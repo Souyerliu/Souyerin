@@ -829,6 +829,105 @@ $$
     $$
     于是我们可以结合之前最佳线性预测的估计得到
     $$
-    \hat{\boldsymbol{\beta}}_c = \hat{\Sigma}_{\boldsymbol{x}\boldsymbol{x}}^{-1}\hat{\Sigma}_{\boldsymbol{x}\boldsymbol{Y}} = \left( \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \right)^{-1} \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y}, \quad \hat{\beta}_0 = \hat{\mu}_Y - \hat{\Sigma}_{\boldsymbol{Y}\boldsymbol{x}}\hat{\Sigma}_{\boldsymbol{x}\boldsymbol{x}}^{-1}\mu_{\boldsymbol{x}} = \overline{Y} - \frac{1}{n}\mathbf{1}_n^\top\tilde{\boldsymbol{X}}\hat{\beta}_c.
+    \hat{\boldsymbol{\beta}}_c = \hat{\Sigma}_{\boldsymbol{x}\boldsymbol{x}}^{-1}\hat{\Sigma}_{\boldsymbol{x}Y} = \left( \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \tilde{\boldsymbol{X}} \right)^{-1} \tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y}, \quad \hat{\beta}_0 = \hat{\mu}_Y - \hat{\Sigma}_{Y\boldsymbol{x}}\hat{\Sigma}_{\boldsymbol{x}\boldsymbol{x}}^{-1}\hat{\boldsymbol{\mu}}_{\boldsymbol{x}} = \overline{Y} - \frac{1}{n}\mathbf{1}_n^\top\tilde{\boldsymbol{X}}\hat{\boldsymbol{\beta}}_c.
     $$
     这与之前得到的结果一致。
+    + 这也可以与机器学习中的监督学习、无监督学习思路建立类比：监督学习明确区分特征$\tilde{\boldsymbol{x}}$与目标$Y$，以最小化预测误差（如 MSE）为准则学习映射；而此处先将$(\tilde{\boldsymbol{x}}^\top, Y)^\top$视为整体、估计其联合分布的样本矩$(\hat{\boldsymbol{\mu}}, \hat{\Sigma})$，再从中导出回归系数，则在一定程度上体现了与无监督学习/生成式建模相通的“先刻画联合分布结构”的视角。
+    + 类似地，这种“先刻画联合结构、再做目标预测”的思路也可以类比现代的**自监督预训练（表征学习）+ 下游预测**范式：预训练阶段侧重于学习数据内部通用的统计依赖与表征结构；而在下游任务中引入具体目标$Y$后，利用已有表征去拟合预测头，在直觉上正对应于基于已知统计结构去求解预测映射。
+### 偏差-方差权衡
+重新考虑上面的$F$模型和$R$模型。由前面的推导可知，$F$模型偏差小但方差大，而$R$模型偏差大但方差小。这便涉及到偏差-方差的权衡（也称为欠拟合-过拟合权衡）问题。具体而言，考虑下述模型：
+$$
+\mathrm{M}_2 : \begin{cases}
+\boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \epsilon \\[6pt]
+\begin{pmatrix} A_1 \\ A_2 \end{pmatrix} \boldsymbol{\beta} = \begin{pmatrix} \boldsymbol{c}_1 \\ \boldsymbol{c}_2 \end{pmatrix}
+\end{cases}
+\subset \mathrm{M}_1 : \begin{cases}
+\boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \epsilon \\
+A_1\boldsymbol{\beta} = \boldsymbol{c}_1
+\end{cases}
+\ ; \ \mathrm{M} : \boldsymbol{Y} = f(\boldsymbol{X}) + \epsilon,
+$$
+并假设$\mathrm{M}$为真实模型。由此可得到最佳线性投影参数$\tilde{\boldsymbol{\beta}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top f(\boldsymbol{X})$（也称为真值），而最小二乘估计满足
+$$
+\mathbb{E}(\hat{\boldsymbol{\beta}}_{\text{LS}}|\boldsymbol{X}) = \tilde{\boldsymbol{\beta}},\quad \mathrm{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}}|\boldsymbol{X}) = \boldsymbol{X}\tilde{\boldsymbol{\beta}} = \boldsymbol{P}_{\boldsymbol{X}}f(\boldsymbol{X})
+$$
+而对于前两个带约束模型，其估计期望
+$$
+\mathbb{E}(\hat{\boldsymbol{\beta}}_{R_j}|\boldsymbol{X}) = \tilde{\boldsymbol{\beta}} - (\boldsymbol{X}^\top\boldsymbol{X})^{-1}A_{(j)}^\top\left(A_{(j)}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A_{(j)}^\top\right)^{-1}(A_{(j)}\tilde{\boldsymbol{\beta}} - \boldsymbol{c}_{(j)}), \quad j = 1, 2
+$$
+其中$A_{(1)} = A_1, \boldsymbol{c}_{(1)} = \boldsymbol{c}_1; \ A_{(2)} = \begin{pmatrix} A_1 \\ A_2 \end{pmatrix}, \boldsymbol{c}_{(2)} = \begin{pmatrix} \boldsymbol{c}_1 \\ \boldsymbol{c}_2 \end{pmatrix}$。于是
+$$
+\mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_j}|\boldsymbol{X}) - \boldsymbol{X}\tilde{\boldsymbol{\beta}}
+= -\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A_{(j)}^\top\left(A_{(j)}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A_{(j)}^\top\right)^{-1}(A_{(j)}\tilde{\boldsymbol{\beta}} - \boldsymbol{c}_{(j)}), \quad j = 1, 2.
+$$
+那么可以得到偏差
+$$
+\begin{aligned}
+\|\mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_2}|\boldsymbol{X}) - \boldsymbol{X}\tilde{\boldsymbol{\beta}}\|^2
+&= (A_{(2)}\tilde{\boldsymbol{\beta}} - \boldsymbol{c}_{(2)})^\top
+\left(A_{(2)}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A_{(2)}^\top\right)^{-1}
+(A_{(2)}\tilde{\boldsymbol{\beta}} - \boldsymbol{c}_{(2)}) \\
+&\ge (A_1\tilde{\boldsymbol{\beta}} - \boldsymbol{c}_1)^\top
+\left(A_1(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A_1^\top\right)^{-1}
+(A_1\tilde{\boldsymbol{\beta}} - \boldsymbol{c}_1) \\
+&= \|\mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_1}|\boldsymbol{X}) - \boldsymbol{X}\tilde{\boldsymbol{\beta}}\|^2.
+\end{aligned}
+$$
+进而得到
+$$
+\begin{aligned}
+\|\mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_2}|\boldsymbol{X}) - f(\boldsymbol{X})\|^2
+&= \|\mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_2}|\boldsymbol{X}) - \boldsymbol{X}\tilde{\boldsymbol{\beta}}\|^2
++ \|\boldsymbol{N}_{\boldsymbol{X}}f(\boldsymbol{X})\|^2 \\
+&\ge \|\mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_1}|\boldsymbol{X}) - f(\boldsymbol{X})\|^2 \\
+&= \|\mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_1}|\boldsymbol{X}) - \boldsymbol{X}\tilde{\boldsymbol{\beta}}\|^2
++ \|\boldsymbol{N}_{\boldsymbol{X}}f(\boldsymbol{X})\|^2. 
+\end{aligned}
+$$
+这就从形式上证明了对线性模型增加约束会增大偏差。另一方面，记$\tilde{\boldsymbol{A}}_j = (\boldsymbol{X}^\top\boldsymbol{X})^{-1}A_{(j)}^\top,\quad j=1,2$，因为$\mathrm{M}_2\subset\mathrm{M}_1$，所以$\mathcal{M}(\tilde{\boldsymbol{A}}_1)\subset\mathcal{M}(\tilde{\boldsymbol{A}}_2)$，从而可以得到
+$$
+\mathcal{M}^\perp(A_{(2)})\cap\mathcal{M}(\boldsymbol{X})\subset \mathcal{M}^\perp(A_{(1)})\cap\mathcal{M}(\boldsymbol{X}).
+$$
+又因为$\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_j}=\boldsymbol{P}_{\mathcal{M}^\perp(A_{(j)})\cap\mathcal{M}(\boldsymbol{X})},\ j=1,2$，所以
+$$
+\mathrm{Cov}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_2})
+= \sigma^2\boldsymbol{P}_{\mathcal{M}^\perp(A_{(2)})\cap\mathcal{M}(\boldsymbol{X})}
+\le \mathrm{Cov}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{R_1})
+= \sigma^2\boldsymbol{P}_{\mathcal{M}^\perp(A_{(1)})\cap\mathcal{M}(\boldsymbol{X})}.
+$$
+说明约束越强的线性模型方差越小。至于具体如何进行权衡，这里不详细展开，可见[机器学习笔记](/posts/computer-science/machine-learning/机器学习方法-ch1-introduction/#模型表现评估)。
+
+## 非满秩设计矩阵可估性
+可估性，也称可识别性，是指可以通过随机变量的分布来识别分布的参数。具体而言，对于统计模型$\{P_{\theta}:\theta\in\Theta\}$，若映射$\theta\to P_{\theta}$是一一对应的，就称模型关于$\theta$可识别。【$\theta$的连续函数$f(\theta)$也可估，显然$P_{\theta}$本身也可估】
++ 对于线性模型而言，则可以将上述$P_{\theta}$替换为$\boldsymbol{X\beta}$，将$\theta$替换为$\boldsymbol{\beta}$，结论也成立。【由此可得$\boldsymbol{\beta}$可估的条件是$\boldsymbol{X\beta}_1=\boldsymbol{X\beta}_2\iff\boldsymbol{\beta}_1=\boldsymbol{\beta}_2$，即$\boldsymbol{X}$列满秩】
++ 那么如果$\boldsymbol{X}$非满秩，应该如何处理？我们可以取$\boldsymbol{X}$的线性无关部分（共$\text{rank}(\boldsymbol{X})$行，记作$\boldsymbol{X}_1$），那么剩下$n-\text{rank}(\boldsymbol{X})$行可表示为$\boldsymbol{X}_2=A\boldsymbol{X}_1$。记新参数$\boldsymbol{\gamma}=\boldsymbol{X}_1\boldsymbol{\beta}$，则模型可重参数化为
+    $$
+    \boldsymbol{Y} = \begin{pmatrix} \mathbf{I}_r \\ A \end{pmatrix}\boldsymbol{\gamma} + \epsilon, \epsilon \sim (0, \sigma^2 \mathbf{I}_n)
+    $$
+    其关于$\boldsymbol{\gamma}$就是可估的。
++ 在非满秩条件下，$\boldsymbol{\beta}$的线性函数$\boldsymbol{c}^\top\boldsymbol{\beta}$可估当且仅当其可以表示为$\boldsymbol{a}^\top\boldsymbol{\gamma}$。也就是说，
+    $$
+    \boldsymbol{c}^\top\boldsymbol{\beta} \text{ 可估计} \iff \boldsymbol{c}^\top\boldsymbol{\beta} = \boldsymbol{d}^\top\boldsymbol{X\beta},\quad\exists\boldsymbol{d}
+    $$
+    即$\boldsymbol{c}=\boldsymbol{X}^\top\boldsymbol{d}\in\mathcal{M}(\boldsymbol{X}^\top)$。这当然也可以推广到矩阵函数$A\boldsymbol{\beta}$的可估性。
+    + 推论：线性函数$\boldsymbol{c}^\top\boldsymbol{\beta}$可估计，当且仅当存在观测值$\boldsymbol{Y}$的线性函数$\boldsymbol{u}^\top\boldsymbol{Y}$，使$\mathbb{E}[\boldsymbol{u}^\top\boldsymbol{Y}]=\boldsymbol{c}^\top\boldsymbol{\beta}$。
++ 对于非满秩情形，除了进行重参数化之外，还可以对模型施加线性约束解决不可识别性。具体而言，考虑下述增广模型
+    $$
+    \begin{pmatrix} \boldsymbol{Y} \\ \boldsymbol{0} \end{pmatrix} = \begin{pmatrix} \boldsymbol{X} \\ A \end{pmatrix} \boldsymbol{\beta} + \begin{pmatrix} \boldsymbol{\varepsilon} \\ \boldsymbol{0} \end{pmatrix}
+    $$
+    则$\boldsymbol{c}^\top\boldsymbol{\beta}$可估当且仅当存在$\begin{pmatrix} d_1^\top & d_2^\top \end{pmatrix}$使
+    $$
+    \boldsymbol{c}^\top \boldsymbol{\beta} = \begin{pmatrix} d_1^\top & d_2^\top \end{pmatrix} \begin{pmatrix} \boldsymbol{X} \\ A \end{pmatrix} \boldsymbol{\beta}.
+    $$
+    因此若$\begin{pmatrix} \boldsymbol{X} \\ A \end{pmatrix} \boldsymbol{\beta}$列满秩，则$\boldsymbol{\beta}$在这个模型下可估。
+    + 进一步定义约束不缩减模型条件：
+        $$
+        \{ \boldsymbol{X}\boldsymbol{\beta} : \boldsymbol{\beta} \in \mathbb{R}^p \} = \{ \boldsymbol{X}\boldsymbol{\beta} : \boldsymbol{A}\boldsymbol{\beta} = \boldsymbol{0} \}
+        $$
+        那么约束不缩减模型且$\boldsymbol{\beta}$可估当且仅当
+        $$
+        \text{rank}\begin{pmatrix} \boldsymbol{X} \\ A \end{pmatrix} = p \ \text{且} \ \mathcal{M}(\boldsymbol{X}^\top) \cap \mathcal{M}(A^\top) = \mathbf{0}
+        $$
+        由此可知，如果$\boldsymbol{X}$本来就是列满秩的，那么任何约束都会缩减模型。
++ 当然，处理不可估性还有一种方法就是直接舍去一些解释变量（由上述推导可知与引入约束等价），但这会导致估计的系数发生变化，此处不作展开。
+## 广义最小二乘
