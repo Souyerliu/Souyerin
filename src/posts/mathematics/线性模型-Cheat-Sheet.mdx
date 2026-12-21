@@ -517,7 +517,7 @@ $$
 + 最小二乘与BLUE的关系：设$\boldsymbol{Y} = \boldsymbol{X\beta} + \epsilon$，$\epsilon \sim (0, \sigma^2 \mathbf{I}_n)$，且$\boldsymbol{P} = \boldsymbol{X}(\boldsymbol{X}^\top \boldsymbol{X})^- \boldsymbol{X}$。则：
     1. $\mathbb{E}(P\boldsymbol{Y}) = \boldsymbol{X\beta}$且$\mathrm{Var}(\boldsymbol{P}\boldsymbol{Y}) = \sigma^2 \boldsymbol{P}$。特别地，如果$\boldsymbol{X}$满列秩，则$\mathrm{Var}(\hat{\boldsymbol{\beta}}_{LS}) = \sigma^2(\boldsymbol{X}^\top \boldsymbol{X})^{-1}$。【本质是有效数据点越多，估计方差越小】
     2. 对于任意矩阵$A$，$A\boldsymbol{X}\hat{\boldsymbol{\beta}}_{LS}$是$A\boldsymbol{X\beta}$的 BLUE。特别地，如果$\boldsymbol{X}$满列秩，那么$A\hat{\boldsymbol{\beta}}_{LS}$是$A\boldsymbol{\beta}$的 BLUE。【可看作高斯-马尔科夫定理的一般形式】
-    3. $S^2 = \dfrac{1}{n - r(\boldsymbol{X})} \boldsymbol{Y}^\top \boldsymbol{NY}$是$\sigma^2$的无偏估计；也记作$\hat{\sigma}^2_{LS} = S^2 = \dfrac{1}{n - r(\boldsymbol{X})} \boldsymbol{Y}^\top\boldsymbol{NY}=\dfrac{\hat{\boldsymbol{e}}^\top\hat{\boldsymbol{e}}}{n - r(\boldsymbol{X})}$。
+    3. $S^2 = \dfrac{1}{n - \text{rank}(\boldsymbol{X})} \boldsymbol{Y}^\top \boldsymbol{NY}$是$\sigma^2$的无偏估计；也记作$\hat{\sigma}^2_{LS} = S^2 = \dfrac{1}{n - \text{rank}(\boldsymbol{X})} \boldsymbol{Y}^\top\boldsymbol{NY}=\dfrac{\hat{\boldsymbol{e}}^\top\hat{\boldsymbol{e}}}{n - \text{rank}(\boldsymbol{X})}$。
         + 当然，统计软件（如R语言）在进行线性回归时实际的输出往往是残差标准误，即$\text{RSE}=S=\sqrt{S^2}$；而更常用的则是均方误差$\text{RMSE}=\sqrt{\text{RSS}/n}$。
         + 可以证明，对于满足$\mu_4=3\sigma^4$（类似正态）或者$\boldsymbol{P}$对角元素相同的样本，上述$S^2$是$\sigma^2$的非负二次无偏估计中唯一的最小方差估计，其方差为
             $$
@@ -531,7 +531,7 @@ $$
     = \mathrm{Cov}_{\boldsymbol{\theta}}\!\left(
     \frac{\partial \log f(\boldsymbol{X}|\boldsymbol{\theta})}{\partial \boldsymbol{\theta}}
     \right)
-    = -\mathrm{E}_{\boldsymbol{\theta}}\!\left(
+    = -\mathbb{E}_{\boldsymbol{\theta}}\!\left(
     \frac{\partial^{2} \log f(\boldsymbol{X}|\boldsymbol{\theta})}
         {\partial \boldsymbol{\theta}\,\partial \boldsymbol{\theta}^\top}
     \right)
@@ -547,7 +547,7 @@ $$
     = n\mathrm{Cov}_{\boldsymbol{\theta}}\!\left(
     \frac{\partial \log h(X_1|\boldsymbol{\theta})}{\partial \boldsymbol{\theta}}
     \right) \\[2mm]
-    &= -n\mathrm{E}_{\boldsymbol{\theta}}\!\left(
+    &= -n\mathbb{E}_{\boldsymbol{\theta}}\!\left(
     \frac{\partial^{2} \log h(X_1|\boldsymbol{\theta})}
             {\partial \boldsymbol{\theta}\,\partial \boldsymbol{\theta}^\top}
     \right) > 0 .
@@ -630,7 +630,7 @@ $$
         $$
         \tilde{\boldsymbol{Y}}=\theta+\epsilon,\quad \theta\in\mathcal{M}^\perp(A_1)\cap\mathcal{M}(\boldsymbol{X})
         $$
-        记$\theta=\boldsymbol{X}\gamma$的约束最小二乘估计为$\boldsymbol{X}\hat{\gamma}_R$，则因为$\mathcal{M}(A_1)\subset\mathcal{M}(\boldsymbol{X})$，所以由引理可得$\boldsymbol{X}\hat{\gamma}_R=(\boldsymbol{P}_{\boldsymbol{X}}-\boldsymbol{P}_{A_1})\boldsymbol{Y}$。又因为
+        记$\theta=\boldsymbol{X}\gamma$的约束最小二乘估计为$\boldsymbol{X}\hat{\gamma}_R$，则因为$\mathcal{M}(A_1)\subset\mathcal{M}(\boldsymbol{X})$，所以由引理可得$\boldsymbol{X}\hat{\gamma}_R=(\boldsymbol{P}_{X}-\boldsymbol{P}_{A_1})\boldsymbol{Y}$。又因为
         $$
         \begin{aligned}
         \boldsymbol{P}_{A_1} &= A_1(A_1^\top A_1)^{-1} A_1^\top \\
@@ -670,13 +670,13 @@ $$
         <Collapse title="证明">
         我们可以沿用前面的投影矩阵证明：因为
         $$
-        \boldsymbol{X}\hat{\gamma}_R=(\boldsymbol{P}_{\boldsymbol{X}}-\boldsymbol{P}_{A_1})\boldsymbol{Y}\Longrightarrow \boldsymbol{X}\hat{\boldsymbol{\beta}}_R= \boldsymbol{X}\boldsymbol{\beta}_0+ (\boldsymbol{P}_X - \boldsymbol{P}_{A_1})(\boldsymbol{Y} - \boldsymbol{X}\boldsymbol{\beta}_0).
+        \boldsymbol{X}\hat{\gamma}_R=(\boldsymbol{P}_{X}-\boldsymbol{P}_{A_1})\boldsymbol{Y}\Longrightarrow \boldsymbol{X}\hat{\boldsymbol{\beta}}_R= \boldsymbol{X}\boldsymbol{\beta}_0+ (\boldsymbol{P}_X - \boldsymbol{P}_{A_1})(\boldsymbol{Y} - \boldsymbol{X}\boldsymbol{\beta}_0).
         $$
         因此
         $$
-        \mathrm{Var}(\boldsymbol X\hat{\boldsymbol\beta}_R)=\sigma^2(\boldsymbol{P}_{\boldsymbol{X}}-\boldsymbol P_{A_1})^2=\sigma^2(\boldsymbol{P}_{\boldsymbol{X}}-\boldsymbol P_{A_1}).
+        \mathrm{Var}(\boldsymbol X\hat{\boldsymbol\beta}_R)=\sigma^2(\boldsymbol{P}_{X}-\boldsymbol P_{A_1})^2=\sigma^2(\boldsymbol{P}_{X}-\boldsymbol P_{A_1}).
         $$
-        而$\mathrm{Var}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}})=\sigma^2\boldsymbol{P}_{\boldsymbol{X}}$，因此
+        而$\mathrm{Var}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}})=\sigma^2\boldsymbol{P}_{X}$，因此
         $$
         \mathrm{Var}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}})-\mathrm{Var}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_R)=\sigma^2\boldsymbol{P}_{A_1}\succeq 0.
         $$
@@ -849,7 +849,7 @@ A_1\boldsymbol{\beta} = \boldsymbol{c}_1
 $$
 并假设$\mathrm{M}$为真实模型。由此可得到最佳线性投影参数$\tilde{\boldsymbol{\beta}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top f(\boldsymbol{X})$（也称为真值），而最小二乘估计满足
 $$
-\mathbb{E}(\hat{\boldsymbol{\beta}}_{\text{LS}}|\boldsymbol{X}) = \tilde{\boldsymbol{\beta}},\quad \mathrm{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}}|\boldsymbol{X}) = \boldsymbol{X}\tilde{\boldsymbol{\beta}} = \boldsymbol{P}_{\boldsymbol{X}}f(\boldsymbol{X})
+\mathbb{E}(\hat{\boldsymbol{\beta}}_{\text{LS}}|\boldsymbol{X}) = \tilde{\boldsymbol{\beta}},\quad \mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}}|\boldsymbol{X}) = \boldsymbol{X}\tilde{\boldsymbol{\beta}} = \boldsymbol{P}_{X}f(\boldsymbol{X})
 $$
 而对于前两个带约束模型，其估计期望
 $$
@@ -913,7 +913,7 @@ $$
     + 推论：线性函数$\boldsymbol{c}^\top\boldsymbol{\beta}$可估计，当且仅当存在观测值$\boldsymbol{Y}$的线性函数$\boldsymbol{u}^\top\boldsymbol{Y}$，使$\mathbb{E}[\boldsymbol{u}^\top\boldsymbol{Y}]=\boldsymbol{c}^\top\boldsymbol{\beta}$。
 + 对于非满秩情形，除了进行重参数化之外，还可以对模型施加线性约束解决不可识别性。具体而言，考虑下述增广模型
     $$
-    \begin{pmatrix} \boldsymbol{Y} \\ \boldsymbol{0} \end{pmatrix} = \begin{pmatrix} \boldsymbol{X} \\ A \end{pmatrix} \boldsymbol{\beta} + \begin{pmatrix} \boldsymbol{\varepsilon} \\ \boldsymbol{0} \end{pmatrix}
+    \begin{pmatrix} \boldsymbol{Y} \\ \boldsymbol{0} \end{pmatrix} = \begin{pmatrix} \boldsymbol{X} \\ A \end{pmatrix} \boldsymbol{\beta} + \begin{pmatrix} \epsilon \\ \boldsymbol{0} \end{pmatrix}
     $$
     则$\boldsymbol{c}^\top\boldsymbol{\beta}$可估当且仅当存在$\begin{pmatrix} d_1^\top & d_2^\top \end{pmatrix}$使
     $$
@@ -931,3 +931,147 @@ $$
         由此可知，如果$\boldsymbol{X}$本来就是列满秩的，那么任何约束都会缩减模型。
 + 当然，处理不可估性还有一种方法就是直接舍去一些解释变量（由上述推导可知与引入约束等价），但这会导致估计的系数发生变化，此处不作展开。
 ## 广义最小二乘
+这里我们考虑下述模型
+$$
+\boldsymbol{Y}=\boldsymbol{X\beta}+\epsilon,\quad\epsilon\sim(0,\sigma^2V)
+$$
+其中$V$为已知半正定矩阵。【这一模型也称为埃特金（Aitken）模型】
++ 若$V$为满秩矩阵，那么可以直接将其转化为标准最小二乘模型求解：将模型转化为
+    $$
+    V^{-\frac{1}{2}}\boldsymbol{Y} = V^{-\frac{1}{2}}\boldsymbol{X}\boldsymbol{\beta} + V^{-\frac{1}{2}}\epsilon, \epsilon \sim (0, \sigma^2 V)
+    $$
+    将其记作
+    $$
+    \tilde{\boldsymbol{Y}} = \tilde{\boldsymbol{X}}\boldsymbol{\beta} + \tilde{\epsilon}, \tilde{\epsilon} \sim (0, \sigma^2 \mathbf{I}_n)
+    $$
+    其中$\tilde{\boldsymbol{X}}=V^{-\frac12}\boldsymbol{X},\tilde{\boldsymbol{Y}}=V^{-\frac12}\boldsymbol{Y}$，那么可以用最小二乘求解得
+    $$
+    \tilde{\boldsymbol{X}}\hat{\boldsymbol{\beta}} = P_{\tilde{\boldsymbol{X}}}\tilde{\boldsymbol{Y}}\Longrightarrow V^{-\frac{1}{2}}\boldsymbol{X}\hat{\beta} = \tilde{\boldsymbol{X}}(\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}})^{-}\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{Y}} = V^{-\frac{1}{2}}\boldsymbol{X}(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-}\boldsymbol{X}^\top V^{-1}\boldsymbol{Y}.
+    $$
+    于是
+    $$
+    \boldsymbol{X}\hat{\boldsymbol{\beta}} = \boldsymbol{X}(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-}\boldsymbol{X}^\top V^{-1}\boldsymbol{Y}
+    $$
+    这也被称为广义最小二乘估计或高斯-马尔科夫估计（也记作$\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{GM}}$）。
+    + 这里的广义最小二乘可以表示为$\displaystyle\argmin_{\boldsymbol{\beta}}\|\tilde{\boldsymbol{Y}} - \tilde{\boldsymbol{X}}\boldsymbol{\beta}\|^2 = \argmin_{\boldsymbol{\beta}}(\boldsymbol{Y} - \boldsymbol{X\beta})^\top V^{-1}(\boldsymbol{Y} - \boldsymbol{X\beta})$。
+    + 由高斯-马尔科夫定理，$\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{GM}}$是$\boldsymbol{\beta}$的BLUE。具体而言，与普通最小二乘估计方差相比
+        $$
+        \begin{aligned}
+        \operatorname{Var}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{GM}}) &= \sigma^2 \boldsymbol{X}(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-}\boldsymbol{X}^\top \\
+        &\le \operatorname{Var}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}}) \\
+        &= \sigma^2 \boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-}\boldsymbol{X}^\top V\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-}\boldsymbol{X}^\top,
+        \end{aligned}
+        $$
+    + 由此也可得到$\sigma^2$的估计
+        $$
+        \begin{aligned}
+        \hat{\sigma}^2 &= \frac{1}{n - \text{rank}(\tilde{\boldsymbol{X}})}\tilde{\boldsymbol{Y}}^\top \boldsymbol{N}_{\tilde{\boldsymbol{X}}}\tilde{\boldsymbol{Y}} \\
+        &= \frac{1}{n - \text{rank}(V^{-\frac{1}{2}}\boldsymbol{X})}\boldsymbol{Y}^\top V^{-\frac{1}{2}}(\boldsymbol{I}_n - \boldsymbol{P}_{\tilde{\boldsymbol{X}}})V^{-\frac{1}{2}}\boldsymbol{Y} \\
+        &= \frac{1}{n - \text{rank}(\boldsymbol{X})}\boldsymbol{Y}^\top\left[V^{-1} - V^{-1}\boldsymbol{X}(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-}\boldsymbol{X}^\top V^{-1}\right]\boldsymbol{Y}.
+        \end{aligned}
+        $$
+    + 当然，由广义最小二乘也可以得到加权最小二乘（WLS），这里不详细展开。
++ 如果$V$的秩$m< n$，那么可以将$V$特征分解：$V=P\begin{pmatrix}\Lambda_m&\mathbf{0}\\\mathbf{0}&\mathbf{0}\end{pmatrix}P^\top$，其中$P=(P_1,P_2)$。此时模型可以转化为
+    $$
+    \begin{aligned}
+    \begin{pmatrix}
+    \tilde{\boldsymbol{Y}}_1\\
+    \tilde{\boldsymbol{Y}}_2
+    \end{pmatrix}
+    &=\begin{pmatrix}
+    \Lambda_m^{-\frac{1}{2}}&\mathbf{0}\\
+    \mathbf{0}&\mathbf{I}_{n-m}
+    \end{pmatrix}P^\top\boldsymbol{Y}
+    =\begin{pmatrix}
+    \Lambda_m^{-\frac{1}{2}}P_1^\top\boldsymbol{Y}\\
+    P_2^\top\boldsymbol{Y}
+    \end{pmatrix}\\
+    &=\begin{pmatrix}
+    \Lambda_m^{-\frac{1}{2}}P_1^\top\boldsymbol{X}\boldsymbol{\beta}\\
+    P_2^\top\boldsymbol{X}\boldsymbol{\beta}
+    \end{pmatrix}
+    +\begin{pmatrix}
+    \Lambda_m^{-\frac{1}{2}}P_1^\top\epsilon\\
+    P_2^\top\epsilon
+    \end{pmatrix}.
+    \end{aligned}
+    $$
+    其中$P_2^\top\boldsymbol{Y}$为确定的常数向量。【$P_2^\top\epsilon=0\ \text{a.s.}$】于是模型等价于
+    $$
+    \begin{cases}
+    \text{模型：}\tilde{\boldsymbol{Y}}_1=\Lambda_m^{-\frac{1}{2}}P_1^\top\boldsymbol{X}\boldsymbol{\beta}+\tilde{\epsilon}_1,\ \tilde{\epsilon}_1\sim(\mathbf{0},\sigma^2\mathbf{I}_m)\\
+    \text{约束：}P_2^\top\boldsymbol{X}\boldsymbol{\beta}=P_2^\top\boldsymbol{Y}.
+    \end{cases}
+    $$
+    然后可以用带约束的最小二乘法求解。
++ 当真实方差为$\sigma^2 V$时，用普通最小二乘得到的方差估计$\hat{\sigma}^2=\dfrac{\boldsymbol{Y}^\top\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}}{n-\text{rank}(\boldsymbol{X})}$可能是有偏估计：
+    $$
+    \mathbb{E}\hat{\sigma}^2 = \frac{\mathbb{E}(\boldsymbol{Y}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y})}{n - \operatorname{rank}(\boldsymbol{X})} = \frac{\sigma^2}{n - \operatorname{rank}(\boldsymbol{X})}\operatorname{tr}(\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{V}),
+    $$
++ 下面讨论广义最小二乘估计和普通最小二乘等价的条件。设$V > 0$且$\boldsymbol{X}$列满秩。则下列陈述等价（可参见George Zyskind的[论文](https://scispace.com/pdf/on-canonical-forms-non-negative-covariance-matrices-and-best-54p4yffxxf.pdf)）【只需关注红色的三个条件即可】：
+   1. <Text type="red">$\hat{\boldsymbol{\beta}}_{\mathrm{GM}} = \hat{\boldsymbol{\beta}}_{\mathrm{LS}}\ \text{a.s.}$</Text>
+   2. $\boldsymbol{P}_X = \boldsymbol{X}(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top V^{-1}$。
+   3. <Text type="red">$\mathcal{M}(\boldsymbol{X})$是$V$的一个不变子空间。</Text>
+   4. $\boldsymbol{X}^\top V \boldsymbol{N}_X = 0$。
+   5. $\boldsymbol{X}^\top V^{-1} \boldsymbol{N}_X = 0$。
+   6. 存在一对矩阵$A$和$B$，使得$V = \boldsymbol{P}_X A \boldsymbol{P}_X + \boldsymbol{N}_X B \boldsymbol{N}_X$。
+   7. 存在一对矩阵$A$和$B$，使得$V = \boldsymbol{X} A \boldsymbol{X}^\top + \boldsymbol{Z} B \boldsymbol{Z}^\top$，其中$\boldsymbol{Z}$是满足$\boldsymbol{Z}^\top \boldsymbol{X} = \boldsymbol{0}$的最大秩矩阵。
+   8. <Text type="red">$V\boldsymbol{P}_{X}=\boldsymbol{P}_{X}V$</Text>
+
+    而当上述条件成立时，$\hat{\sigma}_{\mathrm{GMM}}^2 = \hat{\sigma}_{\mathrm{LS}}^2 \iff V$ 在 $\mathcal{M}^\perp(\boldsymbol{X}) = \mathcal{M}(\boldsymbol{Z})$上是恒等变换。
+    > 关于不变子空间概念的补充（应该是高代的内容）：$L$是$V$的不变子空间当且仅当对任意$x\in L$有$Vx\in L$，即$VL\subseteq L$。对于矩阵$\boldsymbol{X}$，$\mathcal{M}(\boldsymbol{X})$是$V$不变子空间当且仅当$\mathcal{M}(V\boldsymbol{X})\subseteq \mathcal{M}(\boldsymbol{X})$。
+### 多变量线性回归
+这里介绍广义最小二乘的一个应用：多变量线性回归模型（注意不是多元线性回归模型）。
++ 假设一个个体有多变量输出$\boldsymbol{Y}^\top = (Y_1, Y_2, \dots, Y_K)$（表示$K$个测量指标），以及共同的回归变量$x_j$（$j = 1, \dots, p$），使得
+    $$
+    Y_k = \boldsymbol{x}^\top\boldsymbol{\beta}_k + \epsilon_k,\quad k = 1, 2, \dots, K
+    $$
+    即$\boldsymbol{Y}^\top = \boldsymbol{x}^\top B + \boldsymbol{e}^\top$，其中
+    $$
+    \begin{aligned}
+    \boldsymbol{x} &= (1, x_1, x_2, \dots, x_{p-1})^\top,\boldsymbol{\beta}_k = (1, \beta_{k1}, \beta_{k2}, \dots, \beta_{k(p-1)})^\top,\\
+    B &= (\boldsymbol{\beta}_1, \boldsymbol{\beta}_2, \dots, \boldsymbol{\beta}_K),\boldsymbol{e}^\top = (\epsilon_1, \epsilon_2, \dots, \epsilon_K)\sim(\boldsymbol{0},\Sigma_{\boldsymbol{e}}), \Sigma_{\boldsymbol{e}}\triangleq (\sigma_{st})_{K \times K}.
+    \end{aligned}
+    $$
++ 考虑数据点$\boldsymbol{x}_i, i = 1, 2, \dots, n$满足$\operatorname{Cov}(\boldsymbol{e}_i, \boldsymbol{e}_j) = \boldsymbol{0},\ \forall i \neq j$。在每个点$i$处，输出为
+    $$
+    (\boldsymbol{Y}^{(i)})^\top := (Y_{i1}, Y_{i2}, \dots, Y_{iK}) = \boldsymbol{x}_i^\top B + \boldsymbol{e}_i^\top,\quad i = 1, 2, \dots, n
+    $$ 
++ 令$\boldsymbol{Y}_k = (Y_{1k}, Y_{2k}, \dots, Y_{nk})^\top$、$\boldsymbol{X} = (\boldsymbol{x}_1^\top, \boldsymbol{x}_2^\top, \dots, \boldsymbol{x}_n^\top)^\top$和$\boldsymbol{\epsilon}_k = (\epsilon_{1k}, \epsilon_{2k}, \dots, \epsilon_{nk})^\top$分别为第$k$个输出的$n$个观测值、共同回归变量以及不可观测误差。那么上述模型可以重新整理为
+    $$
+    \boldsymbol{Y}_k = \boldsymbol{X}\boldsymbol{\beta}_k + \boldsymbol{\epsilon}_k, k = 1, 2, \dots, K
+    $$
+    或者
+    $\mathbb{Y} = \boldsymbol{X}B + \boldsymbol{E}$，其中$\mathbb{Y} = (\boldsymbol{Y}_1, \boldsymbol{Y}_2, \dots, \boldsymbol{Y}_K),\boldsymbol{E} = (\boldsymbol{\epsilon}_1, \boldsymbol{\epsilon}_2, \dots, \boldsymbol{\epsilon}_K)$。也可以用下述形式表示：
+    $$
+    \begin{pmatrix} \boldsymbol{Y}_1 \\ \boldsymbol{Y}_2 \\ \vdots \\ \boldsymbol{Y}_K \end{pmatrix} = \begin{pmatrix} \boldsymbol{X} & & & \\ & \boldsymbol{X} & & \\ & & \ddots & \\ & & & \boldsymbol{X} \end{pmatrix} \begin{pmatrix} \boldsymbol{\beta}_1 \\ \boldsymbol{\beta}_2 \\ \vdots \\ \boldsymbol{\beta}_K \end{pmatrix} + \begin{pmatrix} \boldsymbol{\epsilon}_1 \\ \boldsymbol{\epsilon}_2 \\ \vdots \\ \boldsymbol{\epsilon}_K \end{pmatrix}
+    $$
+    其中误差的协方差矩阵为
+    $$
+    \begin{pmatrix} \sigma_{11}\boldsymbol{I}_n & \sigma_{12}\boldsymbol{I}_n & \dots & \sigma_{1K}\boldsymbol{I}_n \\ \sigma_{21}\boldsymbol{I}_n & \sigma_{22}\boldsymbol{I}_n & \dots & \sigma_{12K}\boldsymbol{I}_n \\ \dots & \dots & \dots & \dots \\ \sigma_{K1}\boldsymbol{I}_n & \sigma_{K2}\boldsymbol{I}_n & \dots & \sigma_{KK}\boldsymbol{I}_n \end{pmatrix} \triangleq \Sigma_{\boldsymbol{e}} \otimes \boldsymbol{I}_n
+    $$
+    其中$\otimes$表示克罗内克积（Kronecker product）。因此，只要$B$与协方差矩阵$\Sigma_{\boldsymbol{e}}$无关，就可以通过广义最小二乘公式对其进行估计。然而，为了推导GLS估计量，我们希望采用下述复合形式：
+    $$
+    \begin{pmatrix} \boldsymbol{Y}^{(1)} \\ \boldsymbol{Y}^{(2)} \\ \vdots \\ \boldsymbol{Y}^{(n)} \end{pmatrix} = \begin{pmatrix} B^\top \boldsymbol{x}_1 \\ B^\top \boldsymbol{x}_2 \\ \vdots \\ B^\top \boldsymbol{x}_n \end{pmatrix} + \begin{pmatrix} \boldsymbol{e}_1 \\ \boldsymbol{e}_2 \\ \vdots \\ \boldsymbol{e}_n \end{pmatrix}
+    $$
+    其加权平方和为
+    $$
+    \begin{aligned}
+    \mathrm{WS} &= \sum_{i=1}^n (\boldsymbol{Y}^{(i)} - B^\top \boldsymbol{x}_i)^\top \Sigma_{\boldsymbol{e}}^{-1} (\boldsymbol{Y}^{(i)} - B^\top \boldsymbol{x}_i) \\
+    &= \mathrm{tr}\left[\sum_{i=1}^n \Sigma_{\boldsymbol{e}}^{-1} (\boldsymbol{Y}^{(i)} - B^\top \boldsymbol{x}_i)(\boldsymbol{Y}^{(i)} - B^\top \boldsymbol{x}_i)^\top\right] \\
+    &= \mathrm{tr}\left[\Sigma_{\boldsymbol{e}}^{-1}(\mathbb{Y} - \boldsymbol{X}B)^\top(\mathbb{Y} - \boldsymbol{X}B)\right] \\
+    &= \mathrm{tr}\left[\Sigma_{\boldsymbol{e}}^{-1}\mathbb{Y}^\top \boldsymbol{N}_X \mathbb{Y} + \Sigma_{\boldsymbol{e}}^{-1}(\boldsymbol{P}_X \mathbb{Y} - \boldsymbol{X}B)^\top(\boldsymbol{P}_X \mathbb{Y} - \boldsymbol{X}B)\right].
+    \end{aligned}
+    $$
+    显然，通过选取满足以下方程的$\hat{B}_{\mathrm{GLS}}$可以使该加权平方和达到最小：
+    $$
+    \boldsymbol{X}\hat{B}_{\mathrm{GLS}} = \boldsymbol{P}_X \mathbb{Y}.
+    $$
+    因此，GLS估计量与方差矩阵$\Sigma_{\boldsymbol{e}}$无关，且与普通最小二乘估计量的解完全相同：
+    $$
+    \hat{B}_{\mathrm{LS}} = \argmin \sum_{i=1}^n (\boldsymbol{Y}^{(i)} - \boldsymbol{X}_i^\top B)^\top (\boldsymbol{Y}^{(i)} - \boldsymbol{X}_i^\top B) = \argmin\sum_{k=1}^K (\boldsymbol{Y}_k - \boldsymbol{X}\boldsymbol{\beta}_k)^\top (\boldsymbol{Y}_k - \boldsymbol{X}\boldsymbol{\beta}_k).
+    $$
+    在估计出$B$之后，$\Sigma_{\boldsymbol{e}}$可以通过下式进行无偏估计：
+    $$
+    \hat{\Sigma}_{\boldsymbol{e}} = \frac{1}{n - \text{rank}(\boldsymbol{X})} \mathbb{Y}^\top \boldsymbol{N}_X \mathbb{Y}. 
+    $$

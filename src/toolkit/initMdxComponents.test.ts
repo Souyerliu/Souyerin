@@ -72,16 +72,24 @@ describe("initMdxComponents quiz short-answer mode", () => {
     initMdxComponents();
 
     const item = document.querySelector<HTMLElement>(".quiz-item.short");
-    const collapses = item?.querySelectorAll<HTMLDetailsElement>("details.mdx-collapse.quiz-short-answer");
+    const collapses = item?.querySelectorAll<HTMLDetailsElement>(
+      "details.mdx-collapse.quiz-short-answer",
+    );
 
     expect(item?.querySelector(".quiz-answer")).toBeNull();
     expect(collapses).toHaveLength(2);
 
-    expect(collapses?.[0].querySelector(".mdx-collapse__summary")?.textContent).toBe("点击查看答案");
-    expect(collapses?.[0].querySelector(".mdx-collapse__content")?.textContent).toContain("默认标题答案");
+    expect(collapses?.[0].querySelector(".mdx-collapse__summary")?.textContent).toBe(
+      "点击查看答案",
+    );
+    expect(collapses?.[0].querySelector(".mdx-collapse__content")?.textContent).toContain(
+      "默认标题答案",
+    );
     expect(collapses?.[0].open).toBe(false);
 
-    expect(collapses?.[1].querySelector(".mdx-collapse__summary")?.textContent).toBe("点击查看补充证明");
+    expect(collapses?.[1].querySelector(".mdx-collapse__summary")?.textContent).toBe(
+      "点击查看补充证明",
+    );
     expect(collapses?.[1].dataset.color).toBe("aqua");
     expect(collapses?.[1].getAttribute("style")).toContain("--note-border: var(--color-red);");
     expect(collapses?.[1].open).toBe(true);

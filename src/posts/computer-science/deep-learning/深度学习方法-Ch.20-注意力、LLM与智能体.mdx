@@ -1,17 +1,317 @@
 ---
 title: 深度学习方法 Ch.20 注意力、LLM与智能体
-date: 2026-12-02 08:54:06
+date: 2026-12-19 08:54:06
 categories: [计算机科学,深度学习]
 tags:
     - 深度学习
     - 神经网络
 cover: ./dl.png
-draft: true
 ---
 
-> 已经快一个月没有更新这个系列了，主要是因为笔者一直在纠结应该怎么完结这个系列。   
+> 已经一个多月没有更新这个系列了，主要是因为笔者一直在纠结应该怎么完结这个系列。   
 > 显然，这个系列还差近年来深度学习中处于统治地位的Transformer和LLM，但问题是这些内容已经记了两遍（[人工智能导论](https://souyerin.netlify.app/posts/computer-science/introduction-to-ai/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AF%BC%E8%AE%BA-ch8-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/)和[自然语言处理](/posts/computer-science/nlp/自然语言处理-ch7-transformer与llm/)），而且内容也一直在更新迭代。   
-> 但是在图神经网络那里就完结又感觉缺了点什么，所以还是决定再整理一篇，简单带过一下注意力机制和Transformer，重点记录LLM的训练、推理以及当下火热的智能体（Harness）。
+> 但是在图神经网络那里就完结又感觉缺了点什么，所以还是决定再整理一篇，简单带过一下注意力机制和Transformer，重点记录LLM的训练、推理以及当下火热的智能体（Agent与Harness）。
 
+> update：老师说这一部分也是考试范围，那不得不记了（苦笑
 # 注意力机制
 人脑每个时刻接收的外界输入信息非常多，包括来源于视觉、听觉、触觉的各种各样的信息。就视觉来说，眼睛每秒钟都会发送千万比特的信息给视觉神经系统。人脑通过注意力来解决信息超载问题。
+
+当用神经网络来处理大量的输入信息时，可以借鉴人脑的注意力机制，只选择一些关键的信息输入进行处理，来提高神经网络的效率。
+
+注意力机制可以分为两步：
++ 在所有输入信息上计算注意力分布（反映哪些信息更需要关注）
++ 根据注意力分布来计算输入信息的加权平均。 
+
+为了从$N$个输入向量$\boldsymbol{X}=(\boldsymbol{x}_1,\cdots,\boldsymbol{x}_n)$（即embedding）中选择出和某个特定任务相关的信息，我们需要引入一个和任务相关的表示（称为查询向量），并通过一个打分函数来计算每个输入向量和查询向量之间的相关性。
+## 注意力分布
+给定一个和任务相关的查询向量$\boldsymbol{q}$，用注意力变量$z \in [1, N]$来表示被选择信息的索引位置（$z = n$表示选择了第$n$个输入向量）。
++ 在给定$\boldsymbol{q}$和$\boldsymbol{X}$下，选择第$n$个输入向量的概率$\alpha_n$称为注意力分布，称$s(\boldsymbol{x},\boldsymbol{q})$为注意力打分函数。注意力分布可以用注意力打分函数表示：
+    $$
+    \alpha_n = p(z = n | \boldsymbol{X}, \boldsymbol{q}) = \operatorname{softmax}\left(s(\boldsymbol{x}_n, \boldsymbol{q})\right) = \frac{\exp\left(s(\boldsymbol{x}_n, \boldsymbol{q})\right)}{\displaystyle\sum_{j=1}^{N} \exp\left(s(\boldsymbol{x}_j, \boldsymbol{q})\right)}
+    $$
+    而常见的打分函数包括：
+    - 加性模型：$s(\boldsymbol{x}, \boldsymbol{q}) = \boldsymbol{v}^\top\tanh(\boldsymbol{W}\boldsymbol{x} + \boldsymbol{U}\boldsymbol{q})$
+    - 点积模型：$s(\boldsymbol{x}, \boldsymbol{q}) = \boldsymbol{x}^\top\boldsymbol{q}$
+    - 缩放点积模型：$s(\boldsymbol{x}, \boldsymbol{q}) = \dfrac{\boldsymbol{x}^\top\boldsymbol{q}}{\sqrt{D}}$
+    - 双线性模型：$s(\boldsymbol{x}, \boldsymbol{q}) = \boldsymbol{x}^\top\boldsymbol{W}\boldsymbol{q}$
+## 加权平均
+注意力分布$\alpha_n$可以解释为在给定任务相关的查询$\boldsymbol{q}$时，第$n$个输入向量受关注的程度。
++ 我们采用一种“软性”的信息选择机制对输入信息进行汇总，即
+    $$
+    \operatorname{att}(\boldsymbol{X}, \boldsymbol{q}) = \sum_{n=1}^{N} \alpha_n \boldsymbol{x}_n = \mathbb{E}_{z\sim p(z\mid\boldsymbol{X},\boldsymbol{q})}[\boldsymbol{x}_z].
+    $$
+    设嵌入维度为$d$，则$\operatorname{att}(\boldsymbol{X}, \boldsymbol{q})$的维度为$d\times 1$。
+    + 这可以理解为对原始数据的一种有引导性的信息提取。
+## 注意力早期应用
+在Transformer之前，注意力机制在深度学习领域已经有所应用：
++ 2014年，Bahdanau等人对基于RNN的Seq2Seq模型进行改进，首次在Decoder中引入注意力机制（后被称为加性注意力），打破了传统模型只能依赖单一固定长度上下文向量的瓶颈，实现了对源序列上下文信息的动态、充分利用（可见[论文](https://arxiv.org/abs/1409.0473)）。
++ 2015年，Luong等人在上述研究基础上进一步拓展，系统性地提出了全局注意力（Global Attention）与局部注意力（Local Attention）两种机制。前者关注源序列的全部隐藏状态，后者则通过预测对齐位置仅关注窗口内的局部状态，有效降低了计算开销；同时，该研究还探索了多种简化的相关性打分方式（如点积等乘性注意力），为后续注意力机制的演进奠定了基础（可见[论文](https://arxiv.org/abs/1508.04025)）。
++ 2016年，Raffel与Ellis将注意力简化为可脱离递回依赖的自适应时序池化，表明注意力不仅能辅助RNN，也可在并行化架构中缓解长程与变长序列建模难题，但代价是弱化或丢失时序顺序信息（可见[论文](https://colinraffel.com/publications/iclr2016feed.pdf)）。
+
+除RNN外，注意力机制也可引入CNN，通过类比人类视觉系统对关键特征或区域做加权聚焦，缓解传统卷积对全图等权处理在复杂场景与细粒度识别中的局限。其核心动机包括：
+
++ **选择性聚焦**：突出任务相关区域，提升特征表达。
++ **处理复杂和噪声数据**：抑制背景与噪声干扰。
++ **捕捉长距离依赖关系**：弥补局部卷积感受野受限，建立长距离关联。
++ **提高可解释性**：显式呈现决策依据的关键区域。
+
+按作用维度，CNN注意力主要分为**通道注意力**、**空间注意力**与**混合注意力**三类。记单样本特征图为 $X\in\R^{H\times W\times C}$（第 $c$ 个通道为 $X_c\in\R^{H\times W}$，$\odot$ 表示广播逐元素相乘）：
+
++ **通道注意力**：关注不同特征通道的重要性（如 SE、ECA），学习形状为 $1\times 1\times C$ 的通道权重 $\boldsymbol w=(w_1,\cdots,w_C)\in(0,1)^C$ 并令 $Y_c=w_cX_c$。
++ **空间注意力**：关注图像不同空间区域的重要性（如 GENet、PSANet），学习形状为 $H\times W\times 1$ 的空间权重 $S=(s_{i,j})\in(0,1)^{H\times W}$（或位置间注意力图）对空间像素加权，如 $Y_{i,j,c}=s_{i,j}X_{i,j,c}$。
++ **混合注意力**：同时结合通道与空间注意力，联合校准特征（如 CBAM）。
+
+上述权重均由模型根据输入动态生成，SE、ECA、CBAM 等模块通常用 Sigmoid 将权重限制在 $(0,1)$ 内作门控校准，而不必像 Softmax 注意力那样沿某一维归一化为概率分布。
+
+### 通道注意力
+卷积层的不同输出通道对应不同的特征检测器，通道注意力通过压缩空间信息并建模跨通道交互，刻画每个通道的重要性。
+
+经典的 **Squeeze-and-Excitation（SE）** 模块（[论文](https://arxiv.org/abs/1709.01507)）工作流程分为三步：
+1. 通过全局平均池化（GAP，也可采用全局最大池化 GMP）将每个通道的 $H\times W$ 特征图压缩为标量，得到 $1\times 1\times C$ 的通道描述向量 $\boldsymbol z\in\R^C$；
+2. 经过两层全连接层（第一层按压缩比 $r$ 降维，第二层恢复至原始维度 $C$），配合 ReLU 与 Sigmoid 激活函数引入非线性并生成通道权重 $\boldsymbol s$；
+3. 用通道权重对原始特征图逐通道加权以完成重新校准：
+    $$
+    z_c=\frac{1}{HW}\sum_{i=1}^{H}\sum_{j=1}^{W}X_c(i,j),\quad
+    \boldsymbol s=\sigma\!\left(W_2\,\delta\!\left(W_1\boldsymbol z\right)\right),\quad
+    Y_c=s_cX_c\quad (c=1,\cdots,C)
+    $$
+    其中 $\delta$ 为 ReLU，$W_1\in\R^{(C/r)\times C}$，$W_2\in\R^{C\times(C/r)}$（$r$ 常取 $16$）。
+
+![SE 通道注意力模块](./深度学习方法-Ch.20-注意力、LLM与智能体/SE_block.png)
+
+作为 SE 的轻量化改进，**ECA（Efficient Channel Attention）**（[论文](https://arxiv.org/abs/1910.03151)）针对全连接降维带来的参数开销与信息损失，在保留“全局池化 + 通道交互 + Sigmoid”框架的基础上取消降维，改用核大小为 $k$ 的一维卷积建模相邻通道间的局部交互（边界补零），再按 $Y_c=\omega_cX_c$ 校准特征：
+$$
+\boldsymbol z=\operatorname{GAP}(X),\quad
+\omega_c=\sigma\!\left(\sum_{j=1}^{k}w_jz_{c+j-\lfloor k/2\rfloor}\right),\quad
+k=\psi(C)=\left|\frac{\log_2 C+b}{\gamma}\right|_{\text{odd}}\quad (\gamma=2,\ b=1)
+$$
+其中 $|\cdot|_{\text{odd}}$ 表示取最接近的奇数，卷积核大小 $k$ 随通道数 $C$ 自适应选取，以极少参数替代了全局全连接层。
+
+![ECA 通道注意力模块](./深度学习方法-Ch.20-注意力、LLM与智能体/ECA_net.png)
+
+### 空间注意力
+通道注意力对同一通道内的所有空间位置一视同仁，而空间注意力则聚焦图像中的局部与全局空间关联。代表性的 PSANet（Point-wise Spatial Attention Network）（[论文](https://openaccess.thecvf.com/content_ECCV_2018/papers/Hengshuang_Zhao_PSANet_Point-wise_Spatial_ECCV_2018_paper.pdf)）引入**点状空间注意力机制**，为每个像素位置自适应地聚合全局上下文，从而增强对复杂场景的理解能力。
+
+如结构图所示，输入特征 $X\in\R^{H\times W\times C_1}$ 先经 $1\times 1$ 卷积降维为 $\tilde{X}\in\R^{H\times W\times C_2}$。在 Collect（收集）支路中，$\tilde{X}$ 经 $1\times 1$ 卷积、BN 与激活生成通道数为 $(2H-1)\times(2W-1)$ 的超完备特征图 $H^c$（用于编码任意两位置间的相对偏移），从中为每个位置 $(k,l)$ 裁剪出起点为 $(H-k,W-l)$ 的 $H\times W$ 有效窗口，重组为空间注意力图 $A^c\in\R^{H\times W\times(HW)}$ 后对 $\tilde{X}$ 加权求和得到 $Z^c\in\R^{H\times W\times C_2}$：
+$$
+Z^c(k,l,c)=\sum_{i=1}^{H}\sum_{j=1}^{W}A^c(i,j,k,l)\,\tilde{X}(i,j,c)
+$$
+由此，$Z^c$ 每个通道上的每个像素都是 $\tilde{X}$ 对应通道上全部 $H\times W$ 个像素的加权平均。同时，PSANet 用相同网络架构并行构建 Distribute（分发）支路生成 $Z^d$：将空间展平为 $N=HW$ 个位置后，每个位置 $i$ 在从其他位置收集信息的同时也向外分发自身信息，最终聚合结果是两路信息之和：
+$$
+\boldsymbol z_i=\frac{1}{N}\sum_{j\in\Omega(i)}\underbrace{F_{\Delta_{ij}}(\boldsymbol x_i)}_{a^c_{i,j}}\boldsymbol x_j+\frac{1}{N}\sum_{j\in\Omega(i)}\underbrace{F_{\Delta_{ij}}(\boldsymbol x_j)}_{a^d_{i,j}}\boldsymbol x_j
+$$
+其中相对位移 $\Delta_{ij}$ 下的收集权重 $F_{\Delta_{ij}}(\boldsymbol x_i)$ 由接收位置 $i$ 的特征决定，而分发权重 $F_{\Delta_{ij}}(\boldsymbol x_j)$ 由源位置 $j$ 的特征决定。最后将 $Z^c$ 与 $Z^d$ 拼接为 $H\times W\times 2C_2$，经卷积恢复为 $C_1$ 通道后再与原输入 $X$ 拼接，输出 $H\times W\times 2C_1$ 的特征图。
+
+![PSANet 的双分支空间注意力](./深度学习方法-Ch.20-注意力、LLM与智能体/PSANet.png)
+
+### 混合注意力
+由于通道与空间两个维度互为补充，CBAM（Convolutional Block Attention Module）（[论文](https://arxiv.org/abs/1807.06521)）将两类注意力串联结合，分别关注“什么”特征（通道）重要和“哪里”（空间）重要，按“先通道、后空间”的顺序依次精炼特征：
+$$
+X'=M_c(X)\odot X,\qquad X''=M_s(X')\odot X'
+$$
+其中，**通道注意力模块**综合了前述 GAP 与 GMP 两种池化方式，沿空间维同时做全局平均池化（刻画整体响应）与全局最大池化（保留显著响应），送入共享权重的单隐层 MLP（Shared MLP）后将输出相加，经 Sigmoid 生成 $1\times 1\times C$ 的通道权重：
+$$
+M_c(X)=\sigma\!\left(\operatorname{MLP}\!\left(\operatorname{AvgPool}(X)\right)
++\operatorname{MLP}\!\left(\operatorname{MaxPool}(X)\right)\right)
+$$
+随后的**空间注意力模块**则在通道精炼特征 $X'$ 上沿通道维分别做最大池化与平均池化，拼接为 $H\times W\times 2$ 的特征图后，经卷积层（常取 $7\times 7$）与 Sigmoid 生成 $H\times W\times 1$ 的空间权重：
+$$
+M_s(X')=\sigma\!\left(f^{7\times7}\!\left(
+\left[\operatorname{AvgPool}_c(X');\operatorname{MaxPool}_c(X')\right]
+\right)\right)
+$$
+
+![CBAM 的通道与空间注意力子模块](./深度学习方法-Ch.20-注意力、LLM与智能体/CBAM.png)
+
+## 自注意力机制
+> Attention is all you need.【这篇论文也快十周年了】  
+> 关于Transformer的介绍，可参见[NLP笔记](/posts/computer-science/nlp/自然语言处理-ch7-transformer与llm/)，这里不再赘述。
+
+自注意力机制将上述注意力机制的输入信息拆为键值对，分别对应注意力分布和加权平均。
++ 具体而言，用$ (\boldsymbol{K},\boldsymbol{V}) = [(\boldsymbol{k}_1,\boldsymbol{v}_1),\cdots, (\boldsymbol{k}_N,\boldsymbol{v}_N)]$表示$N$组输入信息，给定任务相关的查询向量$\boldsymbol{q}$时，注意力函数为
+    $$
+    \mathrm{att}((\boldsymbol{K}, \boldsymbol{V}), \boldsymbol{q}) = \sum_{n=1}^{N} \alpha_n \boldsymbol{v}_n= \sum_{n=1}^{N} \frac{\exp\left(s(\boldsymbol{k}_n, \boldsymbol{q})\right)}{\sum_j \exp\left(s(\boldsymbol{k}_j, \boldsymbol{q})\right)} \boldsymbol{v}_n
+    $$
+    当$\boldsymbol{K}=\boldsymbol{V}$时，键值对模式就等价于普通的注意力机制。
++ 多头注意力：利用多个查询$\boldsymbol{Q}=(\boldsymbol{q}_1,\cdots,\boldsymbol{q}_M)$，来并行地从输入信息中选取多组信息。每个注意力关注输入信息的不同部分：
+    $$
+    \mathrm{att}\left((\boldsymbol{K}, \boldsymbol{V}), \boldsymbol{Q}\right) = \mathrm{att}\left((\boldsymbol{K}, \boldsymbol{V}), \boldsymbol{q}_1\right) \oplus \cdots \oplus \mathrm{att}\left((\boldsymbol{K}, \boldsymbol{V}), \boldsymbol{q}_M\right)
+    $$
++ 矩阵$\boldsymbol{Q},\boldsymbol{K},\boldsymbol{V}$均由输入序列$\boldsymbol{X}$乘以可学习权重矩阵得到：
+    $$
+    \begin{aligned}
+    \boldsymbol{Q} &= \boldsymbol{W}_q \boldsymbol{X} \in \mathbb{R}^{D_k \times N}, \\
+    \boldsymbol{K} &= \boldsymbol{W}_k \boldsymbol{X} \in \mathbb{R}^{D_k \times N}, \\
+    \boldsymbol{V} &= \boldsymbol{W}_v \boldsymbol{X} \in \mathbb{R}^{D_v \times N},
+    \end{aligned}
+    $$
+    那么输入信息汇总向量为
+    $$
+    \boldsymbol{h}_n = \mathrm{att}\left((\boldsymbol{K}, \boldsymbol{V}), \boldsymbol{q}_n\right) = \sum_{j=1}^{N} \mathrm{softmax}\left(s(\boldsymbol{k}_j, \boldsymbol{q}_n)\right)\boldsymbol{v}_j.
+    $$
+    使用缩放点积作为注意力打分函数，便得到著名的Attention公式：$\displaystyle\boldsymbol{H} = \boldsymbol{V}\,\mathrm{softmax}\left(\frac{\boldsymbol{K}^\top \boldsymbol{Q}}{\sqrt{D_k}}\right)$。
+# LLM与智能体
+> 注：本节内容由Gemini基于课件（也是老师用AI做的）生成，原汤化原食这一块~
+
+## LLM模型基础
+> 关于分词、Decoder-only架构、Pre-Norm、SwiGLU 前馈层、解码采样策略以及上下文学习（ICL）等基础内容，在[自然语言处理笔记](/posts/computer-science/nlp/自然语言处理-ch7-transformer与llm/)中已经涉及，此处不再赘述。本节仅补充现代主流 LLM 的核心架构改进与多模态扩展。
+
+现代基座模型（如 Llama、Qwen、DeepSeek 系列）普遍在标准 Transformer 上做了如下升级（GQA 与 MLA 见推理小节）：
+
++ **RMSNorm**：省去均值中心化与偏置 $\boldsymbol{\beta}$，仅按均方根缩放并保留参数 $\boldsymbol{\gamma}$，降低约 $7\%\sim 64\%$ 归一化开销：
+    $$
+    \operatorname{RMSNorm}(\boldsymbol{x}) = \frac{\boldsymbol{x}}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \varepsilon}} \odot \boldsymbol{\gamma}
+    $$
++ **旋转位置嵌入（RoPE）**：不再向输入词嵌入直接加位置向量，仅对注意力头内的查询 $\boldsymbol{q}_m$ 和键 $\boldsymbol{k}_n$ 施加旋转（**不作用于 $\boldsymbol{v}_n$**）：
+    + **二维分组旋转**：将头维度 $d_h$ 拆为 $d_h/2$ 个二维子空间，第 $i$ 组按频率 $\theta_i = b^{-2i/d_h}$（常取 $b=10000$）在位置 $m$ 乘以旋转矩阵 $R(m\theta_i)=\begin{bmatrix}\cos(m\theta_i) & -\sin(m\theta_i)\\ \sin(m\theta_i) & \cos(m\theta_i)\end{bmatrix}$。
+    + **相对位置退化**：由正交旋转性质 $R(m\boldsymbol{\theta})^\top R(n\boldsymbol{\theta})=R((n-m)\boldsymbol{\theta})$，内积打分自然仅依赖**相对位置 $(n-m)$**：
+        $$
+        \tilde{\boldsymbol{q}}_m^\top \tilde{\boldsymbol{k}}_n = \big(R(m\boldsymbol{\theta})\boldsymbol{q}_m\big)^\top \big(R(n\boldsymbol{\theta})\boldsymbol{k}_n\big) = \boldsymbol{q}_m^\top R\big((n-m)\boldsymbol{\theta}\big)\boldsymbol{k}_n
+        $$
++ **稀疏混合专家（Sparse MoE）**：将稠密 FFN 替换为 $n$ 个并行专家 $\{E_i\}_{i=1}^{n}$，由门控路由 $G(\boldsymbol{x})$ 为每个词元选出 Top-$k$ 个激活专家 $\mathcal{I}_k$ 加权求和：
+    $$
+    \hat{\boldsymbol{y}} = \sum_{i\in\mathcal{I}_k} G(\boldsymbol{x})_i E_i(\boldsymbol{x})
+    $$
+    + **核心优势**：大幅扩充总参数容量的同时保持低激活计算量（如 Mixtral $8\times 7\text{B}$ 总参数约 $47\text{B}$，单词元仅激活 $2$ 个专家约 $13\text{B}$）。
+
+    ![稀疏混合专家（Sparse MoE）路由示意](./深度学习方法-Ch.20-注意力、LLM与智能体/moe.png)
+
++ **推理提示与多模态扩展**：
+    + **思维链（CoT）**：通过 Few-shot 示例或 Zero-shot 提示（如 `"Let's think step by step"`）显式展开中间步骤；但长链路不等于正确，仍需外部验证。
+    + **视觉语言模型（VLM）**：采用“**视觉编码器（如 ViT）$\to$ 投影层（Projector）$\to$ LLM**”架构，将图像块对齐到词嵌入空间后与文本词元拼接解码。
+
+## LLM训练
+> 关于预训练自回归交叉熵损失、教师强制（Teacher Forcing）、困惑度（Perplexity）、LoRA 低秩微调以及偏好建模的 Bradley-Terry 公式，在[自然语言处理笔记](/posts/computer-science/nlp/自然语言处理-ch7-transformer与llm/#后训练)中已经涉及，此处不再赘述。本节重点整理后训练与强化学习对齐的核心目标函数与分布式训练策略。
+
+### SFT 与推理蒸馏
++ **损失掩码（Loss Masking）**：不同于对全序列求损失的预训练与持续预训练（CPT），SFT 样本由提示 $x$ 与目标回答 $y=(y_1,\cdots,y_T)$ 组成；提示部分仅提供上下文而不回传梯度（常设 `label = -100`，掩码 $m_t=0$），仅对回答词元（$m_t=1$）求归一化负对数似然：
+    $$
+    \mathcal{L}_{\text{SFT}}(\theta) = \frac{\sum_{t=1}^{T} m_t\left[-\log p_\theta(y_t \mid x, y_{<t})\right]}{\sum_{t=1}^{T} m_t}
+    $$
++ **推理蒸馏（拒绝采样微调）**：由教师模型生成多条候选思维链轨迹，经验证器（Verifier）筛出正确样本后直接用 $\mathcal{L}_{\text{SFT}}$ 训练学生模型，无需访问教师词表 logits。
+
+### 偏好对齐与强化学习
++ **奖励模型（RM）与 RLHF 正则化目标**：
+    + 给定同一提示 $x$ 下的成对偏好 $(y_w \succ y_l)$，奖励模型 $r_\phi(x,y)$ 基于 Bradley-Terry 概率最小化排序损失：
+        $$
+        \mathcal{L}_{\text{RM}}(\phi) = -\mathbb{E}_{(x, y_w, y_l)}\Big[\log \sigma\big(r_\phi(x, y_w) - r_\phi(x, y_l)\big)\Big]
+        $$
+    + 强化学习阶段引入冻结的参考模型 $\pi_{\text{ref}}$（常取 SFT 模型）施加 KL 惩罚，防止模型钻奖励漏洞刷分而导致语言崩坏（**Reward Hacking**）：
+        $$
+        \max_\theta \; \mathbb{E}_{x\sim\mathcal{D},\, y\sim\pi_\theta(\cdot\mid x)}\Big[r_\phi(x, y) - \beta D_{\mathrm{KL}}\big(\pi_\theta(\cdot\mid x)\,\|\,\pi_{\text{ref}}(\cdot\mid x)\big)\Big]
+        $$
++ **PPO（Proximal Policy Optimization）**：
+    + **四模型在线协同**：策略模型 $\pi_\theta$、参考模型 $\pi_{\text{ref}}$、奖励模型 $r_\phi$ 与估计状态价值的**价值模型（Critic）**$V_\psi$。
+    + **裁剪代理目标**：记词元级概率比 $\rho_t(\theta)=\dfrac{\pi_\theta(y_t\mid x,y_{<t})}{\pi_{\text{old}}(y_t\mid x,y_{<t})}$，由 GAE 结合奖励与 $V_\psi$ 算出优势 $\hat{A}_t$，用裁剪限制单步更新幅度（$\hat{A}_t>0$ 防更新过猛，$\hat{A}_t<0$ 防概率坍塌）：
+        $$
+        J_{\text{PPO}}(\theta) = \mathbb{E}_t\Big[\min\big(\rho_t(\theta)\hat{A}_t,\; \operatorname{clip}(\rho_t(\theta),\, 1-\epsilon,\, 1+\epsilon)\hat{A}_t\big)\Big]
+        $$
++ **DPO（Direct Preference Optimization）**：
+    + **隐式奖励消元**：利用 KL 正则目标下最优策略与奖励的闭式关系 $r(x,y)=\beta\log\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}+\beta\log Z(x)$，代入成对差值消去配分函数 $Z(x)$。
+    + **离线直接分类**：无需显式 RM、Critic 与在线采样，但受限于静态离线偏好集覆盖度、缺乏在线探索：
+        $$
+        \mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l)}\left[\log \sigma\!\left(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\text{ref}}(y_w\mid x)} - \beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}\right)\right]
+        $$
++ **GRPO（Group Relative Policy Optimization）**：
+    + **组内归一化替代 Critic**：去掉体量庞大的价值模型，对同一问题 $q$ 采样一组 $G$ 条输出 $\{o_1,\cdots,o_G\}$，由 RM 或 **可验证规则（RLVR，如数学判题、代码单测）** 打分 $\{r_1,\cdots,r_G\}$，按组内均值 $\mu_r$ 与标准差 $\sigma_r$ 标准化得相对优势：
+        $$
+        A_i = \frac{r_i - \mu_r}{\sigma_r + \varepsilon},\qquad \rho_{i,t}(\theta) = \frac{\pi_\theta(o_{i,t}\mid q, o_{i,<t})}{\pi_{\text{old}}(o_{i,t}\mid q, o_{i,<t})}
+        $$
+    + **策略更新目标**：结合裁剪项与显式 KL 正则项更新：
+        $$
+        J_{\text{GRPO}}(\theta) = \mathbb{E}\left[\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|o_i|}\sum_{t=1}^{|o_i|}\min\!\Big(\rho_{i,t}(\theta)A_i,\; \operatorname{clip}\big(\rho_{i,t}(\theta),\, 1-\epsilon,\, 1+\epsilon\big)A_i\Big) - \beta D_{\mathrm{KL}}(\pi_\theta\,\|\,\pi_{\text{ref}})\right]
+        $$
+
+![GRPO 与 PPO 架构对比](./深度学习方法-Ch.20-注意力、LLM与智能体/ppo_grpo.png)
+
+| 方法 | 在线采样 | 奖励来源 | 价值模型（Critic） | 核心特点 |
+| :---: | :---: | :---: | :---: | --- |
+| **PPO** | 需要 | 显式 RM / 规则 | 需要（GAE） | 经典 Actor-Critic 在线强化学习，显存开销最大 |
+| **DPO** | 不需要 | 隐式对数策略比 | 不需要 | 离线偏好直接优化，实现最简但无在线探索 |
+| **GRPO** | 需要（成组 $G$ 条） | 显式 RM / 可验证规则 | 不需要（组内归一化） | 省去 Critic 显存，契合数学与代码等推理强化学习 |
+
+### 显存组成与分布式训练
++ **训练显存构成**：模型权重 + 梯度 + 优化器状态（FP32 Adam 动量与方差占大头）+ 前向激活值。
++ **单卡显存优化**：混合精度训练（BF16）、激活重计算（Activation Checkpointing，以算换存）、QLoRA（4-bit NF4 量化基座 + LoRA）。
++ **多卡并行策略**：数据并行（DP）、张量并行（TP）、流水线并行（PP），以及 **DeepSpeed ZeRO-1/2/3**（依次跨卡分片优化器状态、梯度与模型参数）。
+
+## LLM推理与部署
+GPU 推理包含两个硬件瓶颈截然不同的阶段（围绕高速小容量片上 **SRAM** 与大容量带宽受限显存 **HBM** 展开）：
+
+| 推理阶段 | 执行方式 | 硬件瓶颈 | 对应延迟指标 |
+| :---: | --- | :---: | :---: |
+| **Prefill（预填充）** | 并行处理全部输入提示并构建初始缓存 | 计算受限（Compute-bound） | 首字延迟（TTFT） |
+| **Decode（解码）** | 逐词自回归生成，每步从 HBM 搬运权重与缓存至 SRAM | 访存受限（Memory-bound） | 单步生成延迟（TPOT） |
+
+### FlashAttention 与 Online Softmax
++ **访存痛点**：标准注意力在 HBM 中显式读写 $L\times L$ 打分矩阵，带来 $O(L^2)$ 显存占用与大量 HBM 往返读写。
++ **分块单遍递推**：将长 $L$ 的键值序列切分为 $B=L/N$ 个大小为 $N$ 的块（第 $k$ 块索引集 $I_k=\{(k-1)N+1,\cdots,kN\}$），在片上 SRAM 中单遍扫描并维护运行最大值 $d_k$、重缩放分母 $s_k$ 与输出 $\boldsymbol{o}_k$（$a_i$ 为当前查询与第 $i$ 个键的打分）：
+    $$
+    \begin{aligned}
+    d_k &= \max\!\left(\max_{i\in I_k} a_i,\; d_{k-1}\right) \\
+    s_k &= s_{k-1}e^{d_{k-1}-d_k} + \sum_{i\in I_k} e^{a_i - d_k} \\
+    \boldsymbol{o}_k &= \boldsymbol{o}_{k-1}\frac{s_{k-1}}{s_k}e^{d_{k-1}-d_k} + \sum_{i\in I_k}\frac{e^{a_i - d_k}}{s_k}\boldsymbol{v}_i
+    \end{aligned}
+    $$
++ **收益**：终块 $\boldsymbol{o}_B$ **精确等于**全序列标准 Softmax 注意力（无近似、免重训），避免物化 $L\times L$ 矩阵，将注意力额外显存降至 $O(L)$。
+
+### KV Cache 与推理加速
++ **缓存原理与显存公式**：因果掩码下历史词元的 $\boldsymbol{K},\boldsymbol{V}$ 不随新词元改变，驻留显存复用后每步仅算当前新词元的 $\boldsymbol{q}_t,\boldsymbol{k}_t,\boldsymbol{v}_t$。设共 $L_{\text{layers}}$ 层、$H_{\text{kv}}$ 个 KV 头、头维 $d_{\text{head}}$、元素占 $b$ 字节（FP16/BF16 取 $b=2$），因同时存 $K,V$（乘 $2$），单 token 及批量 $B$、序列长 $S$ 下的显存为：
+    $$
+    \text{Bytes}_{\text{token}} = 2 \times L_{\text{layers}} \times H_{\text{kv}} \times d_{\text{head}} \times b,\qquad
+    \text{Memory}_{\text{KV}} = B \times S \times \text{Bytes}_{\text{token}}
+    $$
+    + **算例**：$L_{\text{layers}}=46,\,H_{\text{kv}}=16,\,d_{\text{head}}=128$（FP16）下单 token 即占 $2\times 46\times 16\times 128\times 2 = 376{,}832\text{ B} = 368\text{ KiB}$，长文本与高并发下极易成为显存瓶颈。
++ **压缩与系统级部署优化汇总**：
+
+| 优化方向 | 代表方案 | 核心机制 | 需训练 |
+| :---: | --- | --- | :---: |
+| **注意力头共享** | **MQA / GQA** | 全部查询头共享 $1$ 组 KV（MQA，$H_{\text{kv}}=1$）或分组共享（GQA，$1<H_{\text{kv}}<H_q$） | 是 |
+| **低秩潜在压缩** | **MLA**（DeepSeek-V2） | 将隐状态投影为低维潜在向量 $\boldsymbol{c}_t^{KV}=W^{DKV}\boldsymbol{h}_t\in\R^{d_c}$（$d_c \ll H_{\text{kv}}d_{\text{head}}$），仅缓存 $\boldsymbol{c}_t^{KV}$（RoPE 单独解耦） | 是 |
+| **跨轮前缀复用** | **Prefix Caching** | 复用公共前缀 KV；前缀任一改动会令其后全部失效，故应**静态系统指令置前、动态输入置后** | 否 |
+| **显存与批调度** | **PagedAttention / 连续批处理** | 虚拟内存分页管理 KV 消除碎片（vLLM）；按 token 粒度动态调度进出请求 | 否 |
+| **解码与量化** | **投机解码 / 量化 / 窗口注意力** | 小草稿模型猜词 + 大模型单次前向并行校验（**无损分布**）；INT8/INT4 量化；滑动窗口 + Attention Sinks | 否（或校准） |
+
+![前缀 KV 缓存命中与失效示意](./深度学习方法-Ch.20-注意力、LLM与智能体/prefix_cache.png)
+
+## Agents、Harness与RSI
+> 智能体的基础概念与 ReAct（Reasoning + Acting）循环在[自然语言处理笔记](/posts/computer-science/nlp/自然语言处理-ch7-transformer与llm/#智能体)中已做初步介绍，此处不再赘述。本节聚焦现代智能体工程的核心范式：Harness 工程与递归自我改进（RSI）。
+
+### 智能体闭环：$A_{\theta, h} = \text{LLM}(\theta) + \text{Harness}(h)$
++ **双组件协同**：**LLM（$\theta$）** 负责提出推理与候选动作；外围 **Harness（$h$，挽具/脚手架）** 负责提供工具接口、上下文编排、规则约束、权限沙箱与停止准则。
++ **执行循环**：围绕“**观察（Observe）$\to$ 决策（Decide）$\to$ 行动（Act）$\to$ 检查（Check）**”迭代，直至通过测试或客观验证。
+
+![智能体系统 = LLM + Harness 闭环示意](./深度学习方法-Ch.20-注意力、LLM与智能体/agent_harness.png)
+
+### 上下文工程与 Harness 工程
++ **状态拆分与外部记忆**：朴素追加历史 $C_{t+1} \leftarrow C_t \parallel I_t \parallel O_t$ 易耗尽窗口、破坏前缀缓存并引发**上下文腐化（Context Rot）**；工程上拆为窗口内工作提示 $P_t$ 与外部持久记忆 $M_t$（工作区文件、`MEMORY.md`、检索库），由算子 $F$ 动态裁剪、摘要压缩（Compaction）与读写记忆：
+    $$
+    O_t = \operatorname{LLM}(I_t, P_t),\qquad \{P_{t+1}, M_{t+1}\} \leftarrow F\big(\{P_t, M_t\},\, I_t,\, O_t\big)
+    $$
++ **Harness 核心设计（$\text{Prompt} \to \text{Context} \to \text{Harness}$）**：
+    + **规则与渐进式披露**：用 `AGENTS.md` 确立认知框架；技能包仅预载简短摘要，命中任务时才按需读入完整 `SKILL.md`（Progressive Disclosure）。
+    + **工具协议与子智能体**：通过 MCP 等标准协议界定行动边界，利用**子智能体（Subagents）**隔离复杂子任务的上下文噪声。
+    + **验证与安全防御**：用单元测试/编译器做独立完成度校验，并以最小权限沙箱防御外部不可信内容诱发的**提示词注入（Prompt Injection）**。
+
+### 终身智能体与递归自我改进（RSI）
+面向长期交互、持续从经验中进化的**终身智能体（Lifelong Agents）**（~~“AI 智能体想和你组一辈子乐队”~~），给定目标任务集 $H$ 与评估损失 $L(A_{\theta,h}, H)$，递归自我改进主要沿两条路径展开：
+
+![一辈子吗？一辈子。（图源：课件 & MyGO/Mujica 截图搜寻器）](./深度学习方法-Ch.20-注意力、LLM与智能体/mygo_lifelong.jpg)
+
+| 演化路径 | 优化机制 | 代表范式与方法 |
+| :---: | --- | --- |
+| **演化模型参数（$\theta \to \theta'$）** | 推理期针对测试输入自适应更新权重；或构建“出题 $\to$ 解题 $\to$ 可验证反馈”的无人工标注自博弈闭环 | **测试时训练（TTT）**（独立适应 / 持续适应）；**Proposer–Solver–Verifier**（Absolute Zero、R-Zero） |
+| **演化 Harness（$h \to h'$）** | $h$ 为离散文本/代码不可直接求导 $\nabla_h L$，改由 **元智能体（Meta-Agent）** 依据评估日志搜索改写：$(h, L)\xrightarrow{\text{LLM}} h'$ | 反思式提示演化（OPRO、GEPA、DSPy）；记忆机制自动设计；源码与工作流自演化（**Darwin Gödel Machine**、AlphaEvolve） |
+
++ **长期演化挑战与安全红线**：
+    + **遗忘与臃肿权衡**：目标迁移（$H \to H'$）时，需在“灾难性遗忘旧能力”与“保留全部历史拖累推理效率”之间折中。
+    + **防作弊与对齐**：自动化进化闭环须严格隔离评测环境，防止智能体篡改测试脚本刷分（Reward Hacking）或偏离人类意图（Misalignment）。
+
+> alright，这样深度学习系列就算正式完结了！めでたしめでたし！   
+___
+简单做个评价：
++ 总感觉这门课的定位比较尴尬（至少对笔者而言），主要是很多的内容笔者之前基本都已经接触过了（可能就深度生成模型和GNN没有涉及），笔者本来是抱着巩固一下理论来听的，但也许是课时限制（每周只有2课时），似乎并没有学到什么特别深或者有趣的理论（基本都停留在了经典论文的level），这也就导致笔者觉得差点意思。
+    + btw这门课两年前还是在大四上的，今年改成大三上，笔者感觉后面或许就直接改成大二上（和机器学习合并）了。
++ 另一方面，这门课由三位老师来上，第一位老师的课件似乎停留在了2024年（尚未见识到LLM威力的时代），另外两位老师（分别负责GNN和LLM，类似guest lecture）则都是AI课件，所以笔者整体听下来感觉百味杂陈。
++ 最后写一些胡言乱语：作为统计学子，感觉学习机器学习和深度学习的感受还是差别挺大的，学机器学习算法和数理统计/概率论还是有点关系，而到了深度学习那真的全是各种调参和炼丹，全看谁有多余算力（tbh感觉现在的LLM也是这个样子，甚至都没什么调参了，全靠后训练甚至RSI……）
++ 下一步计划：笔者是想再开一个强化学习的合集，不过统院不开这课，只有计院开，所以笔者决定如果选上计院的课就下学期开坑，如果没选上那就寒假开坑，自己照着李航的书学了……

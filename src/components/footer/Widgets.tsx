@@ -176,8 +176,7 @@ function truncateText(text: string, maxLength: number = 50): string {
 
 function Widgets(props: WidgetsProps) {
   const [randomPosts, setRandomPosts] = createSignal<Post[]>([]);
-  const [recentComments, setRecentComments] =
-    createSignal<RecentCommentItemWithSite[]>([]);
+  const [recentComments, setRecentComments] = createSignal<RecentCommentItemWithSite[]>([]);
   const [loadFailed, setLoadFailed] = createSignal(false);
 
   const hasWaline = () => Boolean(props.walineServerURL);
@@ -212,11 +211,7 @@ function Widgets(props: WidgetsProps) {
               const item = mapRecentComment(comment);
               return {
                 ...item,
-                site: resolveCommentSite(
-                  item.path,
-                  props.recentCommentsSiteRole,
-                  ownPostPaths,
-                ),
+                site: resolveCommentSite(item.path, props.recentCommentsSiteRole, ownPostPaths),
               };
             }),
           );

@@ -237,7 +237,11 @@
 }
 
 /* 简答题答案折叠块主题色（作用于 quiz-group 或 quiz-item.short，不污染题干中的 Note/Highlight） */
-.md :is(.quiz-group, .quiz-item.short):is([data-answer-color="primary"], [data-answer-color="purple"]) {
+.md
+  :is(.quiz-group, .quiz-item.short):is(
+    [data-answer-color="primary"],
+    [data-answer-color="purple"]
+  ) {
   --quiz-answer-border: oklch(0.759 0.09 332.2);
   --quiz-answer-bg: oklch(0.984 0.018 320.3);
   --quiz-answer-text: oklch(0.568 0.182 317.8);
@@ -321,7 +325,12 @@
   --quiz-answer-hover: var(--grey-5);
 }
 
-:root[data-theme="dark"] .md :is(.quiz-group, .quiz-item.short):is([data-answer-color="primary"], [data-answer-color="purple"]) {
+:root[data-theme="dark"]
+  .md
+  :is(.quiz-group, .quiz-item.short):is(
+    [data-answer-color="primary"],
+    [data-answer-color="purple"]
+  ) {
   --quiz-answer-border: oklch(0.72 0.078 332.2);
   --quiz-answer-bg: oklch(0.94 0.015 320.3);
   --quiz-answer-text: oklch(0.54 0.164 317.8);
@@ -358,92 +367,111 @@
 
 /* 0 特异度继承父级简答题颜色，允许单个折叠块通过 class / data-color / style 覆盖 */
 :where(
-  .md .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
-  .md .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
-  .md .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
-  .md .quiz-item.short[style*="--quiz-answer-"]
-) :where(.mdx-collapse:not([data-color="default"])) {
+    .md
+      .quiz-group[data-answer-color]:not([data-answer-color="default"])
+      .quiz-item.short:not([data-answer-color="default"]),
+    .md .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+    .md .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+    .md .quiz-item.short[style*="--quiz-answer-"]
+  )
+  :where(.mdx-collapse:not([data-color="default"])) {
   --note-border: var(--quiz-answer-border);
   --note-bg: var(--quiz-answer-bg);
   --note-text: var(--quiz-answer-text);
   --note-hover: var(--quiz-answer-hover);
 }
 
-.md .mdx-collapse:is(
-  .primary,
-  .info,
-  .success,
-  .warning,
-  .danger,
-  .blue,
-  .purple,
-  .red,
-  .orange,
-  .yellow,
-  .green,
-  .aqua,
-  .grey,
-  [data-color]:not([data-color="default"]),
-  [style*="--note-"]
-),
-.md :is(
-  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
-  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[style*="--quiz-answer-"]
-) .mdx-collapse:not([data-color="default"]) {
+.md
+  .mdx-collapse:is(
+    .primary,
+    .info,
+    .success,
+    .warning,
+    .danger,
+    .blue,
+    .purple,
+    .red,
+    .orange,
+    .yellow,
+    .green,
+    .aqua,
+    .grey,
+    [data-color]:not([data-color="default"]),
+    [style*="--note-"]
+  ),
+.md
+  :is(
+    .quiz-group[data-answer-color]:not([data-answer-color="default"])
+      .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+    .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[style*="--quiz-answer-"]
+  )
+  .mdx-collapse:not([data-color="default"]) {
   margin: 0 0 0.8rem;
 }
 
-.md .mdx-collapse:is(
-  .primary,
-  .info,
-  .success,
-  .warning,
-  .danger,
-  .blue,
-  .purple,
-  .red,
-  .orange,
-  .yellow,
-  .green,
-  .aqua,
-  .grey,
-  [data-color]:not([data-color="default"]),
-  [style*="--note-"]
-) > .mdx-collapse__summary,
-.md :is(
-  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
-  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[style*="--quiz-answer-"]
-) .mdx-collapse:not([data-color="default"]) > .mdx-collapse__summary {
+.md
+  .mdx-collapse:is(
+    .primary,
+    .info,
+    .success,
+    .warning,
+    .danger,
+    .blue,
+    .purple,
+    .red,
+    .orange,
+    .yellow,
+    .green,
+    .aqua,
+    .grey,
+    [data-color]:not([data-color="default"]),
+    [style*="--note-"]
+  )
+  > .mdx-collapse__summary,
+.md
+  :is(
+    .quiz-group[data-answer-color]:not([data-answer-color="default"])
+      .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+    .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[style*="--quiz-answer-"]
+  )
+  .mdx-collapse:not([data-color="default"])
+  > .mdx-collapse__summary {
   color: var(--note-text);
 }
 
-.md .mdx-collapse:is(
-  .primary,
-  .info,
-  .success,
-  .warning,
-  .danger,
-  .blue,
-  .purple,
-  .red,
-  .orange,
-  .yellow,
-  .green,
-  .aqua,
-  .grey,
-  [data-color]:not([data-color="default"]),
-  [style*="--note-"]
-) > .mdx-collapse__summary::before,
-.md :is(
-  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
-  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[style*="--quiz-answer-"]
-) .mdx-collapse:not([data-color="default"]) > .mdx-collapse__summary::before {
+.md
+  .mdx-collapse:is(
+    .primary,
+    .info,
+    .success,
+    .warning,
+    .danger,
+    .blue,
+    .purple,
+    .red,
+    .orange,
+    .yellow,
+    .green,
+    .aqua,
+    .grey,
+    [data-color]:not([data-color="default"]),
+    [style*="--note-"]
+  )
+  > .mdx-collapse__summary::before,
+.md
+  :is(
+    .quiz-group[data-answer-color]:not([data-answer-color="default"])
+      .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+    .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[style*="--quiz-answer-"]
+  )
+  .mdx-collapse:not([data-color="default"])
+  > .mdx-collapse__summary::before {
   color: var(--note-text);
 }
 
@@ -467,82 +495,98 @@
   margin: 0 0 0.8rem;
 }
 
-.md .mdx-collapse[open]:is(
-  .primary,
-  .info,
-  .success,
-  .warning,
-  .danger,
-  .blue,
-  .purple,
-  .red,
-  .orange,
-  .yellow,
-  .green,
-  .aqua,
-  .grey,
-  [data-color]:not([data-color="default"]),
-  [style*="--note-"]
-),
-.md :is(
-  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
-  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[style*="--quiz-answer-"]
-) .mdx-collapse[open]:not([data-color="default"]) {
+.md
+  .mdx-collapse[open]:is(
+    .primary,
+    .info,
+    .success,
+    .warning,
+    .danger,
+    .blue,
+    .purple,
+    .red,
+    .orange,
+    .yellow,
+    .green,
+    .aqua,
+    .grey,
+    [data-color]:not([data-color="default"]),
+    [style*="--note-"]
+  ),
+.md
+  :is(
+    .quiz-group[data-answer-color]:not([data-answer-color="default"])
+      .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+    .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[style*="--quiz-answer-"]
+  )
+  .mdx-collapse[open]:not([data-color="default"]) {
   color: var(--note-text);
 }
 
-.md .mdx-collapse[open]:is(
-  .primary,
-  .info,
-  .success,
-  .warning,
-  .danger,
-  .blue,
-  .purple,
-  .red,
-  .orange,
-  .yellow,
-  .green,
-  .aqua,
-  .grey,
-  [data-color]:not([data-color="default"]),
-  [style*="--note-"]
-) > .mdx-collapse__summary,
-.md :is(
-  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
-  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[style*="--quiz-answer-"]
-) .mdx-collapse[open]:not([data-color="default"]) > .mdx-collapse__summary {
+.md
+  .mdx-collapse[open]:is(
+    .primary,
+    .info,
+    .success,
+    .warning,
+    .danger,
+    .blue,
+    .purple,
+    .red,
+    .orange,
+    .yellow,
+    .green,
+    .aqua,
+    .grey,
+    [data-color]:not([data-color="default"]),
+    [style*="--note-"]
+  )
+  > .mdx-collapse__summary,
+.md
+  :is(
+    .quiz-group[data-answer-color]:not([data-answer-color="default"])
+      .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+    .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[style*="--quiz-answer-"]
+  )
+  .mdx-collapse[open]:not([data-color="default"])
+  > .mdx-collapse__summary {
   color: var(--grey-0);
   border-radius: 0.25rem 0.25rem 0 0;
 }
 
-.md .mdx-collapse[open]:is(
-  .primary,
-  .info,
-  .success,
-  .warning,
-  .danger,
-  .blue,
-  .purple,
-  .red,
-  .orange,
-  .yellow,
-  .green,
-  .aqua,
-  .grey,
-  [data-color]:not([data-color="default"]),
-  [style*="--note-"]
-) > .mdx-collapse__summary::before,
-.md :is(
-  .quiz-group[data-answer-color]:not([data-answer-color="default"]) .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
-  .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
-  .quiz-item.short[style*="--quiz-answer-"]
-) .mdx-collapse[open]:not([data-color="default"]) > .mdx-collapse__summary::before {
+.md
+  .mdx-collapse[open]:is(
+    .primary,
+    .info,
+    .success,
+    .warning,
+    .danger,
+    .blue,
+    .purple,
+    .red,
+    .orange,
+    .yellow,
+    .green,
+    .aqua,
+    .grey,
+    [data-color]:not([data-color="default"]),
+    [style*="--note-"]
+  )
+  > .mdx-collapse__summary::before,
+.md
+  :is(
+    .quiz-group[data-answer-color]:not([data-answer-color="default"])
+      .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[data-answer-color]:not([data-answer-color="default"]),
+    .quiz-group[style*="--quiz-answer-"] .quiz-item.short:not([data-answer-color="default"]),
+    .quiz-item.short[style*="--quiz-answer-"]
+  )
+  .mdx-collapse[open]:not([data-color="default"])
+  > .mdx-collapse__summary::before {
   color: var(--grey-0);
 }
 

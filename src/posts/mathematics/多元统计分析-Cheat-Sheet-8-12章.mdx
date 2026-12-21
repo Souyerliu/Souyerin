@@ -401,3 +401,136 @@ $$
     -2\ln \Lambda = n\ln\left(\frac{\vert{}\mathbf{S}_{11}\vert{}\vert{}\mathbf{S}_{22}\vert{}}{\vert{}\mathbf{S}\vert{}}\right) = -n\ln \prod_{i=1}^{p}\left(1 - \widehat{\rho}_i^{*2}\right)\xrightarrow{H_0}\chi^2_{pq}.
     $$
     其中样本协方差矩阵 $\mathbf{S} = \begin{pmatrix} \mathbf{S}_{11} & \mathbf{S}_{12} \\ \mathbf{S}_{21} & \mathbf{S}_{22} \end{pmatrix}$为$\Sigma$的无偏估计。
+# 判别分析与分类
+> 本节内容可以看作机器学习分类算法（如SVM、决策树、KNN等）的基石。
+
+考虑随机样本$\mathcal{L}=\{(\mathbf{x}_i,y_i):i=1,2,\cdots,n\}$，其中$\mathbf{x}_i\in\R^p$为特征向量，$y_i\in\{1,2,\cdots,k\}$为类别标签（类似机器学习中的训练集）。
++ 由于种种因素，我们无法直接获得所有样本的准确类别信息。因此我们需要引入判别分析与分类方法，其目标分别为：
+    + 判别分析：构造分类器或建立规则，用于将新对象最优地分配到已标记的类别中；
+    + 分类：利用该分类器预测新的未标记观测值的类别。
+
+    这两个方法合称监督学习。
+
++ 描述性判别分析：在已知若干总体的前提下，刻画不同类别样本的差异并最大化组间分离度，通常借助变量的线性组合（判别函数）来解释多组之间的区别。其核心目标包括：
+    + 评估$p$个特征变量对组间分离的相对贡献；
+    + 寻找最优投影平面，以最直观地展示各组的分布结构。
+## 两总体判别与分类
+记两总体为$\Pi_1,\Pi_2$，随机向量$\mathbf{x}\in\R^p$在两总体上的概率密度函数分别为$f_1(\mathbf{x})$和$f_2(\mathbf{x})$。
++ 样本空间$\Omega=R_1\cup R_2$，其中$R_1\cap R_2=\varnothing$。当样本$x_0\in R_1$时就归类为$\Pi_1$，否则就归类为$\Pi_2$。
+
+那么如何确定$R_1$和$R_2$？核心目标是尽量避免样本被错误分类：
++ 记条件概率$\mathrm{P}(i|j)$表示当样本属于$\Pi_j$时被分为$\Pi_i$的概率，那么
+    $$
+    \begin{aligned}
+    \mathrm{P}(2|1) &= \mathrm{P}(\mathbf{x} \in R_2|\Pi_1) = \int_{R_2} f_1(\mathbf{x}) \, \mathrm{d}\mathbf{x}, \\
+    \mathrm{P}(1|2) &= \mathrm{P}(\mathbf{x} \in R_1|\Pi_2) = \int_{R_1} f_2(\mathbf{x}) \, \mathrm{d}\mathbf{x}.
+    \end{aligned}
+    $$
+    另记$\Pi_1,\Pi_2$的先验概率分别为$p_1$和$p_2=1-p_1$，那么
+    $$
+    \begin{aligned}
+    \mathrm{P}(\text{观测值被误分类为 } \Pi_1) &= \mathrm{P}(\mathbf{x} \in R_1|\Pi_2)\mathrm{P}(\Pi_2) = \mathrm{P}(1|2)p_2, \\
+    \mathrm{P}(\text{观测值被误分类为 } \Pi_2) &= \mathrm{P}(\mathbf{x} \in R_2|\Pi_1)\mathrm{P}(\Pi_1) = \mathrm{P}(2|1)p_1.
+    \end{aligned}
+    $$
+    于是我们可以得到总错分概率
+    $$
+    \text{TPM}=\mathrm{P}(1|2)p_2+\mathrm{P}(2|1)p_1.
+    $$
+    当然我们还可以考虑错误分类的代价（类似权重），用$c(i|j)$表示。【易知$c(1|1)=c(0|0)=0$】那么错误分类代价期望为
+    $$
+    \text{ECM}=c(2|1)\mathrm{P}(2|1)p_1+c(1|2)\mathrm{P}(1|2)p_2.
+    $$
++ 以最小化$\text{ECM}$为目标时，$R_1$与$R_2$应当满足下述不等式条件：
+    $$
+    \begin{aligned}
+    R_1 &= \left\{ \mathbf{x} : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge \frac{c(1|2)}{c(2|1)} \frac{p_2}{p_1} \right\}, \\[1em]
+    R_2 &= \left\{ \mathbf{x} : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < \frac{c(1|2)}{c(2|1)} \frac{p_2}{p_1} \right\}.
+    \end{aligned}
+    $$
+    特别地，当$p_1=p_2=\dfrac12$且$c(1|2)=c(2|1)$时，条件就简化为
+    $$
+    R_1 = \left\{ \mathbf{x} : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} \ge 1 \right\}, \quad R_2 = \left\{ \mathbf{x} : \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} < 1 \right\}
+    $$
+## QDA与LDA
+设$\Pi_1=N_p(\boldsymbol{\mu}_1,\Sigma_1),\Pi_2=N_p(\boldsymbol{\mu}_2,\Sigma_2)$，那么可以定义对数似然比函数
+    $$
+    \begin{aligned}
+    Q(\mathbf{x}) = \ln \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} &= -\frac{1}{2}\mathbf{x}^\top(\Sigma_1^{-1} - \Sigma_2^{-1})\mathbf{x} + (\boldsymbol{\mu}_1^\top\Sigma_1^{-1} - \boldsymbol{\mu}_2^\top\Sigma_2^{-1})\mathbf{x} \\
+    &\quad - \frac{1}{2}\log \left( \frac{|\Sigma_1^{-1}|}{|\Sigma_2^{-1}|} \right) + \frac{1}{2}(\boldsymbol{\mu}_1^\top\Sigma_1^{-1}\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2^\top\Sigma_2^{-1}\boldsymbol{\mu}_2),
+    \end{aligned}
+    $$
+    这也被称为二次判别函数（QDF）。由此我们可以得到判别准则：将$\mathbf{x}_0$分配给
+    $$
+    \begin{cases}
+    \Pi_1, & \text{if } Q(\mathbf{x}_0) \ge \ln \dfrac{c(1|2)p_2}{c(2|1)p_1}, \\[1ex]
+    \Pi_2, & \text{otherwise.}
+    \end{cases}
+    $$
++ 当然，实际的QDA判别用$\overline{\mathbf{x}}_1,\overline{\mathbf{x}}_2,S_1,S_2$替换$\boldsymbol{\mu}_1,\boldsymbol{\mu}_2,\Sigma_1,\Sigma_2$构造QDF。当样本量较大时，可以渐近近似让ECM达到最小。
+
+LDA则是在QDA的基础上进一步假定$\Sigma_1=\Sigma_2=\Sigma$，此时定义线性判别函数
+$$
+\begin{aligned}
+L(\mathbf{x}) &= \ln \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} = (\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2)^\top \Sigma^{-1}\mathbf{x} - \frac{1}{2}(\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2)^\top \Sigma^{-1}(\boldsymbol{\mu}_1 + \boldsymbol{\mu}_2) \\
+&\triangleq \mathbf{a}^\top \mathbf{x} - m,
+\end{aligned}
+$$
+其中
+$$
+\mathbf{a} = \Sigma^{-1}(\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2), \quad m = \dfrac{1}{2}(\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2)^\top \Sigma^{-1}(\boldsymbol{\mu}_1 + \boldsymbol{\mu}_2)
+$$
+然后用$L(\mathbf{x}_0)$替换上面的$Q(\mathbf{x}_0)$即可。特别地，当$\dfrac{c(1|2)p_2}{c(2|1)p_1}=1$时，判别准则可转化为
+$$
+\hat{y}_0=\hat{\mathbf{a}}^\top\mathbf{x}_0
+\begin{cases}
+>\hat{m}\to \Pi_1\\
+\leq\hat{m}\to \Pi_2
+\end{cases}
+$$
+其中
+$$
+\hat{m} = \frac{1}{2}(\overline{\mathbf{x}}_1 - \overline{\mathbf{x}}_2)^\top S_{\mathrm{pooled}}^{-1}(\overline{\mathbf{x}}_1 + \overline{\mathbf{x}}_2) = \frac{1}{2}(\hat{\mathbf{a}}^\top \overline{\mathbf{x}}_1 + \hat{\mathbf{a}}^\top \overline{\mathbf{x}}_2) =\frac{1}{2}(\overline{y}_1 + \overline{y}_2)
+$$
+也就是投影后均值中点。所以从几何角度，LDA本质是将数据样本投影到一维直线上，使得基于两组均值中点作为分类边界的判别方法ECM最优。
++ 实际上，从几何角度出发的思想也被称为Fisher判别方法，其核心是最大化两组样本分离程度，即$\max\dfrac{|\overline{y}_1-\overline{y}_2|}{S_y}$或$\max\dfrac{(\overline{y}_1-\overline{y}_2)^2}{S_y^2}$，其中$S_y$为投影后的联合方差。
++ LDA相比QDA模型更加简单，因此对正态性的要求更弱。当正态性被严重违背时，可考虑进行数据变换。【当然最低要求是（联合）协方差矩阵非奇异】
+
+## 分类器评估
+沿用上述线性判别函数，又总体正态性可知
+$$
+L(\mathbf{x})\sim \begin{cases}
+N\left(\frac{\Delta^2}{2}, \Delta^2\right), & \mathbf{x} \sim f_1 \\[6pt]
+N\left(-\frac{\Delta^2}{2}, \Delta^2\right), & \mathbf{x} \sim f_2
+\end{cases}
+$$
+其中$\Delta^2 = (\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2)^\top \Sigma^{-1} (\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2)$。因此
+$$
+\begin{aligned}
+\mathrm{P}(2|1) &= \int_{R_2} f_1(\mathbf{x}) \,\mathrm{d}\mathbf{x} = \int_{L(\mathbf{x})<0} f_1(\mathbf{x}) \,\mathrm{d}\mathbf{x} \\
+&= \mathrm{P}(L(\mathbf{x}) < 0 | \mathbf{x} \sim f_1) = \Phi\left(-\frac{\Delta}{2}\right).
+\end{aligned}
+$$
+同理可得$\displaystyle\mathrm{P}(1|2)=\Phi\left(-\frac{\Delta}{2}\right)$。因此得到TPM的最小值（称为最优误判率OER）为
+$$
+\mathrm{OER} = p_2\mathrm{P}(1|2) + p_1\mathrm{P}(2|1) = \Phi\left(-\frac{\Delta}{2}\right)
+$$
+因此TPM与样本均值的马氏距离$\Delta$有关。
++ 下面考虑实际的误判率（AER），采用样本分类区域估计$\hat{R}_1$与$\hat{R}_2$度量：
+    $$
+    \text{AER} = p_1 \int_{\widehat{R}_2} f_1(\mathbf{x}) \,\mathrm{d}\mathbf{x} + p_2 \int_{\widehat{R}_1} f_2(\mathbf{x}) \,\mathrm{d}\mathbf{x}
+    $$
+    其中$f_1(\mathbf{x})$与$f_2(\mathbf{x})$均未知。
+    + 我们希望确定$\mathbb{E}(\text{AER})$，一种方法是使用明显误判率（APER），其可通过混淆矩阵得到：
+        | | 预测类别 $\mathbf{\Pi}_1$ | 预测类别 $\mathbf{\Pi}_2$ |
+        | :---: | :---: | :---: |
+        | **实际类别 $\mathbf{\Pi}_1$** | $n_{1C}$ | $n_{1M} = n_1 - n_{1C}$ |
+        | **实际类别 $\mathbf{\Pi}_2$** | $n_{2M} = n_2 - n_{2C}$ | $n_{2C}$ |
+
+        此时$\text{APER}=\dfrac{n_{1M}+n_{2M}}{n_1+n_2}$。
+    + APER 会系统性地低估 AER；而且即使在样本量非常大（渐近情形）时，这种低估依然存在（虽然会变小，但不会完全消失）。为缓解这一问题，可考虑下述方法：
+        + 将样本划分为训练集和验证集；
+        + Lachenbruch 留出法（留一法）；
+        + 交叉验证法（如K-fold）；
+        + Bootstrap（自助法）。
+        
