@@ -1,4 +1,6 @@
 ---
+import { renderInlineMath } from "@/toolkit/renderInlineMath";
+
 interface Props {
   title?: string;
   open?: boolean;
@@ -27,10 +29,14 @@ const {
   style,
 }: Props = Astro.props;
 const typeClass = type === "default" ? "" : type;
+const hasTitleSlot = Astro.slots.has("title");
+const renderedTitleHtml = hasTitleSlot ? "" : renderInlineMath(title);
 ---
 
 <details class={`mdx-collapse ${typeClass}`.trim()} open={open} style={style}>
-  <summary class="mdx-collapse__summary">{title}</summary>
+  <summary class="mdx-collapse__summary">
+    {hasTitleSlot ? <slot name="title" /> : <Fragment set:html={renderedTitleHtml} />}
+  </summary>
   <div class="mdx-collapse__content">
     <slot />
   </div>

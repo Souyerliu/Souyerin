@@ -39,9 +39,9 @@ const estimatedReadingTime = wordCount
 ---
 
 <header>
-  <h1 class="title" itemprop="name headline">{title}</h1>
+  <h1 class="title" itemprop="name headline" data-pagefind-meta="title" data-pagefind-weight="10">{title}</h1>
 
-  <div class="meta">
+  <div class="meta" data-pagefind-ignore>
     <span
       class="item"
       title={`${t("post.createdAt")}: ${formatFullDate(date)}`}

@@ -48,7 +48,7 @@ $$
     e_{ik}=\frac{\rho(y_i,x_k)\sqrt{\sigma_{kk}}}{\sqrt{\lambda_i}}\propto \rho(y_i,x_k).
     $$
 + 主成分的几何解释：因为特征向量$\mathbf{e}_i$的方向恰好对应椭球的主轴方向，因此主成分可以看作将坐标系旋转到椭球最长的几个主轴方向上。
-+ 当然，有时我们也会考虑对输入变量进行标准化：记$z_i=\sigma_{ii}^{1/2}(x_i-\mu_i),i=1,2,\cdots,p,V=\text{diag}\{\sigma_{11},\cdots,\sigma_{pp}\}$，那么有$\mathbf{z}=V^{1/2}(\mathbf{x}-\boldsymbol{\mu})$，其协方差矩阵$\mathrm{Cov}(\mathbf{z})$就是相关系数矩阵$\boldsymbol{\rho}=V^{-1/2}\Sigma V^{1/2}$。
++ 当然，有时我们也会考虑对输入变量进行标准化：记$z_i=\sigma_{ii}^{-1/2}(x_i-\mu_i),i=1,2,\cdots,p,V=\text{diag}\{\sigma_{11},\cdots,\sigma_{pp}\}$，那么有$\mathbf{z}=V^{-1/2}(\mathbf{x}-\boldsymbol{\mu})$，其协方差矩阵$\mathrm{Cov}(\mathbf{z})$就是相关系数矩阵$\boldsymbol{\rho}=V^{-1/2}\Sigma V^{-1/2}$。
     + 此时每个主成分的解释方差比就变为$\dfrac{\lambda_i}{p},i=1,\cdots,p$，对应的特征向量也会不同。
     + 关于是否对数据进行标准化，这取决于数据与问题本身。一般而言，当不同变量间数据范围存在巨大差异或者量纲不同时，可以考虑进行标准化。
 + 下面考虑两种特殊的协方差矩阵：
@@ -75,7 +75,7 @@ $$
 ## 样本PCA
 当$\mathbf{x}_1,\cdots,\mathbf{x}_n\stackrel{i.i.d}{\sim}(\boldsymbol{\mu},\Sigma)$时，由弱大数定律可得
 $$
-\overline{\mathbf{x}} \xrightarrow{p} \boldsymbol{\mu} , \quad S= \frac{1}{n} \sum_{i=1}^{n} (\mathbf{x}_i - \overline{\mathbf{x}})(\mathbf{x}_i - \overline{\mathbf{x}})^\top \xrightarrow{p} \Sigma.
+\overline{\mathbf{x}} \xrightarrow{p} \boldsymbol{\mu} , \quad S= \frac{1}{n-1} \sum_{i=1}^{n} (\mathbf{x}_i - \overline{\mathbf{x}})(\mathbf{x}_i - \overline{\mathbf{x}})^\top \xrightarrow{p} \Sigma.
 $$
 于是可以用$\mathbf{a}^\top\mathbf{x}$的样本方差$\mathbf{a}^\top S\mathbf{a}$和$(\mathbf{a}_1^\top\mathbf{x},\mathbf{a}_2^\top\mathbf{x})$的样本协方差$\mathbf{a}_1^\top S\mathbf{a}_2$刻画样本主成分。
 - 设$(\hat{\lambda}_i, \hat{\mathbf{e}}_i), i = 1, 2, \dots, p$为$S$的特征值-特征向量对，其中$\hat{\lambda}_1 \ge \dots \ge \hat{\lambda}_p > 0$。则样本主成分$\hat{y}_i = \hat{\mathbf{e}}^\top_i\mathbf{x},i = 1, 2, \dots, p$，且
@@ -90,7 +90,7 @@ $$
     $$
     D=\text{diag}(s_{11},\cdots,s_{pp}),\quad\mathbf{z}_j=D^{-1/2}(\mathbf{x}_j-\overline{\mathbf{x}}),\ j=1,\cdots,n
     $$
-    再令$Z_{n\times p}=(\mathbf{z}_1,\cdots,\mathbf{z}_m)^\top$，那么有$\overline{\mathbf{z}}=0$且$S_z=\dfrac{1}{n-1}Z^\top Z=R$。
+    再令$Z_{n\times p}=(\mathbf{z}_1,\cdots,\mathbf{z}_n)^\top$，那么有$\overline{\mathbf{z}}=0$且$S_z=\dfrac{1}{n-1}Z^\top Z=R$。
     + 而$\text{tr}(R)=p=\hat{\lambda}_1+\cdots+\hat{\lambda}_p$，因此第$k$主成分的解释方差比即为$\dfrac{\hat{\lambda}_k}{p}$。
     + 关于标准化与否的讨论也与总体类似。一般而言，如果想要保留变量原有的方差差异，可以考虑作其他变换（如取对数/取逆等）。
 + 关于保留主成分数量的选择，这实际上是比较主观的。需要综合考虑总的可解释方差，特征值的相对大小以及主成分的具体解释。下面给出两种常用确定方法：
@@ -102,7 +102,7 @@ PCA除了可以用来降维之外，还可以用来对原始数据进行检验�
 + 另外，注意到
     $$
     \begin{aligned}
-    \mathbf{x}_j &= \hat{P}\mathbf{y}_j = \hat{y}_{j1}\hat{\mathbf{e}}_1 + \cdots + \hat{y}_{jp}\hat{\mathbf{e}}_p, \\
+    \mathbf{x}_j &= \hat{P}\hat{\mathbf{y}}_j = \hat{y}_{j1}\hat{\mathbf{e}}_1 + \cdots + \hat{y}_{jp}\hat{\mathbf{e}}_p, \\
     \Longrightarrow &\left\| \mathbf{x}_j - \sum_{i=1}^{q-1} \hat{y}_{ji}\hat{\mathbf{e}}_i \right\|^2 = \left\| \sum_{i=q}^{p} \hat{y}_{ji}\hat{\mathbf{e}}_i \right\|^2 = \sum_{i=q}^{p} \hat{y}_{ji}^2.
     \end{aligned}
     $$
@@ -150,16 +150,16 @@ $$
 其中$\mathbf{F}=(F_1,\cdots,F_m)^\top\in\R^{m\times 1}$为因子向量，$L=(\ell_{ij})_{p\times m}$称为因子载荷矩阵，$\ell_{ij}$为变量$i$在因子$j$上的载荷，$\boldsymbol{\epsilon}=(\epsilon_1,\cdots,\epsilon_p)^\top$称为特殊因子。假定
 $$
 \begin{aligned}
-\mathbb{E}(\mathbf{F}) &= \mathbf{0}, \quad \mathrm{cov}(\mathbf{F}) = \mathbf{I}_m, \\
-\mathbb{E}(\boldsymbol{\epsilon}) &= \mathbf{0}, \quad \mathrm{cov}(\boldsymbol{\epsilon}) = \Psi_{p \times p} = \mathrm{diag}(\psi_1, \dots, \psi_p), \\
-\mathrm{cov}(\boldsymbol{\epsilon}, \mathbf{F}) &= \mathbb{E}(\boldsymbol{\epsilon}\mathbf{F}^\top) = \mathbf{0}.
+\mathbb{E}(\mathbf{F}) &= \mathbf{0}, \quad \mathrm{Cov}(\mathbf{F}) = \mathbf{I}_m, \\
+\mathbb{E}(\boldsymbol{\epsilon}) &= \mathbf{0}, \quad \mathrm{Cov}(\boldsymbol{\epsilon}) = \Psi_{p \times p} = \mathrm{diag}(\psi_1, \dots, \psi_p), \\
+\mathrm{Cov}(\boldsymbol{\epsilon}, \mathbf{F}) &= \mathbb{E}(\boldsymbol{\epsilon}\mathbf{F}^\top) = \mathbf{0}.
 \end{aligned}
 $$
 ### 协方差估计
 基于上述模型与假设，我们可以对$\Sigma$与$\mathrm{Cov}(\mathbf{x},\mathbf{F})$进行推导：
 $$
 \begin{aligned}
-\Sigma&=\mathbb{E}[(\boldsymbol{x}-\boldsymbol{\mu})(\boldsymbol{x}-\boldsymbol{\mu})^\top]=\mathbb{E}[(L\mathbf{F}+\boldsymbol{\epsilon})(L\mathbf{F}+\boldsymbol{\epsilon})^\top]\\
+\Sigma&=\mathbb{E}[(\mathbf{x}-\boldsymbol{\mu})(\mathbf{x}-\boldsymbol{\mu})^\top]=\mathbb{E}[(L\mathbf{F}+\boldsymbol{\epsilon})(L\mathbf{F}+\boldsymbol{\epsilon})^\top]\\
 &=\mathbb{E}[L\mathbf{F}(L\mathbf{F})^\top + \boldsymbol{\epsilon}(L\mathbf{F})^\top + L\mathbf{F}\boldsymbol{\epsilon}^\top + \boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top]\\
 &= L \mathbb{E}(\mathbf{F}\mathbf{F}^\top)L^\top + \underbrace{\mathbb{E}(\boldsymbol{\epsilon}\mathbf{F}^\top)}_{=0}L^\top +L \underbrace{\mathbb{E}(\mathbf{F}\boldsymbol{\epsilon}^\top)}_{=0} + \mathbb{E}(\boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top) \\
 &= LL^\top + \Psi,\\[5pt]
@@ -173,7 +173,7 @@ $$
 \operatorname{Cov}(x_i, x_k) &= \ell_{(i)}^\top \ell_{(k)}.
 \end{aligned}
 $$
-其中$\ell_{(i)}$为$L$的第$i$行。将$\ell_{(i)}^\top \ell_{(i)}$称为公因子方差（记作$h_i$），将$\psi_i$称为特殊方差。
+其中$\ell_{(i)}$为$L$的第$i$行。将$\ell_{(i)}^\top \ell_{(i)}$称为公因子方差（记作$h_i^2$），将$\psi_i$称为特殊方差。
 + 实际上，因子模型的本质是用参数量$p\times m$的矩阵$L$和参数量$p$的矩阵$\Psi$表示参数量$\dfrac{p(p+1)}{2}$的协方差矩阵$\Sigma$。特别地，当$m=p$时，有$\Sigma=LL^\top,\Psi=0$。【即谱分解】
 + 注意上述因子模型并不总是存在。当$m$太小时，上述协方差分解不一定合法（相关性失真）。
 + 另一方面，因子载荷矩阵$L$并不唯一。实际上，我们可以对其施加任意正交变换$T$，得到
@@ -201,7 +201,7 @@ $$
     $$
     对应公因子方差$\widetilde{h}_i^2 = \tilde{\ell}_{i1}^2 + \cdots + \tilde{\ell}_{im}^2$。
 + 当然，与主成分分析类似，也可以先对数据进行标准化，然后计算主成分（相当于用相关系数矩阵$R$代替$S$得到$\widetilde{L}$）。
-+ 由主成分的性质可知前几个因子可以解释大部分方差。具体而言，第$j$个变量在总样本方差$\text{tr}(S)$中的解释比为
++ 由主成分的性质可知前几个因子可以解释大部分方差。具体而言，第$j$个因子在总样本方差$\text{tr}(S)$中的解释比为
     $$
     \begin{cases}
     \dfrac{\widehat{\lambda}_j}{s_{11} + \cdots + s_{pp}} & \text{via } S, \\[12pt]
@@ -216,7 +216,7 @@ $$
 + 在主成分法中，由于只保留前$m$个主成分，模型对协方差或相关矩阵的拟合会存在残差。作为一种改进思路，主因子法从因子模型$\boldsymbol{\rho} = LL^\top + \Psi$（或$\Sigma = LL^\top + \Psi$）出发，将特殊方差$\Psi$从对角线剥离（等价于用公因子方差$h_i^2$替换对角线元素），并对$\boldsymbol{\rho} - \Psi$或$\Sigma - \Psi$进行特征分解来估计$L$。
 ### 极大似然估计法
 进一步假设$\mathbf{F}$和$\boldsymbol{\epsilon}$服从联合正态分布，那么可以得到$L$和$\Psi$的MLE。
-+ 不过这样得到的$L$不唯一。对此，我们附加一个条件：$L^\top\Psi L$为对角矩阵，这样就能得到唯一解$\widetilde{L}$和对应$\widetilde{\Psi}$。【具体求解方法略】
++ 不过这样得到的$L$不唯一。对此，我们附加一个条件：$L^\top\Psi^{-1} L$为对角矩阵，这样就能得到唯一解$\widehat{L}$和对应$\widehat{\Psi}$。【具体求解方法略】
 + 在得到$L$和$\Psi$的MLE后，可以计算公因子方差的MLE：
     $$
     \widehat{h}_i^2 = \hat{\ell}_{i1}^2 + \hat{\ell}_{i2}^2 + \cdots + \hat{\ell}_{im}^2, \quad i = 1, \dots, p
@@ -234,7 +234,7 @@ $$
     其中$\tilde{\ell}_{ij}^*=\dfrac{\hat{\ell}_{ij}^*}{\hat{h}_i}$（即标准化载荷）。这里$V$实际上就是计算样本载荷平方之和的方差。
     > 在统计软件（如SPSS、R）中，这也称为方差最大化旋转。
 ## 因子分数
-在建立了因子模型之后，我们还可以得到公共因子在每个样本上的估计值$\mathbf{F}_j\in\R^m,j=1,\cdots,n$，即因子分数。因子分数的计算方法主要有下面两种：
+在建立了因子模型之后，我们还可以得到公共因子在每个样本上的估计值$\mathbf{f}_j\in\R^m,j=1,\cdots,n$，即因子分数。因子分数的计算方法主要有下面两种：
 1. 加权最小二乘法   
     假设$\boldsymbol{\mu},L,\Psi$均已知，并将$\boldsymbol{\epsilon}=(\epsilon_1,\cdots,\epsilon_p)^\top$看作误差向量。则（加权）优化函数为
     $$
@@ -249,7 +249,7 @@ $$
     \widehat{\mathbf{f}}_j = (\widehat{L}^\top \widehat{\Psi}^{-1} \widehat{L})^{-1} \widehat{L}^\top \widehat{\Psi}^{-1} (\mathbf{x}_j - \overline{\mathbf{x}}), \quad j = 1, \dots, n.
     $$
 2. 回归法（条件期望法）  
-    假定$\mathbf{F}$与$\boldsymbol{\epsilon}$服从联合正态分布，那么可以得到条件期望
+    假定$\mathbf{f}$与$\boldsymbol{\epsilon}$服从联合正态分布，那么可以得到条件期望
     $$
     \mathbb{E}(\mathbf{f} | \mathbf{x}) = L^\top \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu}) = L^\top (L L^\top + \Psi)^{-1} (\mathbf{x} - \boldsymbol{\mu}),
     $$
@@ -273,7 +273,7 @@ $$
 \text{Var}(u) &= \mathbf{a}^\top \Sigma_{11} \mathbf{a}, \\
 \text{Var}(v) &= \mathbf{b}^\top \Sigma_{22} \mathbf{b}, \\
 \text{Cov}(u, v) &= \mathbf{a}^\top \Sigma_{12} \mathbf{b},\\
-\rho = \text{Corr}(u, v) &= \frac{\text{cov}(u, v)}{\sqrt{\text{Var}(u)\text{Var}(v)}} = \frac{\mathbf{a}^\top \Sigma_{12} \mathbf{b}}{\{(\mathbf{a}^\top \Sigma_{11} \mathbf{a})(\mathbf{b}^\top \Sigma_{22} \mathbf{b})\}^{1/2}}.
+\rho = \mathrm{Corr}(u, v) &= \frac{\mathrm{Cov}(u, v)}{\sqrt{\mathrm{Var}(u)\mathrm{Var}(v)}} = \frac{\mathbf{a}^\top \Sigma_{12} \mathbf{b}}{\{(\mathbf{a}^\top \Sigma_{11} \mathbf{a})(\mathbf{b}^\top \Sigma_{22} \mathbf{b})\}^{1/2}}.
 \end{aligned}
 $$
 下面对典型变量（对）进行定义：
@@ -287,7 +287,7 @@ $$
 
 那么典型变量的$\mathbf{a}_i$和$\mathbf{b}_i$如何得到？首先我们需要引入下述特征值-特征向量对：
 + 记$\Sigma_{11}^{-1/2} \Sigma_{12} \Sigma_{22}^{-1} \Sigma_{21} \Sigma_{11}^{-1/2} $的特征值为$\gamma_1\geq\cdots\geq\gamma_p$，对应标准特征向量为$\mathbf{e}_1,\cdots,\mathbf{e}_p$；
-+ 记$\Sigma_{22}^{-1/2} \Sigma_{21} \Sigma_{11}^{-1} \Sigma_{12} \Sigma_{22}^{-1/2} $的最大$p$个特征值为$\eta_1\geq\cdots\eta_p$，对应标准特征向量为$\mathbf{f}_1,\cdots,\mathbf{f}_p$。
++ 记$\Sigma_{22}^{-1/2} \Sigma_{21} \Sigma_{11}^{-1} \Sigma_{12} \Sigma_{22}^{-1/2} $的最大$p$个特征值为$\eta_1\geq\cdots\geq\eta_p$，对应标准特征向量为$\mathbf{f}_1,\cdots,\mathbf{f}_p$。
     + 由线性代数的知识可得$\gamma_1=\eta_1,\cdots,\gamma_p=\eta_p$。
 
 由此可以构造
@@ -296,7 +296,7 @@ $$
 $$
 此时典型变量相关系数为（必要时可调整上述$\mathbf{a}_i,\mathbf{b}_i$符号使$\rho_i>0$）
 $$
-\rho_i = \mathrm{corr}(u_i, v_i) = \sqrt{\gamma_i} = \sqrt{\eta_i}.
+\rho_i = \mathrm{Corr}(u_i, v_i) = \sqrt{\gamma_i} = \sqrt{\eta_i}.
 $$
 > 可用柯西-施瓦茨不等式变体证明，此处作略。
 + 推论：$\mathbf{a}_i$和$\mathbf{b}_i$（$i=1,\cdots,p$）满足
@@ -374,14 +374,14 @@ $$
 考虑标准化变量$\mathbf{z}^{(1)} = V_{11}^{-1/2}(\mathbf{x}^{(1)} - \boldsymbol{\mu}^{(1)}),\mathbf{z}^{(2)} = V_{22}^{-1/2}(\mathbf{x}^{(2)} - \boldsymbol{\mu}^{(2)})$，则有
 $$
 \begin{aligned}
- \rho_{11} &= \operatorname{Var}(\mathbf{z}^{(1)}) = \operatorname{Var}(A_z^{-1}\mathbf{u}) = A_z^{-1}(A_z^{-1})^\top,&\operatorname{Cov}(\mathbf{z}^{(1)}, \mathbf{u})= A_z^{-1}\\
- \rho_{22} &= B_z^{-1}(B_z^{-1})^\top,& \operatorname{Cov}(\mathbf{z}^{(2)}, \mathbf{v}) = B_z^{-1}
+ \boldsymbol{\rho}_{11} &= \operatorname{Var}(\mathbf{z}^{(1)}) = \operatorname{Var}(A_z^{-1}\mathbf{u}) = A_z^{-1}(A_z^{-1})^\top,&\operatorname{Cov}(\mathbf{z}^{(1)}, \mathbf{u})= A_z^{-1}\\
+ \boldsymbol{\rho}_{22} &= B_z^{-1}(B_z^{-1})^\top,& \operatorname{Cov}(\mathbf{z}^{(2)}, \mathbf{v}) = B_z^{-1}
 \end{aligned}
 $$
-其中$A_z = AV_{11}^{1/2} , B_z = BV_{22}^{1/2}$。又由$\operatorname{Cov}(z_k^{(1)}, u_i) = \rho(u_i, z_k^{(1)}),\operatorname{Cov}(z_k^{(2)}, u_i) = \rho(u_i, z_k^{(2)})$，可得
+其中$A_z = AV_{11}^{1/2} , B_z = BV_{22}^{1/2}$。又由$\operatorname{Cov}(z_k^{(1)}, u_i) = \rho(u_i, z_k^{(1)}),\operatorname{Cov}(z_k^{(2)}, v_i) = \rho(v_i, z_k^{(2)})$，可得
 $$
 \begin{aligned}
-p &= \operatorname{tr}(\boldsymbol{\rho}_{11}) = \operatorname{tr}\left(A_z^{-1}(A_z^{-1})^\top\right) = \sum_{k=1}^{p} (\mathbf{a}_z^{(i)})^\top\mathbf{a}_z^{(i)} = \sum_{i=1}^{p} \sum_{k=1}^{p} \rho^2(u_i, z_k^{(1)}), \\
+p &= \operatorname{tr}(\boldsymbol{\rho}_{11}) = \operatorname{tr}\left(A_z^{-1}(A_z^{-1})^\top\right) = \sum_{i=1}^{p} (\mathbf{a}_z^{(i)})^\top\mathbf{a}_z^{(i)} = \sum_{i=1}^{p} \sum_{k=1}^{p} \rho^2(u_i, z_k^{(1)}), \\
 q &= \operatorname{tr}(\boldsymbol{\rho}_{22}) = \operatorname{tr}\left(B_z^{-1}(B_z^{-1})^\top\right) = \sum_{i=1}^{q} (\mathbf{b}_z^{(i)})^\top\mathbf{b}_z^{(i)} = \sum_{i=1}^{q} \sum_{k=1}^{q} \rho^2(v_i, z_k^{(2)}).
 \end{aligned}
 $$
@@ -391,16 +391,16 @@ $$
 $$
 
 ## 大样本推断
-最后我们介绍检验两组变量之间是否存在整体线性相关的大样本似然比检验方法。设随机样本 $\mathbf{x}_j = \begin{pmatrix} \mathbf{x}_j^{(1)} \\ \mathbf{x}_j^{(2)} \end{pmatrix}\stackrel{i.i.d}{\sim}N_{p+q}(\boldsymbol{\mu}, \Sigma),i=1,\cdots,n$，协方差矩阵分块为$\Sigma = \begin{pmatrix} \Sigma_{11} & \Sigma_{12} \\ \Sigma_{21} & \Sigma_{22} \end{pmatrix}$。
+最后我们介绍检验两组变量之间是否存在整体线性相关的大样本似然比检验方法。设随机样本 $\mathbf{x}_j = \begin{pmatrix} \mathbf{x}_j^{(1)} \\ \mathbf{x}_j^{(2)} \end{pmatrix}\stackrel{i.i.d}{\sim}N_{p+q}(\boldsymbol{\mu}, \Sigma),j=1,\cdots,n$，协方差矩阵分块为$\Sigma = \begin{pmatrix} \Sigma_{11} & \Sigma_{12} \\ \Sigma_{21} & \Sigma_{22} \end{pmatrix}$。
 + 在多元正态分布下，两组变量$\mathbf{x}^{(1)}$与$\mathbf{x}^{(2)}$相互独立等价于它们的交叉协方差矩阵为零（也等价于全部$p$个总体典型相关系数 $\rho_1 = \dots = \rho_p = 0$）。因此检验的问题是：
     $$
     H_0: \Sigma_{12} = \mathbf{0} \quad \text{vs.} \quad H_1: \Sigma_{12} \neq \mathbf{0} 
     $$
     其似然比统计量为
     $$
-    -2\ln \Lambda = n\ln\left(\frac{\vert{}\mathbf{S}_{11}\vert{}\vert{}\mathbf{S}_{22}\vert{}}{\vert{}\mathbf{S}\vert{}}\right) = -n\ln \prod_{i=1}^{p}\left(1 - \widehat{\rho}_i^{*2}\right)\xrightarrow{H_0}\chi^2_{pq}.
+    -2\ln \Lambda = n\ln\left(\frac{\vert{}S_{11}\vert{}\vert{}S_{22}\vert{}}{\vert{}S\vert{}}\right) = -n\ln \prod_{i=1}^{p}\left(1 - \widehat{\rho}_i^{*2}\right)\xrightarrow{H_0}\chi^2_{pq}.
     $$
-    其中样本协方差矩阵 $\mathbf{S} = \begin{pmatrix} \mathbf{S}_{11} & \mathbf{S}_{12} \\ \mathbf{S}_{21} & \mathbf{S}_{22} \end{pmatrix}$为$\Sigma$的无偏估计。
+    其中样本协方差矩阵 $S = \begin{pmatrix} S_{11} & S_{12} \\ S_{21} & S_{22} \end{pmatrix}$为$\Sigma$的无偏估计。
 # 判别分析与分类
 > 本节内容可以看作机器学习分类算法（如SVM、决策树、KNN等）的基石。
 
@@ -416,7 +416,7 @@ $$
     + 寻找最优投影平面，以最直观地展示各组的分布结构。
 ## 两总体判别与分类
 记两总体为$\Pi_1,\Pi_2$，随机向量$\mathbf{x}\in\R^p$在两总体上的概率密度函数分别为$f_1(\mathbf{x})$和$f_2(\mathbf{x})$。
-+ 样本空间$\Omega=R_1\cup R_2$，其中$R_1\cap R_2=\varnothing$。当样本$x_0\in R_1$时就归类为$\Pi_1$，否则就归类为$\Pi_2$。
++ 样本空间$\Omega=R_1\cup R_2$，其中$R_1\cap R_2=\varnothing$。当样本$\mathbf{x}_0\in R_1$时就归类为$\Pi_1$，否则就归类为$\Pi_2$。
 
 那么如何确定$R_1$和$R_2$？核心目标是尽量避免样本被错误分类：
 + 记条件概率$\mathrm{P}(i|j)$表示当样本属于$\Pi_j$时被分为$\Pi_i$的概率，那么
@@ -437,7 +437,7 @@ $$
     $$
     \text{TPM}=\mathrm{P}(1|2)p_2+\mathrm{P}(2|1)p_1.
     $$
-    当然我们还可以考虑错误分类的代价（类似权重），用$c(i|j)$表示。【易知$c(1|1)=c(0|0)=0$】那么错误分类代价期望为
+    当然我们还可以考虑错误分类的代价（类似权重），用$c(i|j)$表示。【易知$c(1|1)=c(2|2)=0$】那么错误分类代价期望为
     $$
     \text{ECM}=c(2|1)\mathrm{P}(2|1)p_1+c(1|2)\mathrm{P}(1|2)p_2.
     $$
@@ -457,7 +457,7 @@ $$
     $$
     \begin{aligned}
     Q(\mathbf{x}) = \ln \frac{f_1(\mathbf{x})}{f_2(\mathbf{x})} &= -\frac{1}{2}\mathbf{x}^\top(\Sigma_1^{-1} - \Sigma_2^{-1})\mathbf{x} + (\boldsymbol{\mu}_1^\top\Sigma_1^{-1} - \boldsymbol{\mu}_2^\top\Sigma_2^{-1})\mathbf{x} \\
-    &\quad - \frac{1}{2}\log \left( \frac{|\Sigma_1^{-1}|}{|\Sigma_2^{-1}|} \right) + \frac{1}{2}(\boldsymbol{\mu}_1^\top\Sigma_1^{-1}\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2^\top\Sigma_2^{-1}\boldsymbol{\mu}_2),
+    &\quad - \frac{1}{2}\ln \left( \frac{|\Sigma_1|}{|\Sigma_2|} \right) - \frac{1}{2}(\boldsymbol{\mu}_1^\top\Sigma_1^{-1}\boldsymbol{\mu}_1 - \boldsymbol{\mu}_2^\top\Sigma_2^{-1}\boldsymbol{\mu}_2),
     \end{aligned}
     $$
     这也被称为二次判别函数（QDF）。由此我们可以得到判别准则：将$\mathbf{x}_0$分配给
@@ -497,7 +497,7 @@ $$
 + LDA相比QDA模型更加简单，因此对正态性的要求更弱。当正态性被严重违背时，可考虑进行数据变换。【当然最低要求是（联合）协方差矩阵非奇异】
 
 ## 分类器评估
-沿用上述线性判别函数，又总体正态性可知
+沿用上述线性判别函数，由总体正态性可知
 $$
 L(\mathbf{x})\sim \begin{cases}
 N\left(\frac{\Delta^2}{2}, \Delta^2\right), & \mathbf{x} \sim f_1 \\[6pt]
@@ -515,17 +515,17 @@ $$
 $$
 \mathrm{OER} = p_2\mathrm{P}(1|2) + p_1\mathrm{P}(2|1) = \Phi\left(-\frac{\Delta}{2}\right)
 $$
-因此TPM与样本均值的马氏距离$\Delta$有关。
+因此TPM与两总体均值的马氏距离$\Delta$有关。
 + 下面考虑实际的误判率（AER），采用样本分类区域估计$\hat{R}_1$与$\hat{R}_2$度量：
     $$
     \text{AER} = p_1 \int_{\widehat{R}_2} f_1(\mathbf{x}) \,\mathrm{d}\mathbf{x} + p_2 \int_{\widehat{R}_1} f_2(\mathbf{x}) \,\mathrm{d}\mathbf{x}
     $$
     其中$f_1(\mathbf{x})$与$f_2(\mathbf{x})$均未知。
     + 我们希望确定$\mathbb{E}(\text{AER})$，一种方法是使用明显误判率（APER），其可通过混淆矩阵得到：
-        | | 预测类别 $\mathbf{\Pi}_1$ | 预测类别 $\mathbf{\Pi}_2$ |
+        | | 预测类别 $\Pi_1$ | 预测类别 $\Pi_2$ |
         | :---: | :---: | :---: |
-        | **实际类别 $\mathbf{\Pi}_1$** | $n_{1C}$ | $n_{1M} = n_1 - n_{1C}$ |
-        | **实际类别 $\mathbf{\Pi}_2$** | $n_{2M} = n_2 - n_{2C}$ | $n_{2C}$ |
+        | **实际类别 $\Pi_1$** | $n_{1C}$ | $n_{1M} = n_1 - n_{1C}$ |
+        | **实际类别 $\Pi_2$** | $n_{2M} = n_2 - n_{2C}$ | $n_{2C}$ |
 
         此时$\text{APER}=\dfrac{n_{1M}+n_{2M}}{n_1+n_2}$。
     + APER 会系统性地低估 AER；而且即使在样本量非常大（渐近情形）时，这种低估依然存在（虽然会变小，但不会完全消失）。为缓解这一问题，可考虑下述方法：
@@ -533,4 +533,115 @@ $$
         + Lachenbruch 留出法（留一法）；
         + 交叉验证法（如K-fold）；
         + Bootstrap（自助法）。
-        
+# 聚类分析
+> 注：本章内容与先前笔者自己整理的[机器学习方法笔记](/posts/computer-science/machine-learning/机器学习方法-ch12-k近邻与聚类方法/#聚类方法)有部分重合，这里不会重复赘述。
+
+聚类的对象有两种：一种是个体本身，另一种则是个体的属性变量。聚类方法按聚类结构也可以分为两类：层次聚类与非层次聚类。聚类的核心依据是对象的相似性或距离。
+## 相似性度量
+在对个体进行分组（聚类）时，相似性往往通过距离体现；而在对变量进行分组（聚类）时则往往基于相关系数（关联性度量）。在实际选取相似性或距离度量时，需要综合考虑变量本身的性质以及具体问题的领域背景知识。
+### 个体间相似性
++ 统计距离（马氏距离）虽然考虑了变量间的相关性与尺度差异，但在聚类分析中由于事先并不知道真实的分组结构，无法准确估计组内协方差矩阵$S$，因此实践中通常更偏好欧氏距离等其他距离度量。
++ 欧氏距离的平方可以分解为三个部分：
+    $$
+    d^2(\mathbf{x}, \mathbf{y}) = (\nu_x - \nu_y)^2 + p(\overline{x} - \overline{y})^2 + 2\nu_x\nu_y(1 - r_{xy})
+    $$
+    其中$\displaystyle\nu_x = \sqrt{\sum_{j=1}^p (x_j - \overline{x})^2},\ \nu_y = \sqrt{\sum_{j=1}^p (y_j - \overline{y})^2}$衡量个体轮廓的变异程度，$\displaystyle\overline{x} = \dfrac{1}{p}\sum_{j=1}^p x_j,\ \overline{y} = \dfrac{1}{p}\sum_{j=1}^p y_j$衡量轮廓的整体水平，而$r_{xy} = \dfrac{\sum_{j=1}^p (x_j - \overline{x})(y_j - \overline{y})}{\nu_x\nu_y}$衡量轮廓的形状。
++ 一个距离函数$d(\mathbf{x}, \mathbf{y})$被称为度量（metric），当且仅当其满足以下四条性质：
+    1. 对称性：$d(\mathbf{x}, \mathbf{y}) = d(\mathbf{y}, \mathbf{x})$；
+    2. 非负性：$d(\mathbf{x}, \mathbf{y}) \ge 0$；
+    3. 同一性：$d(\mathbf{x}, \mathbf{y}) = 0 \iff \mathbf{x} = \mathbf{y}$；
+    4. 三角不等式：$d(\mathbf{x}, \mathbf{y}) \le d(\mathbf{x}, \mathbf{z}) + d(\mathbf{z}, \mathbf{y})$。
++ 当数据为二元变量（取值为$0$或$1$）时，直接计算平方欧氏距离$\sum_{j=1}^p (x_j - y_j)^2$实际上等价于统计不匹配的变量个数。但在许多场景中，$(1,1)$匹配比$(0,0)$匹配更能说明两个个体具有强相似性，因此常将个体$i$与个体$k$的$p$个二元属性整理为列联表：
+
+    | | 个体 $k$ 取 $1$ | 个体 $k$ 取 $0$ | 合计 |
+    | :---: | :---: | :---: | :---: |
+    | **个体 $i$ 取 $1$** | $a$ | $b$ | $a+b$ |
+    | **个体 $i$ 取 $0$** | $c$ | $d$ | $c+d$ |
+    | **合计** | $a+c$ | $b+d$ | $p = a+b+c+d$ |
+
+    其中$a,d$为匹配数，$b,c$为不匹配数。基于此可以构造多种二元相似性系数：
+
+    | 序号 | 相似性系数 | 说明 |
+    | :---: | :---: | :--- |
+    | i | $\dfrac{a+d}{p}$ | 匹配与不匹配等权 |
+    | ii | $\dfrac{2(a+d)}{2(a+d)+b+c}$ | 匹配赋予双倍权重 |
+    | iii | $\dfrac{a+d}{a+d+2(b+c)}$ | 不匹配赋予双倍权重 |
+    | iv | $\dfrac{a}{p}$ | 分子不计$(0,0)$匹配 |
+    | v | $\dfrac{a}{a+b+c}$ | 分子分母均不计$(0,0)$匹配【Jaccard系数】 |
+    | vi | $\dfrac{2a}{2a+b+c}$ | 同 v，但对$(1,1)$匹配赋予双倍权重 |
+    | vii | $\dfrac{a}{a+2(b+c)}$ | 同 v，但对不匹配赋予双倍权重 |
+    | viii | $\dfrac{a}{b+c}$ | $(1,1)$匹配与不匹配之比 |
+
++ 相似性$s_{ik}$与距离$d_{ik}$之间存在一定的转换关系：
+    + 距离总可以转换为相似性度量，例如$s_{ik} = \dfrac{1}{1 + d_{ik}}$；
+    + 反过来，由相似性构造的距离不一定满足度量公理。但如果相似性矩阵半正定或正定，且经缩放满足$s_{ii} = 1$，则总能将其转换为合法的度量距离，例如
+        $$
+        d_{ik} = \sqrt{2(1 - s_{ik})}.
+        $$
+### 变量间相似性
++ 衡量连续变量间的相似性通常使用样本相关系数矩阵$R$。
++ 当变量为二元变量时，同样可将$n$个观测值整理为变量$i$与变量$k$的$2\times 2$列联表（各格频数记为$a,b,c,d$，满足$a+b+c+d=n$），此时两变量间的样本相关系数为
+    $$
+    r = \frac{ad - bc}{\sqrt{(a+b)(c+d)(a+c)(b+d)}}.
+    $$
+    可以证明$r^2 = \dfrac{\chi^2}{n}$，其中$\chi^2$为该列联表独立性检验的卡方统计量。
+## 层次聚类方法
+由于将$n$个对象划分为若干簇的可能方案总数随$n$呈爆炸式增长（例如$n=25$时总数已超过$10^{19}$），穷举搜索不可行，因此需要借助层次聚类或非层次聚类寻找合理分组。
++ 层次聚类通过一系列连续的合并（聚合方法）或分裂（分裂方法）完成分组，其关键特点在于过程是不可逆的——早期出现的错误合并或分裂无法在后续步骤中被纠正。
++ 层次聚类的结果通常使用二维树状图（Dendrogram）进行可视化，直观展示各层级上发生的合并或分裂及对应的距离。
+### 连接方式与Ward法
+设两簇分别为$A$与$B$，其样本量分别为$n_A, n_B$，均值（中心）分别为$\overline{\mathbf{x}}_A, \overline{\mathbf{x}}_B$。聚合层次聚类中常见的类间距离（连接方式）如下：
++ 单连接（Single Linkage / 最短距离）：
+    $$
+    D(A, B) = \min\{d(\mathbf{x}_i, \mathbf{y}_j) : \mathbf{x}_i \in A,\ \mathbf{y}_j \in B\}.
+    $$
+    其容易受到椭球形分布的干扰，且容易产生链式效应（chaining）。
++ 完全连接（Complete Linkage / 最长距离）：
+    $$
+    D(A, B) = \max\{d(\mathbf{x}_i, \mathbf{y}_j) : \mathbf{x}_i \in A,\ \mathbf{y}_j \in B\}.
+    $$
+    其能够保证同一簇内所有个体两两之间的距离都不超过该簇合并时的最大距离。
++ 平均连接（Average Linkage）：
+    $$
+    D(A, B) = \frac{1}{n_A n_B}\sum_{i=1}^{n_A}\sum_{j=1}^{n_B} d(\mathbf{x}_i, \mathbf{y}_j).
+    $$
++ 中心连接（Centroid Linkage）：
+    $$
+    D(A, B) = d(\overline{\mathbf{x}}_A, \overline{\mathbf{x}}_B).
+    $$
+    合并簇$A$与簇$B$后，新簇$AB$的中心为样本量加权均值：
+    $$
+    \overline{\mathbf{x}}_{AB} = \frac{n_A\overline{\mathbf{x}}_A + n_B\overline{\mathbf{x}}_B}{n_A + n_B}.
+    $$
++ 中位数连接（Median Linkage）：与中心连接类似，同样以两簇中心的距离作为类间距离，但合并后新簇$AB$的中心直接取原两簇中心的中点（不按样本量加权）：
+    $$
+    \widetilde{\mathbf{x}}_{AB} = \frac{\overline{\mathbf{x}}_A + \overline{\mathbf{x}}_B}{2}.
+    $$
++ Ward法（又称增量平方和法）从组内离差平方和的角度定义合并准则。记簇$A$、簇$B$及合并后簇$AB$的组内离差平方和分别为
+    $$
+    \mathrm{SSE}_A = \sum_{i=1}^{n_A} (\mathbf{x}_i - \overline{\mathbf{x}}_A)^\top(\mathbf{x}_i - \overline{\mathbf{x}}_A), \quad \mathrm{SSE}_B = \sum_{i=1}^{n_B} (\mathbf{x}_i - \overline{\mathbf{x}}_B)^\top(\mathbf{x}_i - \overline{\mathbf{x}}_B), \quad \mathrm{SSE}_{AB} = \sum_{i=1}^{n_{AB}} (\mathbf{x}_i - \overline{\mathbf{x}}_{AB})^\top(\mathbf{x}_i - \overline{\mathbf{x}}_{AB})
+    $$
+    其中$n_{AB} = n_A + n_B$，$\overline{\mathbf{x}}_{AB} = \dfrac{n_A\overline{\mathbf{x}}_A + n_B\overline{\mathbf{x}}_B}{n_A + n_B}$。Ward法在每一步选择使离差平方和增量最小的两个簇进行合并，该增量可化简为
+    $$
+    \begin{aligned}
+    I_{AB} &= \mathrm{SSE}_{AB} - (\mathrm{SSE}_A + \mathrm{SSE}_B) \\
+    &= n_A(\overline{\mathbf{x}}_A - \overline{\mathbf{x}}_{AB})^\top(\overline{\mathbf{x}}_A - \overline{\mathbf{x}}_{AB}) + n_B(\overline{\mathbf{x}}_B - \overline{\mathbf{x}}_{AB})^\top(\overline{\mathbf{x}}_B - \overline{\mathbf{x}}_{AB}) \\
+    &= \frac{n_A n_B}{n_A + n_B}(\overline{\mathbf{x}}_A - \overline{\mathbf{x}}_B)^\top(\overline{\mathbf{x}}_A - \overline{\mathbf{x}}_B).
+    \end{aligned}
+    $$
+    注意到权重系数$\dfrac{n_A n_B}{n_A + n_B} = \dfrac{1}{\frac{1}{n_A} + \frac{1}{n_B}} = \dfrac{n_A}{1 + \frac{n_A}{n_B}}$会随$n_A$或$n_B$的增大而增大，因此相比中心连接，Ward法更倾向于合并样本量较小或规模相近的簇。
+### 聚合层次聚类的性质
++ 单调性与倒置：记第$k$步合并时的类间距离为$d_k$（$k = 1, 2, \cdots, n-1$）。
+    + 若合并距离满足$d_1 \le d_2 \le \cdots \le d_{n-1}$（即对任意先后合并的簇$A, B$与另一簇$C$，总有$D(A \cup B, C) \ge D(A, B)$），则称该距离具有单调性，此时不会发生倒置；
+    + 若存在某一步$k$使得$d_{k+1} < d_k$（即出现$D(A \cup B, C) < D(A, B)$），则称为发生倒置，在树状图上表现为分支交叉。
+    + 上述方法中，只有中位数连接和中心连接不满足单调性，因而可能出现倒置现象【倒置通常也意味着数据本身缺乏清晰的聚类结构】。
++ 簇数的确定：在树状图中可以观察相邻合并步骤之间距离的变化，在合并距离突然大幅跃升的位置截断树状图，即可确定较为合适的聚类个数。
++ 对离群值的稳健性：
+    + 单连接、平均连接与Ward法对离群值较为稳健；
+    + 中心连接比较稳健；
+    + 完全连接对离群值相对敏感。
++ 对簇形状与规模的偏好：
+    + 单连接相比其他方法更擅长识别弯曲、非球形（非椭球形）的簇；
+    + 完全连接倾向于得到规模相近的簇；
+    + Ward法倾向于得到规模相近的球形簇。
++ 由于不同连接方法各有偏好与局限，实际分析中往往建议同时尝试多种方法并综合比较聚类结果。

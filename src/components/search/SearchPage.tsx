@@ -1,10 +1,21 @@
-import { createEffect, createSignal, onCleanup, onMount } from "solid-js";
+import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 
 import { currentLocale, getT } from "@/i18n";
+import {
+  MAX_RERANK_CANDIDATES,
+  RECOMMENDED_PAGEFIND_RANKING,
+  rerankPagefindResults,
+  type HighlightSegment,
+  type MatchLevel,
+  type PagefindModule,
+  type RankedSearchItem,
+} from "@/toolkit/search/pagefindRanking";
 import { lockBodyScroll } from "@/toolkit/ui/scrollLock";
 
 const isDev = import.meta.env.DEV;
 const searchPanelTransitionMs = 350;
+const searchDebounceMs = 180;
+const pageSize = 10;
 
 function isEditableTarget(target: EventTarget | null) {
   if (!(target instanceof HTMLElement)) return false;
@@ -22,13 +33,57 @@ function resolveThemeFromRoot(): "light" | "dark" {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
+function isPagefindModule(value: unknown): value is PagefindModule {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "search" in value &&
+    typeof value.search === "function"
+  );
+}
+
+let pagefindModulePromise: Promise<PagefindModule> | null = null;
+
+async function loadPagefindModule(): Promise<PagefindModule> {
+  if (!pagefindModulePromise) {
+    const bundleUrl = "/pagefind/pagefind.js";
+    pagefindModulePromise = (async () => {
+      const loaded: unknown = await import(/* @vite-ignore */ bundleUrl);
+      if (!isPagefindModule(loaded)) {
+        throw new Error("Pagefind module does not expose a search() function.");
+      }
+      if (typeof loaded.options === "function") {
+        await loaded.options({
+          ranking: RECOMMENDED_PAGEFIND_RANKING,
+        });
+      }
+      if (typeof loaded.init === "function") {
+        await loaded.init();
+      }
+      return loaded;
+    })().catch((error) => {
+      pagefindModulePromise = null;
+      throw error;
+    });
+  }
+  return pagefindModulePromise;
+}
+
 interface SearchPageProps {
   selector?: string | HTMLElement;
   showSearch?: boolean;
 }
 
-interface PagefindFocusable extends HTMLElement {
-  focus(): void;
+function HighlightedText(props: { segments: HighlightSegment[] }) {
+  return (
+    <For each={props.segments}>
+      {(segment) => (
+        <Show when={segment.highlighted} fallback={segment.text}>
+          <mark>{segment.text}</mark>
+        </Show>
+      )}
+    </For>
+  );
 }
 
 function SearchPage(props: SearchPageProps) {
@@ -38,22 +93,26 @@ function SearchPage(props: SearchPageProps) {
   const [rendered, setRendered] = createSignal(false);
   const [animatedVisible, setAnimatedVisible] = createSignal(false);
   const [pagefindTheme, setPagefindTheme] = createSignal<"light" | "dark">("light");
+  const [mounted, setMounted] = createSignal(false);
+
+  const [query, setQuery] = createSignal("");
+  const [results, setResults] = createSignal<RankedSearchItem[]>([]);
+  const [totalRawCount, setTotalRawCount] = createSignal(0);
+  const [visibleCount, setVisibleCount] = createSignal(pageSize);
+  const [activeIndex, setActiveIndex] = createSignal(-1);
+  const [isSearching, setIsSearching] = createSignal(false);
+  const [hasSearched, setHasSearched] = createSignal(false);
+  const [loadError, setLoadError] = createSignal(false);
 
   let panelElement: HTMLDivElement | null = null;
+  let inputElement: HTMLInputElement | null = null;
   let hideTimeoutId: number | null = null;
-  const pagefindInstanceName = "global-search";
+  let debounceTimeoutId: number | null = null;
+  let searchSeq = 0;
 
   const visible = () => (props.selector ? internalVisible() : Boolean(props.showSearch));
-
-  async function initPagefindComponentUi() {
-    if (isDev) return;
-
-    try {
-      await Promise.all([import("@pagefind/component-ui"), import("@pagefind/component-ui/css")]);
-    } catch (error) {
-      console.warn("Pagefind Component UI 初始化失败：", error);
-    }
-  }
+  const visibleResults = createMemo(() => results().slice(0, visibleCount()));
+  const hasMoreResults = createMemo(() => results().length > visibleCount());
 
   function clearHideTimeout() {
     if (hideTimeoutId === null || typeof window === "undefined") return;
@@ -61,11 +120,16 @@ function SearchPage(props: SearchPageProps) {
     hideTimeoutId = null;
   }
 
+  function clearDebounceTimeout() {
+    if (debounceTimeoutId === null || typeof window === "undefined") return;
+    window.clearTimeout(debounceTimeoutId);
+    debounceTimeoutId = null;
+  }
+
   function openSearch() {
     if (props.selector) {
       setInternalVisible(true);
     }
-    // 非 selector 模式：showSearch 由外部控制（本主题默认 selector 模式）
   }
 
   function closeSearch() {
@@ -80,28 +144,153 @@ function SearchPage(props: SearchPageProps) {
     }
   }
 
-  async function focusSearchInput() {
-    if (typeof window === "undefined") return;
-    if (isDev) return;
-
-    // 等待 pagefind-input 自定义元素完成升级，确保 focus() 委托到内部 input
-    if (typeof customElements !== "undefined" && !customElements.get("pagefind-input")) {
-      await customElements.whenDefined("pagefind-input");
-    }
+  function focusSearchInput() {
+    if (typeof window === "undefined" || isDev) return;
 
     window.requestAnimationFrame(() => {
-      const inputComponent = panelElement?.querySelector<PagefindFocusable>("pagefind-input");
-
-      if (!inputComponent || typeof inputComponent.focus !== "function") {
-        return;
-      }
-
-      inputComponent.focus();
+      inputElement?.focus();
     });
   }
 
+  function resolveMatchBadge(level: MatchLevel): string | null {
+    switch (level) {
+      case "exact-title":
+      case "title":
+        return t("search.badgeTitleMatch");
+      case "exact-heading":
+      case "exact-content":
+        return t("search.badgeExactMatch");
+      default:
+        return null;
+    }
+  }
+
+  async function executeSearch(rawQuery: string) {
+    const trimmed = rawQuery.trim();
+    const currentSeq = ++searchSeq;
+
+    if (!trimmed) {
+      setResults([]);
+      setTotalRawCount(0);
+      setVisibleCount(pageSize);
+      setActiveIndex(-1);
+      setIsSearching(false);
+      setHasSearched(false);
+      setLoadError(false);
+      return;
+    }
+
+    setIsSearching(true);
+    setLoadError(false);
+
+    try {
+      const pagefind = await loadPagefindModule();
+      const response = await pagefind.search(trimmed);
+
+      if (currentSeq !== searchSeq) return;
+
+      const rawList = response.results ?? [];
+      setTotalRawCount(rawList.length);
+
+      const candidatePool = rawList.slice(0, MAX_RERANK_CANDIDATES);
+      const loaded = await Promise.all(
+        candidatePool.map(async (entry) => ({
+          id: entry.id,
+          score: entry.score,
+          data: await entry.data(),
+        })),
+      );
+
+      if (currentSeq !== searchSeq) return;
+
+      const ranked = rerankPagefindResults(loaded, trimmed);
+      setResults(ranked);
+      setVisibleCount(pageSize);
+      setActiveIndex(ranked.length > 0 ? 0 : -1);
+      setHasSearched(true);
+    } catch (error) {
+      if (currentSeq !== searchSeq) return;
+      console.warn("Pagefind 搜索执行失败：", error);
+      setResults([]);
+      setTotalRawCount(0);
+      setActiveIndex(-1);
+      setHasSearched(true);
+      setLoadError(true);
+    } finally {
+      if (currentSeq === searchSeq) {
+        setIsSearching(false);
+      }
+    }
+  }
+
+  function handleInputChange(nextValue: string) {
+    setQuery(nextValue);
+    clearDebounceTimeout();
+
+    if (!nextValue.trim()) {
+      void executeSearch("");
+      return;
+    }
+
+    if (typeof window === "undefined") {
+      void executeSearch(nextValue);
+      return;
+    }
+
+    debounceTimeoutId = window.setTimeout(() => {
+      debounceTimeoutId = null;
+      void executeSearch(nextValue);
+    }, searchDebounceMs);
+  }
+
+  function handleClearQuery() {
+    clearDebounceTimeout();
+    setQuery("");
+    void executeSearch("");
+    inputElement?.focus();
+  }
+
+  function scrollActiveResultIntoView(index: number) {
+    if (!panelElement || index < 0) return;
+    const activeEl = panelElement.querySelector<HTMLElement>(
+      `[data-search-result-index="${index}"]`,
+    );
+    activeEl?.scrollIntoView({ block: "nearest" });
+  }
+
+  function handleInputKeydown(event: KeyboardEvent) {
+    const items = visibleResults();
+
+    if (event.key === "ArrowDown") {
+      if (items.length === 0) return;
+      event.preventDefault();
+      const next = activeIndex() < items.length - 1 ? activeIndex() + 1 : 0;
+      setActiveIndex(next);
+      scrollActiveResultIntoView(next);
+      return;
+    }
+
+    if (event.key === "ArrowUp") {
+      if (items.length === 0) return;
+      event.preventDefault();
+      const next = activeIndex() > 0 ? activeIndex() - 1 : items.length - 1;
+      setActiveIndex(next);
+      scrollActiveResultIntoView(next);
+      return;
+    }
+
+    if (event.key === "Enter") {
+      const current = items[activeIndex()];
+      if (current) {
+        event.preventDefault();
+        closeSearch();
+        window.location.assign(current.url);
+      }
+    }
+  }
+
   onMount(() => {
-    void initPagefindComponentUi();
+    setMounted(true);
 
     // 监听 selector 点击
     let element: HTMLElement | null = null;
@@ -127,7 +316,7 @@ function SearchPage(props: SearchPageProps) {
       if (isSearchShortcut && !isEditableTarget(event.target)) {
         event.preventDefault();
         openSearch();
-        void focusSearchInput();
+        focusSearchInput();
         return;
       }
 
@@ -152,6 +341,7 @@ function SearchPage(props: SearchPageProps) {
 
     onCleanup(() => {
       clearHideTimeout();
+      clearDebounceTimeout();
       element?.removeEventListener("click", toggleVisibility);
       window.removeEventListener("keydown", handleKeydown);
       observer.disconnect();
@@ -195,10 +385,15 @@ function SearchPage(props: SearchPageProps) {
     }
   });
 
-  // 打开时聚焦搜索输入框
+  // 打开时聚焦搜索输入框，并预热 Pagefind 索引
   createEffect(() => {
     if (!visible()) return;
-    void focusSearchInput();
+    focusSearchInput();
+    if (!isDev) {
+      void loadPagefindModule().catch(() => {
+        // 首次输入时再展示错误提示，避免打扰打开体验
+      });
+    }
   });
 
   // 打开时锁定 body 滚动
@@ -219,6 +414,7 @@ function SearchPage(props: SearchPageProps) {
       hidden={!rendered()}
       aria-hidden={!animatedVisible()}
       data-pf-theme={pagefindTheme()}
+      data-search-ready={mounted() ? "true" : undefined}
     >
       <button
         type="button"
@@ -258,26 +454,155 @@ function SearchPage(props: SearchPageProps) {
             </div>
           ) : (
             <div class="pagefind-component-shell" data-testid="pagefind-component-shell">
-              <pagefind-config
-                instance={pagefindInstanceName}
-                bundle-path="/pagefind/"
-              ></pagefind-config>
-
               <div class="pagefind-component-header">
-                <pagefind-input instance={pagefindInstanceName} debounce={200}></pagefind-input>
+                <div class="search-input-wrap">
+                  <span class="search-input-icon i-ri-search-line" aria-hidden="true"></span>
+                  <input
+                    ref={(el) => (inputElement = el)}
+                    type="search"
+                    class="search-input"
+                    data-testid="search-input"
+                    value={query()}
+                    placeholder={t("search.placeholder")}
+                    aria-label={t("search.placeholder")}
+                    aria-controls="pagefind-results-region"
+                    autocomplete="off"
+                    spellcheck={false}
+                    onInput={(event) => handleInputChange(event.currentTarget.value)}
+                    onKeyDown={handleInputKeydown}
+                  />
+                  <Show when={query().length > 0}>
+                    <button
+                      type="button"
+                      class="search-clear-btn"
+                      aria-label={t("search.clear")}
+                      onclick={handleClearQuery}
+                    >
+                      <span class="i-ri-close-circle-line" aria-hidden="true"></span>
+                    </button>
+                  </Show>
+                </div>
               </div>
 
               <div
                 class="pagefind-component-results"
                 id="pagefind-results-region"
                 data-testid="pagefind-results-region"
+                role="region"
+                aria-live="polite"
               >
-                <pagefind-summary instance={pagefindInstanceName}></pagefind-summary>
-                <pagefind-results instance={pagefindInstanceName}></pagefind-results>
+                <Show when={loadError()}>
+                  <div class="search-empty-state">{t("search.loadFailed")}</div>
+                </Show>
+
+                <Show when={!loadError() && isSearching()}>
+                  <div class="search-summary" data-testid="search-summary">
+                    {t("search.searching")}
+                  </div>
+                </Show>
+
+                <Show when={!loadError() && !isSearching() && hasSearched()}>
+                  <div class="search-summary" data-testid="search-summary">
+                    {results().length > 0
+                      ? t("search.resultSummary", {
+                          count: totalRawCount(),
+                          query: query().trim(),
+                        })
+                      : t("search.noResults", { query: query().trim() })}
+                  </div>
+                </Show>
+
+                <Show when={!loadError() && !isSearching() && !hasSearched()}>
+                  <div class="search-empty-state">{t("search.idleHint")}</div>
+                </Show>
+
+                <Show when={!loadError() && visibleResults().length > 0}>
+                  <ol class="search-results-list" data-testid="search-results">
+                    <For each={visibleResults()}>
+                      {(item, index) => {
+                        const badge = resolveMatchBadge(item.matchLevel);
+                        return (
+                          <li
+                            class={`search-result-card ${activeIndex() === index() ? "search-result-card--active" : ""}`}
+                            data-search-result-index={index()}
+                            data-match-level={item.matchLevel}
+                            onMouseEnter={() => setActiveIndex(index())}
+                          >
+                            <div class="search-result-header">
+                              <a href={item.url} class="search-result-title" onclick={closeSearch}>
+                                <HighlightedText segments={item.titleSegments} />
+                              </a>
+                              <Show when={badge}>
+                                {(label) => <span class="search-match-badge">{label()}</span>}
+                              </Show>
+                            </div>
+
+                            <Show when={item.excerptSegments.length > 0}>
+                              <p class="search-result-excerpt">
+                                <HighlightedText segments={item.excerptSegments} />
+                              </p>
+                            </Show>
+
+                            <Show when={item.subResults.length > 0}>
+                              <ul class="search-subresults">
+                                <For each={item.subResults}>
+                                  {(sub) => (
+                                    <li class="search-subresult-item">
+                                      <a
+                                        href={sub.url}
+                                        class="search-subresult-link"
+                                        onclick={closeSearch}
+                                      >
+                                        <span class="search-subresult-title">
+                                          <HighlightedText segments={sub.titleSegments} />
+                                        </span>
+                                        <Show when={sub.excerptSegments.length > 0}>
+                                          <span class="search-subresult-excerpt">
+                                            <HighlightedText segments={sub.excerptSegments} />
+                                          </span>
+                                        </Show>
+                                      </a>
+                                    </li>
+                                  )}
+                                </For>
+                              </ul>
+                            </Show>
+                          </li>
+                        );
+                      }}
+                    </For>
+                  </ol>
+                </Show>
+
+                <Show when={hasMoreResults()}>
+                  <button
+                    type="button"
+                    class="search-load-more"
+                    onclick={() => setVisibleCount((prev) => prev + pageSize)}
+                  >
+                    {t("search.loadMore", {
+                      remaining: results().length - visibleCount(),
+                    })}
+                  </button>
+                </Show>
               </div>
 
               <div class="pagefind-component-footer">
-                <pagefind-keyboard-hints instance={pagefindInstanceName}></pagefind-keyboard-hints>
+                <div class="search-keyboard-hints" aria-hidden="true">
+                  <span class="search-hint-item">
+                    <kbd class="search-kbd">↑</kbd>
+                    <kbd class="search-kbd">↓</kbd>
+                    <span>{t("search.hintNavigate")}</span>
+                  </span>
+                  <span class="search-hint-item">
+                    <kbd class="search-kbd">Enter</kbd>
+                    <span>{t("search.hintOpen")}</span>
+                  </span>
+                  <span class="search-hint-item">
+                    <kbd class="search-kbd">Esc</kbd>
+                    <span>{t("search.hintClose")}</span>
+                  </span>
+                </div>
               </div>
             </div>
           )}

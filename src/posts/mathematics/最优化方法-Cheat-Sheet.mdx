@@ -1022,4 +1022,363 @@ A & 0
 $$
 因此牛顿法的方向可由求解一个线性系统得到（尽管维度更高）。
 ## 拟牛顿法
-> 本部分不在考试范围内，但出于内容的完整性，笔者还是决定记一下。
+> 本部分及下面的随机梯度下降均为扩展内容，不在考试范围内，但出于内容的完整性，笔者还是决定记一下。
+
+按每步迭代所使用的信息，前面学习的优化算法可分为两类：
++ 一阶算法：只使用梯度$\nabla f(\boldsymbol{x})$，如梯度下降、近端梯度下降及其加速。每步计算量小，但所需迭代次数多，且受条件数影响；
++ 二阶算法：同时使用梯度和Hessian矩阵$\nabla^2 f(\boldsymbol{x})$，如牛顿法。所需迭代次数少，但每步需要计算Hessian矩阵并求解线性方程组。
+
+在实际中，还有两类常用算法：介于一阶与二阶之间的**拟牛顿法**（只算梯度，用梯度的变化构造Hessian近似），以及每步计算量比梯度下降更小的**随机梯度下降（SGD）**。
+
+当Hessian矩阵的逆难以计算或是奇异矩阵时，拟牛顿法（quasi-Newton）用一个正定矩阵$H \succ 0$来近似$\nabla^2 f(\boldsymbol{x})$，更新步骤为
+$$
+\boldsymbol{x}^{+} = \boldsymbol{x} - t H^{-1}\nabla f(\boldsymbol{x})
+$$
++ 近似矩阵$H$每步重新计算，目标是让$H^{-1}$更容易计算和存储；
++ 收敛速度较快，达到**超线性收敛**（虽不如牛顿法的二次收敛，但通常几步拟牛顿法即可相当于一步牛顿法）；
++ 拟牛顿法包含很多具体算法，核心思想在于如何在迭代过程中高效更新近似矩阵$H$。
+
+### BFGS 与 L-BFGS
+记迭代位移与梯度变化分别为$\boldsymbol{s} = \boldsymbol{x}^{+} - \boldsymbol{x}$和$\boldsymbol{y} = \nabla f(\boldsymbol{x}^{+}) - \nabla f(\boldsymbol{x})$。由一阶泰勒近似
+$$
+\nabla f(\boldsymbol{x}^{+}) - \nabla f(\boldsymbol{x}) \approx \nabla^{2} f(\boldsymbol{x}^{+})(\boldsymbol{x}^{+} - \boldsymbol{x})
+$$
+要求新的近似矩阵$H^{+}$满足**割线方程（secant equation）**：
+$$
+H^{+}\boldsymbol{s} = \boldsymbol{y}
+$$
+BFGS（Broyden、Fletcher、Goldfarb、Shanno，1970）取满足割线方程的秩二修正：
+$$
+H^{+} = H - \frac{H\boldsymbol{s}\boldsymbol{s}^{\top}H}{\boldsymbol{s}^{\top}H\boldsymbol{s}} + \frac{\boldsymbol{y}\boldsymbol{y}^{\top}}{\boldsymbol{y}^{\top}\boldsymbol{s}}
+$$
++ 只需要梯度信息；借助Sherman-Morrison-Woodbury公式，$(H^{+})^{-1}$可由$H^{-1}$直接更新，每步计算量为$O(n^{2})$；
++ 当曲率条件$\boldsymbol{y}^{\top}\boldsymbol{s} > 0$成立时，$H^{+}$保持正定，从而更新方向$-H^{-1}\nabla f(\boldsymbol{x})$必为下降方向；
++ **L-BFGS（limited-memory BFGS）**：当维数$n$很大时，存储$n \times n$矩阵代价过高。L-BFGS只保存最近$m$步的$(\boldsymbol{s}, \boldsymbol{y})$（$m$通常取几到几十），直接由它们计算更新方向，无需显式存储$n \times n$矩阵，内存与每步计算量均降至$O(mn)$；
++ 常见应用：R语言的`optim`、SciPy的`minimize`，以及scikit-learn中logistic回归的默认求解器均采用L-BFGS。
+
+## 随机梯度下降（SGD）
+统计与机器学习中，目标函数常为$N$个样本损失（如负对数似然）的平均：
+$$
+\min_{\boldsymbol{x}}\ f(\boldsymbol{x}) = \frac{1}{N}\sum_{i=1}^{N} f_i(\boldsymbol{x})
+$$
+标准梯度下降每步需要计算全部$N$个样本的梯度$\displaystyle\nabla f(\boldsymbol{x}) = \frac{1}{N}\sum_{i=1}^{N}\nabla f_i(\boldsymbol{x})$。而随机梯度下降（Stochastic Gradient Descent, SGD）每步从$\{1, \dots, N\}$中均匀随机抽取一个编号$i_k$，只计算该样本的梯度：
+$$
+\boldsymbol{x}^{(k)} = \boldsymbol{x}^{(k-1)} - t_k \nabla f_{i_k}\bigl(\boldsymbol{x}^{(k-1)}\bigr)
+$$
++ $\mathbb{E}\nabla f_{i_k}(\boldsymbol{x}) = \nabla f(\boldsymbol{x})$，即每步使用的是真实梯度的无偏估计，且每步计算量不依赖于样本量$N$；
++ **小批量（mini-batch）**：每步随机抽取$b$个样本，用它们梯度的平均代替$\nabla f_{i_k}$，可将梯度估计的方差降为原来的$1/b$。
+
+SGD与标准梯度下降的联系与区别：
++ 联系：
+    + 更新形式相同，SGD的更新方向在期望意义下等于负梯度方向；
+    + 当小批量大小$b = N$时，小批量SGD即退化为标准梯度下降。
++ 区别：
+    + 每步计算量：梯度下降需计算$N$个样本的梯度，而SGD只需$1$个（或$b$个）；
+    + 梯度估计存在方差，即使在最优解处也不为零：采用固定步长时，迭代点只能到达最优解附近震荡，目标函数值不单调下降；要保证收敛需要步长递减（如$t_k \propto 1/k$）；
+    + 收敛速度：当$f$强凸且梯度Lipschitz连续时，梯度下降为线性收敛，而SGD为次线性收敛：$\mathbb{E}f(\boldsymbol{x}^{(k)}) - f^{*} = O(1/k)$。
+
+当样本量$N$很大且只需中等精度的解时，SGD的总计算量显著小于梯度下降；深度学习中常用的Adam等优化器均属于SGD的变体。
+
+## 小结
+对于目标函数$\displaystyle f(\boldsymbol{x}) = \frac{1}{N}\sum_{i=1}^{N} f_i(\boldsymbol{x})$（$\boldsymbol{x} \in \mathbb{R}^{n}$），设每个样本损失$f_i$的梯度和Hessian矩阵的计算量分别为$O(n)$和$O(n^{2})$，各类算法的对比如下：
+
+| 算法 | 每步使用的信息 | 每步计算量 | 收敛速度（强凸、光滑） |
+|---|---|---|---|
+| SGD | $1$个样本的梯度 | $O(n)$ | 次线性，$O(1/k)$ |
+| 梯度下降 | 梯度 | $O(Nn)$ | 线性 |
+| L-BFGS | 梯度，最近$m$步的梯度变化 | $O(Nn + mn)$ | 线性 |
+| BFGS | 梯度，Hessian矩阵的近似 | $O(Nn + n^{2})$ | 局部超线性 |
+| 牛顿法 | 梯度，Hessian矩阵 | $O(Nn^{2} + n^{3})$ | 局部二次 |
+
++ 自上而下，每步计算量逐渐增大，达到给定精度所需的迭代次数逐渐减少；
++ 实际应用中，算法的选择取决于样本量$N$、变量维数$n$以及所需的求解精度。
+
+# ADMM
+> 本部分同样为扩展内容，不作为考试要求。
+
+统计中的很多优化问题由几个部分组成，每个部分单独处理都很容易，合在一起却较困难：
++ 损失函数加上不光滑的惩罚项，例如Lasso：$\displaystyle\min_{\boldsymbol{\beta}} \frac{1}{2}\|\boldsymbol{y} - X\boldsymbol{\beta}\|_{2}^{2} + \lambda\|\boldsymbol{\beta}\|_{1}$；
++ 数据分布在多台机器上：$\displaystyle\min_{\boldsymbol{x}} \sum_{i=1}^{N} f_i(\boldsymbol{x})$，其中$f_i$为第$i$台机器上数据的损失。
+
+交替方向乘子法（Alternating Direction Method of Multipliers, ADMM）的核心思路是：
++ 引入新变量和等式约束，把原本耦合的各部分拆分开；
++ 交替求解各部分对应的子问题；
++ 用等式约束的拉格朗日乘子（对偶变量）协调各部分，使约束逐步成立。
+
+下面从对偶性出发，依次介绍对偶上升、乘子法与ADMM。
+
+## 对偶上升与对偶分解
+回顾等式约束凸优化问题：
+$$
+\min_{\boldsymbol{x}}\ f(\boldsymbol{x}) \quad \text{s.t.}\quad A\boldsymbol{x} = \boldsymbol{b}
+$$
++ 拉格朗日函数：$L(\boldsymbol{x}, \boldsymbol{u}) = f(\boldsymbol{x}) + \boldsymbol{u}^{\top}(A\boldsymbol{x} - \boldsymbol{b})$，其中$\boldsymbol{u}$为等式约束的乘子；
++ 对偶函数：$g(\boldsymbol{u}) = \min_{\boldsymbol{x}} L(\boldsymbol{x}, \boldsymbol{u})$（凹函数），对偶问题$\max_{\boldsymbol{u}} g(\boldsymbol{u})$为无约束优化问题；
++ 强对偶成立时，由对偶最优解$\boldsymbol{u}^{*}$可得原问题最优解：$\boldsymbol{x}^{*}$极小化$L(\boldsymbol{x}, \boldsymbol{u}^{*})$；当$f$可微时，KKT条件（充要条件）为$A\boldsymbol{x}^{*} = \boldsymbol{b}$（原可行）与$\nabla f(\boldsymbol{x}^{*}) + A^{\top}\boldsymbol{u}^{*} = 0$（平稳性）。
+
+当对偶问题没有显式解时，可以采用迭代算法求解，最直接的方法便是**对偶上升（Dual ascent）**：对对偶问题$\max_{\boldsymbol{u}} g(\boldsymbol{u})$使用梯度上升$\boldsymbol{u}^{+} = \boldsymbol{u} + t\nabla g(\boldsymbol{u})$。若记$\tilde{\boldsymbol{x}} = \argmin_{\boldsymbol{x}} L(\boldsymbol{x}, \boldsymbol{u})$，则对偶函数的梯度为$\nabla g(\boldsymbol{u}) = A\tilde{\boldsymbol{x}} - \boldsymbol{b}$。因此对偶上升的迭代步骤为：
+$$
+\begin{aligned}
+\boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}} L\bigl(\boldsymbol{x}, \boldsymbol{u}^{(k-1)}\bigr) && \text{（固定乘子，最小化拉格朗日函数）} \\
+\boldsymbol{u}^{(k)} &= \boldsymbol{u}^{(k-1)} + t_k\bigl(A\boldsymbol{x}^{(k)} - \boldsymbol{b}\bigr) && \text{（按约束的残差更新乘子）}
+\end{aligned}
+$$
++ $A\boldsymbol{x}^{(k)} - \boldsymbol{b}$称为约束的**残差**。残差为零时乘子不再变化，此时$\boldsymbol{x}^{(k)}$既可行又最小化$L(\boldsymbol{x}, \boldsymbol{u}^{(k)})$，满足KKT条件；
++ 乘子的直观作用相当于违反约束的惩罚系数：某个约束残差为正时，增大对应乘子，下一步更新$\boldsymbol{x}$时该残差就会减小。
+
+### 对偶分解（Dual decomposition）
+若目标函数可分，即$\displaystyle f(\boldsymbol{x}) = \sum_{i=1}^{N} f_i(\boldsymbol{x}_i)$，其中$\boldsymbol{x} = (\boldsymbol{x}_1^{\top}, \dots, \boldsymbol{x}_N^{\top})^{\top}$，$A = [A_1, \dots, A_N]$，则拉格朗日函数也可分，于是$\boldsymbol{x}$的更新自然分解为$N$个可并行求解的小问题：
+$$
+\begin{aligned}
+\boldsymbol{x}_i^{(k)} &= \argmin_{\boldsymbol{x}_i}\left\{ f_i(\boldsymbol{x}_i) + \bigl(\boldsymbol{u}^{(k-1)}\bigr)^{\top} A_i\boldsymbol{x}_i \right\}, \quad i = 1, \dots, N \\
+\boldsymbol{u}^{(k)} &= \boldsymbol{u}^{(k-1)} + t_k\left(\sum_{i=1}^{N} A_i\boldsymbol{x}_i^{(k)} - \boldsymbol{b}\right)
+\end{aligned}
+$$
++ 计算流程：将$\boldsymbol{u}$广播给各处理器，各自并行求解$\boldsymbol{x}_i$；再汇总$A_i\boldsymbol{x}_i$以更新$\boldsymbol{u}$。
++ **缺点**：对偶上升的收敛需要较强的假设（如$f$强凸）。例如当$f$为线性函数时，$\min_{\boldsymbol{x}} L(\boldsymbol{x}, \boldsymbol{u})$一般无下界，$\boldsymbol{x}$的更新甚至没有定义。
+
+## 乘子法
+为了减弱收敛条件，在拉格朗日函数中加入约束残差的二次惩罚项，得到**增广拉格朗日函数**（惩罚参数$\rho > 0$）：
+$$
+L_{\rho}(\boldsymbol{x}, \boldsymbol{u}) = f(\boldsymbol{x}) + \boldsymbol{u}^{\top}(A\boldsymbol{x} - \boldsymbol{b}) + \frac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{b}\|_{2}^{2}
+$$
+它等价于问题$\displaystyle\min_{\boldsymbol{x}} f(\boldsymbol{x}) + \frac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{b}\|_{2}^{2}\ \text{s.t.}\ A\boldsymbol{x} = \boldsymbol{b}$的普通拉格朗日函数，而该问题与原问题具有完全相同的最优解。
+
+**乘子法（Method of multipliers）** 即是对上述等价问题做对偶上升，并将步长取为$\rho$：
+$$
+\begin{aligned}
+\boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}} L_{\rho}\bigl(\boldsymbol{x}, \boldsymbol{u}^{(k-1)}\bigr) \\
+\boldsymbol{u}^{(k)} &= \boldsymbol{u}^{(k-1)} + \rho\bigl(A\boldsymbol{x}^{(k)} - \boldsymbol{b}\bigr)
+\end{aligned}
+$$
++ **步长为何取$\rho$**：设$f$可微，由$\boldsymbol{x}^{(k)}$极小化$L_{\rho}(\boldsymbol{x}, \boldsymbol{u}^{(k-1)})$的一阶最优条件可得
+    $$
+    0 = \nabla f\bigl(\boldsymbol{x}^{(k)}\bigr) + A^{\top}\Bigl(\boldsymbol{u}^{(k-1)} + \rho\bigl(A\boldsymbol{x}^{(k)} - \boldsymbol{b}\bigr)\Bigr) = \nabla f\bigl(\boldsymbol{x}^{(k)}\bigr) + A^{\top}\boldsymbol{u}^{(k)}
+    $$
+    即每步迭代后$(\boldsymbol{x}^{(k)}, \boldsymbol{u}^{(k)})$都自动满足KKT条件中的平稳性，而原可行性$A\boldsymbol{x}^{(k)} = \boldsymbol{b}$在极限下成立。
++ **与对偶上升的比较**：
+    + 优点：收敛所需条件弱得多，$f$不必强凸，也不必可微；
+    + 缺点：二次项$\dfrac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{b}\|_{2}^{2}$把各个变量块$\boldsymbol{x}_i$耦合在一起，$\boldsymbol{x}$的更新不再能分解。
+
+那么，能否同时兼具对偶分解的**可分解性**与乘子法的**弱收敛条件**？答案就是ADMM。
+
+## ADMM 算法
+考虑含两组变量、目标函数可分的凸优化问题（$f, g$为凸函数）：
+$$
+\min_{\boldsymbol{x}, \boldsymbol{z}}\ f(\boldsymbol{x}) + g(\boldsymbol{z}) \quad \text{s.t.}\quad A\boldsymbol{x} + B\boldsymbol{z} = \boldsymbol{c}
+$$
+其增广拉格朗日函数为
+$$
+L_{\rho}(\boldsymbol{x}, \boldsymbol{z}, \boldsymbol{u}) = f(\boldsymbol{x}) + g(\boldsymbol{z}) + \boldsymbol{u}^{\top}(A\boldsymbol{x} + B\boldsymbol{z} - \boldsymbol{c}) + \frac{\rho}{2}\|A\boldsymbol{x} + B\boldsymbol{z} - \boldsymbol{c}\|_{2}^{2}
+$$
+ADMM通过交替最小化$\boldsymbol{x}$和$\boldsymbol{z}$来实现解耦，其迭代步骤为：
+$$
+\begin{aligned}
+\boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}} L_{\rho}\bigl(\boldsymbol{x}, \boldsymbol{z}^{(k-1)}, \boldsymbol{u}^{(k-1)}\bigr) && \text{（固定}\boldsymbol{z}\text{，更新}\boldsymbol{x}\text{）} \\
+\boldsymbol{z}^{(k)} &= \argmin_{\boldsymbol{z}} L_{\rho}\bigl(\boldsymbol{x}^{(k)}, \boldsymbol{z}, \boldsymbol{u}^{(k-1)}\bigr) && \text{（固定}\boldsymbol{x}\text{，更新}\boldsymbol{z}\text{）} \\
+\boldsymbol{u}^{(k)} &= \boldsymbol{u}^{(k-1)} + \rho\bigl(A\boldsymbol{x}^{(k)} + B\boldsymbol{z}^{(k)} - \boldsymbol{c}\bigr) && \text{（更新乘子）}
+\end{aligned}
+$$
+与乘子法对$(\boldsymbol{x}, \boldsymbol{z})$联合最小化不同，ADMM每步只交替最小化一轮，使两个子问题分别只涉及$f$和$g$。
+
+### 缩放形式（Scaled form）
+令缩放对偶变量$\boldsymbol{w} = \boldsymbol{u}/\rho$，对增广拉格朗日函数配方可得
+$$
+L_{\rho}(\boldsymbol{x}, \boldsymbol{z}, \boldsymbol{u}) = f(\boldsymbol{x}) + g(\boldsymbol{z}) + \frac{\rho}{2}\|A\boldsymbol{x} + B\boldsymbol{z} - \boldsymbol{c} + \boldsymbol{w}\|_{2}^{2} - \frac{\rho}{2}\|\boldsymbol{w}\|_{2}^{2}
+$$
+由此，ADMM迭代可等价写成更简洁的缩放形式：
+$$
+\begin{aligned}
+\boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}}\left\{ f(\boldsymbol{x}) + \frac{\rho}{2}\bigl\|A\boldsymbol{x} + B\boldsymbol{z}^{(k-1)} - \boldsymbol{c} + \boldsymbol{w}^{(k-1)}\bigr\|_{2}^{2} \right\} \\
+\boldsymbol{z}^{(k)} &= \argmin_{\boldsymbol{z}}\left\{ g(\boldsymbol{z}) + \frac{\rho}{2}\bigl\|A\boldsymbol{x}^{(k)} + B\boldsymbol{z} - \boldsymbol{c} + \boldsymbol{w}^{(k-1)}\bigr\|_{2}^{2} \right\} \\
+\boldsymbol{w}^{(k)} &= \boldsymbol{w}^{(k-1)} + A\boldsymbol{x}^{(k)} + B\boldsymbol{z}^{(k)} - \boldsymbol{c}
+\end{aligned}
+$$
++ 两个子问题具有相同的形式：原来的函数加上一个二次项；
++ $\boldsymbol{w}^{(k)}$即为历次迭代约束残差的累加。
+
+### 收敛性与停止条件
+设$f, g$为闭凸函数，且强对偶成立、原问题与对偶问题的最优解均存在。则对任意$\rho > 0$：
++ 残差收敛：$\boldsymbol{r}^{(k)} = A\boldsymbol{x}^{(k)} + B\boldsymbol{z}^{(k)} - \boldsymbol{c} \to 0$；
++ 目标函数值收敛：$f(\boldsymbol{x}^{(k)}) + g(\boldsymbol{z}^{(k)}) \to p^{*}$，其中$p^{*}$为原问题最优值。
+
+注意这里不要求$f, g$可微或强凸，$g$可以是指示函数或范数。
++ **停止条件**：要求原残差与对偶残差都足够小，即
+    $$
+    \bigl\|\boldsymbol{r}^{(k)}\bigr\|_{2} \le \epsilon_{\text{pri}}, \qquad \bigl\|\boldsymbol{s}^{(k)}\bigr\|_{2} = \bigl\|\rho A^{\top}B\bigl(\boldsymbol{z}^{(k)} - \boldsymbol{z}^{(k-1)}\bigr)\bigr\|_{2} \le \epsilon_{\text{dual}}
+    $$
+    二者分别对应KKT条件中的原可行性与平稳性。
++ **实际表现**：通常迭代几十步即可得到中等精度的解，但要达到高精度则收敛较慢；惩罚参数$\rho$会影响收敛速度，$\rho$较大时原残差下降快，$\rho$较小时对偶残差下降快。
+
+## 子问题与典型例子
+在缩放形式下，$\boldsymbol{x}$的更新实质上是求解形如$\displaystyle\min_{\boldsymbol{x}} f(\boldsymbol{x}) + \frac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{v}\|_{2}^{2}$的子问题（其中$\boldsymbol{v}$在当前步为常数，$\boldsymbol{z}$的更新类似）。常见的三种情形都与前面学过的内容紧密对应：
++ $A = I$：**近端算子**，更新直接写为$\boldsymbol{x}^{+} = \operatorname{prox}_{f, 1/\rho}(\boldsymbol{v})$：
+    + 当$f = I_C$（凸集$C$的指示函数）时，$\boldsymbol{x}^{+} = P_C(\boldsymbol{v})$（到$C$的投影）；
+    + 当$f = \lambda\|\cdot\|_{1}$时，$\boldsymbol{x}^{+} = S_{\lambda/\rho}(\boldsymbol{v})$（软阈值算子）。
++ $f$为二次函数：设$f(\boldsymbol{x}) = \dfrac{1}{2}\boldsymbol{x}^{\top}P\boldsymbol{x} + \boldsymbol{q}^{\top}\boldsymbol{x}$，更新化为求解线性方程组
+    $$
+    (P + \rho A^{\top}A)\boldsymbol{x}^{+} = \rho A^{\top}\boldsymbol{v} - \boldsymbol{q}
+    $$
+    由于系数矩阵不随迭代变化，只需预先分解一次即可复用。
++ $f$光滑：可用梯度下降、牛顿法或L-BFGS求解子问题，并以上一步的解作为初始点（热启动）。
+
+
+## 小结
+
+| 算法 | 做法 | 特点 |
+|---|---|---|
+| 对偶上升 | 对对偶问题做梯度上升 | 可分解；收敛条件强 |
+| 乘子法 | 对增广拉格朗日函数做对偶上升 | 收敛条件弱；不可分解 |
+| ADMM | 对$\boldsymbol{x}, \boldsymbol{z}$交替最小化，再更新乘子 | 可分解；收敛条件弱 |
+
+ADMM与前面章节内容的联系：
++ **拉格朗日函数与对偶问题**：乘子的更新本质上是对偶问题上的梯度上升；
++ **KKT条件**：步长取$\rho$使平稳性条件成立，停止条件检查原可行与平稳性的残差；
++ **近端算子**：不光滑项对应的子问题化为近端算子（投影、软阈值等）；
++ **梯度下降与牛顿法**：用于求解一般光滑子问题。
+
+总体而言，ADMM实现简单，非常适合大规模、分布式以及含不光滑项的优化问题；但若需要求高精度解，其收敛速度慢于牛顿法和内点法。
+
+> 本部分同样为扩展内容，不作为考试要求。
+
+统计中的很多优化问题由几个部分组成，每个部分单独处理都很容易，合在一起却较困难：
++ 损失函数加上不光滑的惩罚项，例如Lasso：$\displaystyle\min_{\boldsymbol{\beta}} \frac{1}{2}\|\boldsymbol{y} - X\boldsymbol{\beta}\|_{2}^{2} + \lambda\|\boldsymbol{\beta}\|_{1}$；
++ 数据分布在多台机器上：$\displaystyle\min_{\boldsymbol{x}} \sum_{i=1}^{N} f_i(\boldsymbol{x})$，其中$f_i$为第$i$台机器上数据的损失。
+
+交替方向乘子法（Alternating Direction Method of Multipliers, ADMM）的核心思路是：
++ 引入新变量和等式约束，把原本耦合的各部分拆分开；
++ 交替求解各部分对应的子问题；
++ 用等式约束的拉格朗日乘子（对偶变量）协调各部分，使约束逐步成立。
+
+下面从对偶性出发，依次介绍对偶上升、乘子法与ADMM。
+
+## 对偶上升与对偶分解
+回顾等式约束凸优化问题：
+$$
+\min_{\boldsymbol{x}}\ f(\boldsymbol{x}) \quad \text{s.t.}\quad A\boldsymbol{x} = \boldsymbol{b}
+$$
++ 拉格朗日函数：$L(\boldsymbol{x}, \boldsymbol{u}) = f(\boldsymbol{x}) + \boldsymbol{u}^{\top}(A\boldsymbol{x} - \boldsymbol{b})$，其中$\boldsymbol{u}$为等式约束的乘子；
++ 对偶函数：$g(\boldsymbol{u}) = \min_{\boldsymbol{x}} L(\boldsymbol{x}, \boldsymbol{u})$（凹函数），对偶问题$\max_{\boldsymbol{u}} g(\boldsymbol{u})$为无约束优化问题；
++ 强对偶成立时，由对偶最优解$\boldsymbol{u}^{*}$可得原问题最优解：$\boldsymbol{x}^{*}$极小化$L(\boldsymbol{x}, \boldsymbol{u}^{*})$；当$f$可微时，KKT条件（充要条件）为$A\boldsymbol{x}^{*} = \boldsymbol{b}$（原可行）与$\nabla f(\boldsymbol{x}^{*}) + A^{\top}\boldsymbol{u}^{*} = 0$（平稳性）。
+
+当对偶问题没有显式解时，可以采用迭代算法求解，最直接的方法便是**对偶上升（Dual ascent）**：对对偶问题$\max_{\boldsymbol{u}} g(\boldsymbol{u})$使用梯度上升$\boldsymbol{u}^{+} = \boldsymbol{u} + t\nabla g(\boldsymbol{u})$。若记$\tilde{\boldsymbol{x}} = \argmin_{\boldsymbol{x}} L(\boldsymbol{x}, \boldsymbol{u})$，则对偶函数的梯度为$\nabla g(\boldsymbol{u}) = A\tilde{\boldsymbol{x}} - \boldsymbol{b}$。因此对偶上升的迭代步骤为：
+$$
+\begin{aligned}
+\boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}} L\bigl(\boldsymbol{x}, \boldsymbol{u}^{(k-1)}\bigr) && \text{（固定乘子，最小化拉格朗日函数）} \\
+\boldsymbol{u}^{(k)} &= \boldsymbol{u}^{(k-1)} + t_k\bigl(A\boldsymbol{x}^{(k)} - \boldsymbol{b}\bigr) && \text{（按约束的残差更新乘子）}
+\end{aligned}
+$$
++ $A\boldsymbol{x}^{(k)} - \boldsymbol{b}$称为约束的**残差**。残差为零时乘子不再变化，此时$\boldsymbol{x}^{(k)}$既可行又最小化$L(\boldsymbol{x}, \boldsymbol{u}^{(k)})$，满足KKT条件；
++ 乘子的直观作用相当于违反约束的惩罚系数：某个约束残差为正时，增大对应乘子，下一步更新$\boldsymbol{x}$时该残差就会减小。
+
+### 对偶分解（Dual decomposition）
+若目标函数可分，即$\displaystyle f(\boldsymbol{x}) = \sum_{i=1}^{N} f_i(\boldsymbol{x}_i)$，其中$\boldsymbol{x} = (\boldsymbol{x}_1^{\top}, \dots, \boldsymbol{x}_N^{\top})^{\top}$，$A = [A_1, \dots, A_N]$，则拉格朗日函数也可分，于是$\boldsymbol{x}$的更新自然分解为$N$个可并行求解的小问题：
+$$
+\begin{aligned}
+\boldsymbol{x}_i^{(k)} &= \argmin_{\boldsymbol{x}_i}\left\{ f_i(\boldsymbol{x}_i) + \bigl(\boldsymbol{u}^{(k-1)}\bigr)^{\top} A_i\boldsymbol{x}_i \right\}, \quad i = 1, \dots, N \\
+\boldsymbol{u}^{(k)} &= \boldsymbol{u}^{(k-1)} + t_k\left(\sum_{i=1}^{N} A_i\boldsymbol{x}_i^{(k)} - \boldsymbol{b}\right)
+\end{aligned}
+$$
++ 计算流程：将$\boldsymbol{u}$广播给各处理器，各自并行求解$\boldsymbol{x}_i$；再汇总$A_i\boldsymbol{x}_i$以更新$\boldsymbol{u}$。
++ **缺点**：对偶上升的收敛需要较强的假设（如$f$强凸）。例如当$f$为线性函数时，$\min_{\boldsymbol{x}} L(\boldsymbol{x}, \boldsymbol{u})$一般无下界，$\boldsymbol{x}$的更新甚至没有定义。
+
+## 乘子法
+为了减弱收敛条件，在拉格朗日函数中加入约束残差的二次惩罚项，得到**增广拉格朗日函数**（惩罚参数$\rho > 0$）：
+$$
+L_{\rho}(\boldsymbol{x}, \boldsymbol{u}) = f(\boldsymbol{x}) + \boldsymbol{u}^{\top}(A\boldsymbol{x} - \boldsymbol{b}) + \frac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{b}\|_{2}^{2}
+$$
+它等价于问题$\displaystyle\min_{\boldsymbol{x}} f(\boldsymbol{x}) + \frac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{b}\|_{2}^{2}\ \text{s.t.}\ A\boldsymbol{x} = \boldsymbol{b}$的普通拉格朗日函数，而该问题与原问题具有完全相同的最优解。
+
+**乘子法（Method of multipliers）**即是对上述等价问题做对偶上升，并将步长取为$\rho$：
+$$
+\begin{aligned}
+\boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}} L_{\rho}\bigl(\boldsymbol{x}, \boldsymbol{u}^{(k-1)}\bigr) \\
+\boldsymbol{u}^{(k)} &= \boldsymbol{u}^{(k-1)} + \rho\bigl(A\boldsymbol{x}^{(k)} - \boldsymbol{b}\bigr)
+\end{aligned}
+$$
++ **步长为何取$\rho$**：设$f$可微，由$\boldsymbol{x}^{(k)}$极小化$L_{\rho}(\boldsymbol{x}, \boldsymbol{u}^{(k-1)})$的一阶最优条件可得
+    $$
+    0 = \nabla f\bigl(\boldsymbol{x}^{(k)}\bigr) + A^{\top}\Bigl(\boldsymbol{u}^{(k-1)} + \rho\bigl(A\boldsymbol{x}^{(k)} - \boldsymbol{b}\bigr)\Bigr) = \nabla f\bigl(\boldsymbol{x}^{(k)}\bigr) + A^{\top}\boldsymbol{u}^{(k)}
+    $$
+    即每步迭代后$(\boldsymbol{x}^{(k)}, \boldsymbol{u}^{(k)})$都自动满足KKT条件中的平稳性，而原可行性$A\boldsymbol{x}^{(k)} = \boldsymbol{b}$在极限下成立。
++ **与对偶上升的比较**：
+    + 优点：收敛所需条件弱得多，$f$不必强凸，也不必可微；
+    + 缺点：二次项$\dfrac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{b}\|_{2}^{2}$把各个变量块$\boldsymbol{x}_i$耦合在一起，$\boldsymbol{x}$的更新不再能分解。
+
+那么，能否同时兼具对偶分解的**可分解性**与乘子法的**弱收敛条件**？答案就是ADMM。
+
+## ADMM 算法
+考虑含两组变量、目标函数可分的凸优化问题（$f, g$为凸函数）：
+$$
+\min_{\boldsymbol{x}, \boldsymbol{z}}\ f(\boldsymbol{x}) + g(\boldsymbol{z}) \quad \text{s.t.}\quad A\boldsymbol{x} + B\boldsymbol{z} = \boldsymbol{c}
+$$
+其增广拉格朗日函数为
+$$
+L_{\rho}(\boldsymbol{x}, \boldsymbol{z}, \boldsymbol{u}) = f(\boldsymbol{x}) + g(\boldsymbol{z}) + \boldsymbol{u}^{\top}(A\boldsymbol{x} + B\boldsymbol{z} - \boldsymbol{c}) + \frac{\rho}{2}\|A\boldsymbol{x} + B\boldsymbol{z} - \boldsymbol{c}\|_{2}^{2}
+$$
+ADMM通过交替最小化$\boldsymbol{x}$和$\boldsymbol{z}$来实现解耦，其迭代步骤为：
+$$
+\begin{aligned}
+\boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}} L_{\rho}\bigl(\boldsymbol{x}, \boldsymbol{z}^{(k-1)}, \boldsymbol{u}^{(k-1)}\bigr) && \text{（固定}\boldsymbol{z}\text{，更新}\boldsymbol{x}\text{）} \\
+\boldsymbol{z}^{(k)} &= \argmin_{\boldsymbol{z}} L_{\rho}\bigl(\boldsymbol{x}^{(k)}, \boldsymbol{z}, \boldsymbol{u}^{(k-1)}\bigr) && \text{（固定}\boldsymbol{x}\text{，更新}\boldsymbol{z}\text{）} \\
+\boldsymbol{u}^{(k)} &= \boldsymbol{u}^{(k-1)} + \rho\bigl(A\boldsymbol{x}^{(k)} + B\boldsymbol{z}^{(k)} - \boldsymbol{c}\bigr) && \text{（更新乘子）}
+\end{aligned}
+$$
+与乘子法对$(\boldsymbol{x}, \boldsymbol{z})$联合最小化不同，ADMM每步只交替最小化一轮，使两个子问题分别只涉及$f$和$g$。
+
+### 缩放形式（Scaled form）
+令缩放对偶变量$\boldsymbol{w} = \boldsymbol{u}/\rho$，对增广拉格朗日函数配方可得
+$$
+L_{\rho}(\boldsymbol{x}, \boldsymbol{z}, \boldsymbol{u}) = f(\boldsymbol{x}) + g(\boldsymbol{z}) + \frac{\rho}{2}\|A\boldsymbol{x} + B\boldsymbol{z} - \boldsymbol{c} + \boldsymbol{w}\|_{2}^{2} - \frac{\rho}{2}\|\boldsymbol{w}\|_{2}^{2}
+$$
+由此，ADMM迭代可等价写成更简洁的缩放形式：
+$$
+\begin{aligned}
+\boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}}\left\{ f(\boldsymbol{x}) + \frac{\rho}{2}\bigl\|A\boldsymbol{x} + B\boldsymbol{z}^{(k-1)} - \boldsymbol{c} + \boldsymbol{w}^{(k-1)}\bigr\|_{2}^{2} \right\} \\
+\boldsymbol{z}^{(k)} &= \argmin_{\boldsymbol{z}}\left\{ g(\boldsymbol{z}) + \frac{\rho}{2}\bigl\|A\boldsymbol{x}^{(k)} + B\boldsymbol{z} - \boldsymbol{c} + \boldsymbol{w}^{(k-1)}\bigr\|_{2}^{2} \right\} \\
+\boldsymbol{w}^{(k)} &= \boldsymbol{w}^{(k-1)} + A\boldsymbol{x}^{(k)} + B\boldsymbol{z}^{(k)} - \boldsymbol{c}
+\end{aligned}
+$$
++ 两个子问题具有相同的形式：原来的函数加上一个二次项；
++ $\boldsymbol{w}^{(k)}$即为历次迭代约束残差的累加。
+
+### 收敛性与停止条件
+设$f, g$为闭凸函数，且强对偶成立、原问题与对偶问题的最优解均存在。则对任意$\rho > 0$：
++ 残差收敛：$\boldsymbol{r}^{(k)} = A\boldsymbol{x}^{(k)} + B\boldsymbol{z}^{(k)} - \boldsymbol{c} \to 0$；
++ 目标函数值收敛：$f(\boldsymbol{x}^{(k)}) + g(\boldsymbol{z}^{(k)}) \to p^{*}$，其中$p^{*}$为原问题最优值。
+
+注意这里不要求$f, g$可微或强凸，$g$可以是指示函数或范数。
++ **停止条件**：要求原残差与对偶残差都足够小，即
+    $$
+    \bigl\|\boldsymbol{r}^{(k)}\bigr\|_{2} \le \epsilon_{\text{pri}}, \qquad \bigl\|\boldsymbol{s}^{(k)}\bigr\|_{2} = \bigl\|\rho A^{\top}B\bigl(\boldsymbol{z}^{(k)} - \boldsymbol{z}^{(k-1)}\bigr)\bigr\|_{2} \le \epsilon_{\text{dual}}
+    $$
+    二者分别对应KKT条件中的原可行性与平稳性。
++ **实际表现**：通常迭代几十步即可得到中等精度的解，但要达到高精度则收敛较慢；惩罚参数$\rho$会影响收敛速度，$\rho$较大时原残差下降快，$\rho$较小时对偶残差下降快。
+
+## 子问题转换
+在缩放形式下，$\boldsymbol{x}$的更新实质上是求解形如$\displaystyle\min_{\boldsymbol{x}} f(\boldsymbol{x}) + \frac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{v}\|_{2}^{2}$的子问题（其中$\boldsymbol{v}$在当前步为常数，$\boldsymbol{z}$的更新类似）。常见的三种情形都与前面学过的内容紧密对应：
++ $A = I$：**近端算子**，更新直接写为$\boldsymbol{x}^{+} = \operatorname{prox}_{f, 1/\rho}(\boldsymbol{v})$：
+    + 当$f = I_C$（凸集$C$的指示函数）时，$\boldsymbol{x}^{+} = P_C(\boldsymbol{v})$（到$C$的投影）；
+    + 当$f = \lambda\|\cdot\|_{1}$时，$\boldsymbol{x}^{+} = S_{\lambda/\rho}(\boldsymbol{v})$（软阈值算子）。
++ $f$为二次函数：设$f(\boldsymbol{x}) = \dfrac{1}{2}\boldsymbol{x}^{\top}P\boldsymbol{x} + \boldsymbol{q}^{\top}\boldsymbol{x}$，更新化为求解线性方程组
+    $$
+    (P + \rho A^{\top}A)\boldsymbol{x}^{+} = \rho A^{\top}\boldsymbol{v} - \boldsymbol{q}
+    $$
+    由于系数矩阵不随迭代变化，只需预先分解一次即可复用。
++ $f$光滑：可用梯度下降、牛顿法或L-BFGS求解子问题，并以上一步的解作为初始点（热启动）。
+
+## 小结
+
+| 算法 | 做法 | 特点 |
+|---|---|---|
+| 对偶上升 | 对对偶问题做梯度上升 | 可分解；收敛条件强 |
+| 乘子法 | 对增广拉格朗日函数做对偶上升 | 收敛条件弱；不可分解 |
+| ADMM | 对$\boldsymbol{x}, \boldsymbol{z}$交替最小化，再更新乘子 | 可分解；收敛条件弱 |
+
+ADMM与前面章节内容的联系：
++ **拉格朗日函数与对偶问题**：乘子的更新本质上是对偶问题上的梯度上升；
++ **KKT条件**：步长取$\rho$使平稳性条件成立，停止条件检查原可行与平稳性的残差；
++ **近端算子**：不光滑项对应的子问题化为近端算子（投影、软阈值等）；
++ **梯度下降与牛顿法**：用于求解一般光滑子问题。
+
+总体而言，ADMM实现简单，非常适合大规模、分布式以及含不光滑项的优化问题；但若需要求高精度解，其收敛速度慢于牛顿法和内点法。

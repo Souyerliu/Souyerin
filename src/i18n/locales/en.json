@@ -168,7 +168,20 @@
   },
   "search": {
     "devModeSkipped": "Development mode is active, so Pagefind loading has been skipped.",
-    "buildHint": "Please run a production build (with index generation) before previewing on-site search."
+    "buildHint": "Please run a production build (with index generation) before previewing on-site search.",
+    "placeholder": "Search post titles or content...",
+    "clear": "Clear search query",
+    "searching": "Searching...",
+    "idleHint": "Type keywords to search. Exact matches are prioritized automatically.",
+    "loadFailed": "Failed to load search index. Please run a production build and try again.",
+    "resultSummary": "Found {{count}} results for \"{{query}}\"",
+    "noResults": "No results found for \"{{query}}\"",
+    "badgeTitleMatch": "Title Match",
+    "badgeExactMatch": "Exact Match",
+    "loadMore": "Load more results ({{remaining}} remaining)",
+    "hintNavigate": "Navigate",
+    "hintOpen": "Open",
+    "hintClose": "Close"
   },
   "encrypted": {
     "title": "Encrypted Post",

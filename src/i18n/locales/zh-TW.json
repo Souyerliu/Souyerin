@@ -168,7 +168,20 @@
   },
   "search": {
     "devModeSkipped": "目前為開發模式，已跳過 Pagefind 載入。",
-    "buildHint": "請先執行建置（含索引生成）後，再預覽站內搜尋效果。"
+    "buildHint": "請先執行建置（含索引生成）後，再預覽站內搜尋效果。",
+    "placeholder": "搜尋文章標題或內文關鍵字...",
+    "clear": "清空搜尋詞",
+    "searching": "正在搜尋...",
+    "idleHint": "輸入關鍵字開始搜尋，完全符合的結果會自動優先顯示。",
+    "loadFailed": "搜尋索引載入失敗，請確認已完成站點建置後重試。",
+    "resultSummary": "找到 {{count}} 筆與「{{query}}」相關的結果",
+    "noResults": "找不到與「{{query}}」相關的內容",
+    "badgeTitleMatch": "標題符合",
+    "badgeExactMatch": "完全符合",
+    "loadMore": "載入更多結果（剩餘 {{remaining}} 筆）",
+    "hintNavigate": "切換",
+    "hintOpen": "開啟",
+    "hintClose": "關閉"
   },
   "encrypted": {
     "title": "文章已加密",

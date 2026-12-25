@@ -168,7 +168,20 @@
   },
   "search": {
     "devModeSkipped": "現在は開発モードのため、Pagefind の読み込みをスキップしました。",
-    "buildHint": "サイト内検索を確認するには、まず本番ビルド（インデックス生成を含む）を実行してください。"
+    "buildHint": "サイト内検索を確認するには、まず本番ビルド（インデックス生成を含む）を実行してください。",
+    "placeholder": "記事のタイトルや本文を検索...",
+    "clear": "検索語をクリア",
+    "searching": "検索中...",
+    "idleHint": "キーワードを入力して検索します。完全一致の結果が優先表示されます。",
+    "loadFailed": "検索インデックスの読み込みに失敗しました。ビルド後に再試行してください。",
+    "resultSummary": "「{{query}}」の検索結果：{{count}} 件",
+    "noResults": "「{{query}}」に一致する結果はありません",
+    "badgeTitleMatch": "タイトル一致",
+    "badgeExactMatch": "完全一致",
+    "loadMore": "さらに読み込む（残り {{remaining}} 件）",
+    "hintNavigate": "移動",
+    "hintOpen": "開く",
+    "hintClose": "閉じる"
   },
   "encrypted": {
     "title": "暗号化された記事",

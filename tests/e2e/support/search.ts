@@ -16,11 +16,11 @@ export async function openSearchDialog(page: Page) {
     return searchDialog;
   }
 
-  // SearchPage 使用 client:idle 水合：等待其完成注册 pagefind-input，
+  // SearchPage 使用 client:idle 水合：等待其挂载完成标记 data-search-ready，
   // 确保键盘/点击监听器已挂载。
   await page
     .waitForFunction(
-      () => typeof customElements !== "undefined" && Boolean(customElements.get("pagefind-input")),
+      () => Boolean(document.querySelector('[data-search-ready="true"]')),
       undefined,
       { timeout: 5000 },
     )

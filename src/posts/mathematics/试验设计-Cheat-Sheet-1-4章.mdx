@@ -28,12 +28,12 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
 + 研究目标：测试样品在不同工艺下淬火后的平均硬度，再作比较
 + 需要解决的问题：
     + 是否有其他影响硬度的因子？【考虑控制变量】
-    + 样品数量应该达到是多少？对样品的淬火方案应该如何分配？
+    + 样品数量应该达到多少？对样品的淬火方案应该如何分配？
     + 按什么次序收集数据？如何进行数据分析？
     + 两种工艺得到的平均观测硬度差别应达到多大才能认定为有显著差异？
 ## 试验设计的策略
 + 目标：得到因果关系（从观察与试验中得到）
-+ 构建经验模型（与机理模型不同，后者是先有结论再用实验验证）
++ 构建经验模型（与机理模型不同，后者是先有结论再用试验验证）
     + 经验模型的一般形式如图：![model](./试验设计-Cheat-Sheet/model.png)
         其中输出可以为一个或多个可观测的响应变量，同时应当尽量减小不可控因子的影响
     + 经验模型的研究目的：
@@ -50,16 +50,16 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
     对每个因子选择初始值，每次只改变一个因子，保持其他因子不变  
     + 优点：解释更直观（完全遵循控制变量）  
     + 缺点：没有考虑因子间的交互作用（对结果的共同影响）
-3. 析因实验法  
-    改变多个因子，考虑所有可能的因子取值组合（共$2^n$次试验）  
-    优点：可以充分高效地利用数据（同时研究单因子效应和交互作用）【可考虑与假设检验结合】  
-    缺点：试验次数较多，成本较高
-4. 分式析因实验法  
+3. 析因试验法  
+    改变多个因子，考虑所有可能的因子取值组合（例如$n$个二水平因子共$2^n$次试验）  
+    + 优点：可以充分高效地利用数据（同时研究单因子效应和交互作用）【可考虑与假设检验结合】  
+    + 缺点：试验次数较多，成本较高
+4. 分式析因试验法  
     只对所有可能组合的一个子集作试验（尽量选择因子取值有明显差别的组合）【可节约成本】
 ### 实际应用
-1. 因子筛选（screening）实验（也称为因子表征实验）
-    + 实验目的：估计因子效应的大小与方向，以及因子间是否存在交互作用
-    + 一般会采用分式析因实验法
+1. 因子筛选（screening）试验（也称为因子表征试验）
+    + 试验目的：估计因子效应的大小与方向，以及因子间是否存在交互作用
+    + 一般会采用分式析因试验法
 
 2. 过程最优化  
     + 主要目的：确定能够使结果达到最优的因子的范围
@@ -69,13 +69,13 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
 ### 基本原理
 1. 随机化  
     是统计分析方法的基石，具体表现为：
-    + 实验材料的分配和实验中各次实验进行的顺序都是随机确定的；
+    + 试验材料的分配和试验中各次试验进行的顺序都是随机确定的；
     + 统计方法要求观测值（或误差）是独立分布的随机变量，随机化通常能使这一假定有效；
     
-    把实验进行适当的随机化还有助于“平均掉”可能出现的外来因子的效应。
+    把试验进行适当的随机化还有助于“平均掉”可能出现的外来因子的效应。
 2. 重复（试验）  
-    即对每个因子水平组合进行独立重复实验，由此可以得到试验误差的估计，并使均值估计更准确（减小方差）。  
-    + 重复试验与重复测量之间的差别：重复实验既反映实验间的变异又反映实验内的变异，重复测量则只反映一次实验内的变异。
+    即对每个因子水平组合进行独立重复试验，由此可以得到试验误差的估计，并使均值估计更准确（减小方差）。  
+    + 重复试验与重复测量之间的差别：重复试验既反映试验间的变异又反映试验内的变异，重复测量则只反映一次试验内的变异。
 3. 区组化   
     用于减少或消除干扰因子带来的影响，并提高试验精度。【这里的干扰因子是指可能影响响应变量的值，但研究不直接感兴趣的因子】
 ### 试验设计的准则
@@ -89,13 +89,13 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
 3. 选择因子、水平与范围  
     首先我们对可能有影响的因子进行分类：
     + 潜在设计因子
-        + 设计因子：在实验中被选择用来研究的因子
-        + 保持恒定因子：可能对响应有一些影响的变量，但就实验目的而言，实验者对这些因子并不感兴趣，它们在实验中保持在一个特定的水平
+        + 设计因子：在试验中被选择用来研究的因子
+        + 保持恒定因子：可能对响应有一些影响的变量，但就试验目的而言，试验者对这些因子并不感兴趣，它们在试验中保持在一个特定的水平
         + 允许变化因子：不对其控制，任其自然变化，可通过随机化来抵消或降低其影响
 
         通常假定保持恒定的因子和允许变化的因子的效应都相对较小。
     + 干扰因子     
-        + 可控因子：其水平可被实验者设置，可以用区组来处理
+        + 可控因子：其水平可被试验者设置，可以用区组来处理
         + 不可控因子：可以测量，且可采用协方差分析来补偿其效应
         + 噪声因子：在过程中自然变化且不可控制，但可以用随机化进行处理
 
@@ -105,41 +105,41 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
 5. 实施试验
 6. 统计分析数据
 7. 结论与建议  
-    如果对实验数据不满意，可以进行后续实验。随着试验计划的推进，我们常常剔除一些输入变量、加入另一些变量、改变某些因子的探索区域，或者增加新的响应变量等。
+    如果对试验数据不满意，可以进行后续试验。随着试验计划的推进，我们常常剔除一些输入变量、加入另一些变量、改变某些因子的探索区域，或者增加新的响应变量等。
 ### 试验设计简史
 + 1920s（农业时期）：Fisher提出试验设计基本原理，在试验结果分析中引入统计方法；
-+ 1930s（工业时期）：以Box为代表人物，将试验设计融入工业试验中；
++ 1950s（工业时期）：以Box为代表人物，将试验设计融入工业试验中；
 + 1970s（第三时期）：以田口玄一为代表人物，引入多种概念，完善了试验设计理论；
 + 1980s至今（后田口时期）：对田口方法的质疑与改进。
 # 简单比较试验
 > 本章大部分概念已经在[数理统计Cheat Sheet](https://souyerin.netlify.app/posts/mathematics/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1-cheat-sheet/#假设检验)中有所涉及，故这里仅作简单提及，具体细节作略。
 
-简单比较试验只要用于比较两种处理（或某一因子的两个水平）对结果的影响。
+简单比较试验主要用于比较两种处理（或某一因子的两个水平）对结果的影响。
 ## 样本分布的表示方法
 + （一维）点图：只适用小样本数据（主要用于观察总体中心与分散程度）
 + 直方图：适用中等数量样本数据（更直观地展示数据分布形状）
-+ 箱线图：使用大样本数据（一般用五数概括表示，有时也会标注离群值）
++ 箱线图：适用大样本数据（一般用五数概括表示，有时也会标注离群值）
 ## 完全随机化设计
-对于简单比较试验，一种直接的处理是实验单位随机分配到处理组，并假定单位间相互独立，这也被称为完全随机化试验设计。设第一个因子水平的观测值为$y_{11},\cdots,y_{1n_1}$，第二个因子水平的观测值为$y_{21},\cdots,y_{2n_2}$。
+对于简单比较试验，一种直接的处理是试验单位随机分配到处理组，并假定单位间相互独立，这也被称为完全随机化试验设计。设第一个因子水平的观测值为$y_{11},\cdots,y_{1n_1}$，第二个因子水平的观测值为$y_{21},\cdots,y_{2n_2}$。
 + 数学模型：$y_{ij}=\mu_i+\epsilon_{ij},\quad i=1,2,\quad j=1,2,\cdots,n_i$
-    + 其中$y_{ij}$表示第$i$个因子水平的第$j$次观测，$\mu_i$表示第$i$个因子水平的响应值，$\epsilon_{ij}$表示随机误差（服从$N(0,\sigma_i^2)$）【因此$y_{ij}\sim N(\mu_i,\sigma_i^2)$】
+    + 其中$y_{ij}$表示第$i$个因子水平的第$j$次观测，$\mu_i$表示第$i$个因子水平的总体均值，$\epsilon_{ij}$表示随机误差（服从$N(0,\sigma_i^2)$）【因此$y_{ij}\sim N(\mu_i,\sigma_i^2)$】
     + 可用正态概率图（或正态性检验）对样本正态性进行检验【见数理统计】
 + 假设检验：$H_0\colon \mu_1=\mu_2\quad\text{vs}\quad H_1\colon \mu_1\neq\mu_2$
-    + 方差相同时：检验统计量$t_0=\dfrac{\overline{y}_1-\overline{y}_2}{s_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}\sim t(n_1+n_2-2)$，其中$s_p^2=\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}$
-    + 方差不同时：检验统计量$t_0=\dfrac{\overline{y}_1-\overline{y}_2}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}\stackrel{\cdot}{\sim} t(v)$，其中$v=\dfrac{\left( \frac{s_1^2}{n_1} + \frac{s_2^2}{n_2} \right)^2}{\frac{(s_1^2/n_1)^2}{n_1 - 1} + \frac{(s_2^2/n_2)^2}{n_2 - 1}}$。
+    + 方差相同时：检验统计量$t_0=\dfrac{\overline{y}_1-\overline{y}_2}{S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}\sim t(n_1+n_2-2)$，其中$S_p^2=\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$
+    + 方差不同时：检验统计量$t_0=\dfrac{\overline{y}_1-\overline{y}_2}{\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}}\stackrel{\cdot}{\sim} t(v)$，其中$v=\dfrac{\left( \frac{S_1^2}{n_1} + \frac{S_2^2}{n_2} \right)^2}{\frac{(S_1^2/n_1)^2}{n_1 - 1} + \frac{(S_2^2/n_2)^2}{n_2 - 1}}$。
     > 当然，方差已知时若认为总体服从正态分布/样本量足够大，那么也可用两样本z检验，此处作略。
-+ 样本量的确定：假设两组实验样本量均为$n$，那么$n$可由下述三种方法确定：
++ 样本量的确定：假设两组试验样本量均为$n$，那么$n$可由下述三种方法确定：
     1. 计算统计量在指定置信度水平下的置信区间（随$n$的变化），一般在拐点附近确定样本量；
-    2. 操作特性曲线（也称OC曲线）：即第二类错误$\beta$关于样本统计量$\theta$的变化曲线。一般在给定$\theta$条件下，$\beta$会随着$n$增大而减小。
+    2. 操作特性曲线（也称OC曲线）：即第二类错误$\beta$关于总体参数$\theta$的变化曲线。一般在给定$\theta$条件下，$\beta$会随着$n$增大而减小。
     3. 功效曲线：即$1-\beta$关于$\theta$的变化曲线。【在统计软件中更常用，属于功效分析】
 ## 配对比较设计
-完全随机化设计存在的问题：将所有的差异都归为随机误差，而未考虑样本间的固有差异（如批次差异，实验个体差异等），从而会导致需要更大的样本量才能达到较好的功效。
-+ 为解决这一问题，一种方案是按某个与响应变量相关的变量，将实验单元配成相似的对，然后在每对内部随机分配两种处理。这便是配对比较设计。
+完全随机化设计存在的问题：将所有的差异都归为随机误差，而未考虑样本间的固有差异（如批次差异，试验个体差异等），从而会导致需要更大的样本量才能达到较好的功效。
++ 为解决这一问题，一种方案是按某个与响应变量相关的变量，将试验单元配成相似的对，然后在每对内部随机分配两种处理。这便是配对比较设计。
 + 数学模型：$y_{ij}=\mu_i+\beta_j+\epsilon_{ij},\quad i=1,2,\quad j=1,2,\cdots,n$
     + 与上面的随机化设计模型唯一区别在于增加了第$j$个样本对结果的影响因子$\beta_j$。
-+ 记$d=\mu_1-\mu_2$，则假设为：$H_0\colon d=0\quad\text{vs}\quad d\neq 0$
++ 记$d=\mu_1-\mu_2$，则假设为：$H_0\colon d=0\quad\text{vs}\quad H_1\colon d\neq 0$
     + 可使用配对t检验（具体略）
-+ 实际上，配对比较设计是随机区组设计（RBD）的一种特例。这里的区组表示一组相对齐同的一组样本。
++ 实际上，配对比较设计是随机区组设计（RBD）的一种特例。这里的区组表示一组相对齐同的样本。
     + 随机区组设计在完全随机化设计的基础上增加了限制：只能在区组内进行随机化。我们将在后面对此详细讨论。
 + 另一方面，与完全随机化设计相比，配对比较设计在消除区组间的变异影响的同时也减小了模型的自由度。【因此区组化可以视作一种降噪设计技术】     
     + 关于是否要使用区组化设计，还是需要对区组内变异与区组间的变异进行比较。【关于区组化设计的更多内容下面会具体展开】
@@ -187,77 +187,77 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
     H_1\colon &\tau_i\neq 0,\ \exists i\in\{1,\cdots,a\}
     \end{aligned}
     $$
-+ 对这个假设进行检验的方法即为方差分析。首先，我们需要考虑将总变异进行分解。这里的总变异即为总矫正平方和：
++ 对这个假设进行检验的方法即为方差分析。首先，我们需要考虑将总变异进行分解。这里的总变异即为总校正平方和：
     $$
-    SS_T=\sum_{i=1}^a\sum_{j=1}^n(y_{ij}-\overline{y}_{..})^2
+    SS_{\mathrm{T}}=\sum_{i=1}^a\sum_{j=1}^n(y_{ij}-\overline{y}_{..})^2
     $$
-    实际上，$\dfrac{SS_T}{N-1}$即为样本方差。对$SS_T$进行分解：
+    实际上，$\dfrac{SS_{\mathrm{T}}}{N-1}$即为样本方差。对$SS_{\mathrm{T}}$进行分解：
     $$
     \begin{aligned}
-    SS_T=\sum_{i=1}^{a}\sum_{j=1}^{n} (y_{ij}-\overline{y}_{..})^{2} &= \sum_{i=1}^{a}\sum_{j=1}^{n} [(\overline{y}_{i.}-\overline{y}_{..})+(y_{ij}-\overline{y}_{i.})]^{2}\\
-    &=\underbrace{n\sum_{i=1}^{a} (\overline{y}_{i.}-\overline{y}_{..})^{2}}_{SS_{Trt}}+\underbrace{\sum_{i=1}^{a}\sum_{j=1}^{n} (y_{ij}-\overline{y}_{i.})^{2}}_{SS_E}\\
+    SS_{\mathrm{T}}=\sum_{i=1}^{a}\sum_{j=1}^{n} (y_{ij}-\overline{y}_{..})^{2} &= \sum_{i=1}^{a}\sum_{j=1}^{n} [(\overline{y}_{i.}-\overline{y}_{..})+(y_{ij}-\overline{y}_{i.})]^{2}\\
+    &=\underbrace{n\sum_{i=1}^{a} (\overline{y}_{i.}-\overline{y}_{..})^{2}}_{SS_{\mathrm{Trt}}}+\underbrace{\sum_{i=1}^{a}\sum_{j=1}^{n} (y_{ij}-\overline{y}_{i.})^{2}}_{SS_{\mathrm{E}}}\\
     \end{aligned}
     $$
-    这样将$SS_T$分解为处理平方和（$SS_{Trt}$）和误差平方和（$SS_E$）。
-    + $SS_T$的自由度为$N-1$，处理平方和的自由度为$a-1$，误差平方和的自由度则为$a(n-1)=N-a$。
+    这样将$SS_{\mathrm{T}}$分解为处理平方和（$SS_{\mathrm{Trt}}$）和误差平方和（$SS_{\mathrm{E}}$）。
+    + $SS_{\mathrm{T}}$的自由度为$N-1$，处理平方和的自由度为$a-1$，误差平方和的自由度则为$a(n-1)=N-a$。
     + 实际上，由于$\displaystyle\frac{1}{n-1}\sum_{j=1}^{n} (y_{ij}-\overline{y}_{i.})^{2},\ i=1,2,\cdots,a$就是第$i$个处理的观测值方差（记作$S_i^2$），因此
         $$
-        \frac{SS_{E}}{N-a}=\frac{(n-1)S_{1}^{2}+(n-1)S_{2}^{2}+\cdots+(n-1)S_{a}^{2}}{(n-1)+(n-1)+\cdots+(n-1)}
+        \frac{SS_{\mathrm{E}}}{N-a}=\frac{(n-1)S_{1}^{2}+(n-1)S_{2}^{2}+\cdots+(n-1)S_{a}^{2}}{(n-1)+(n-1)+\cdots+(n-1)}
         $$
         即为$a$个处理各自内部方差$\sigma^2$的合并估计。
     + 另一方面，如果$H_0$成立（处理均值间没有差异），那么
         $$
-        \frac{SS_{Trt}}{a-1} = \frac{n\sum_{i=1}^{a} (\overline{y}_{i.}-\overline{y}_{..})^{2}}{a-1}
+        \frac{SS_{\mathrm{Trt}}}{a-1} = \frac{n\sum_{i=1}^{a} (\overline{y}_{i.}-\overline{y}_{..})^{2}}{a-1}
         $$
         也是$\sigma^2$的一个无偏估计。【因为$\overline{y}_{1.},\cdots,\overline{y}_{a.}$可看作方差为$\dfrac{\sigma^2}{n}$的样本】
-    + 我们记$\dfrac{SS_{E}}{N-a}\triangleq MS_E,\ \dfrac{SS_{Trt}}{a-1}\triangleq MS_{Trt}$，那么有
+    + 我们记$\dfrac{SS_{\mathrm{E}}}{N-a}\triangleq MS_{\mathrm{E}},\ \dfrac{SS_{\mathrm{Trt}}}{a-1}\triangleq MS_{\mathrm{Trt}}$，那么有
         $$
-        \mathbb{E}(MS_{E})=\sigma^2,\quad\mathbb{E}(MS_{Trt}) = \sigma^{2}+\frac{n\sum_{i=1}^{a}\tau_{i}^{2}}{a-1}
+        \mathbb{E}(MS_{\mathrm{E}})=\sigma^2,\quad\mathbb{E}(MS_{\mathrm{Trt}}) = \sigma^{2}+\frac{n\sum_{i=1}^{a}\tau_{i}^{2}}{a-1}
         $$
-        这样我们就能通过比较$\mathbb{E}(MS_{E})$与$\mathbb{E}(MS_{Trt})$对假设进行检验。
+        这样我们就能通过比较$\mathbb{E}(MS_{\mathrm{E}})$与$\mathbb{E}(MS_{\mathrm{Trt}})$对假设进行检验。
 + 可以证明：
     $$
-    \frac{SS_T}{\sigma^2}\stackrel{H_0}{\sim}\chi^2(N-1),\quad \frac{SS_E}{\sigma^2}\sim\chi^2(N-a)
+    \frac{SS_{\mathrm{T}}}{\sigma^2}\stackrel{H_0}{\sim}\chi^2(N-1),\quad \frac{SS_{\mathrm{E}}}{\sigma^2}\sim\chi^2(N-a)
     $$
-    而当$H_0$成立时，$\dfrac{SS_{Trt}}{\sigma^2}\sim\chi^2(a-1)$。又由Cochran定理（略）可以证明$\dfrac{SS_{Trt}}{\sigma^2}$与$\dfrac{SS_{E}}{\sigma^2}$相互独立，于是我们就能得到F统计量
+    而当$H_0$成立时，$\dfrac{SS_{\mathrm{Trt}}}{\sigma^2}\sim\chi^2(a-1)$。又由Cochran定理（略）可以证明$\dfrac{SS_{\mathrm{Trt}}}{\sigma^2}$与$\dfrac{SS_{\mathrm{E}}}{\sigma^2}$相互独立，于是我们就能得到F统计量
     $$
-    F_0=\frac{SS_{Trt}/(a-1)}{SS_{E}/(N-a)}=\frac{MS_{Trt}}{MS_{E}}\sim F(a-1,N-a)
+    F_0=\frac{SS_{\mathrm{Trt}}/(a-1)}{SS_{\mathrm{E}}/(N-a)}=\frac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}\sim F(a-1,N-a)
     $$
-    又因为$MS_{Trt}$在备择假设中期望大于$MS_{E}$，故使用右尾检验：若$F_0>F_\alpha(a-1,N-a)$（上$\alpha$百分位数），那么就拒绝原假设。【也可用$p$值检验】
+    又因为$MS_{\mathrm{Trt}}$在备择假设中期望大于$MS_{\mathrm{E}}$，故使用右尾检验：若$F_0>F_\alpha(a-1,N-a)$（上$\alpha$百分位数），那么就拒绝原假设。【也可用$p$值检验】
 + 上述的平方和可以进行如下简化计算：
     $$
     \begin{aligned}
-    SS_{T} &= \sum_{i=1}^{a}\sum_{j=1}^{n} y_{ij}^{2}-\frac{y_{..}^{2}}{N}\\
-    SS_{Trt} &= \frac{1}{n}\sum_{i=1}^{a} y_{i.}^{2}-\frac{y_{..}^{2}}{N},\quad SS_E=SS_T-SS_{Trt}
+    SS_{\mathrm{T}} &= \sum_{i=1}^{a}\sum_{j=1}^{n} y_{ij}^{2}-\frac{y_{..}^{2}}{N}\\
+    SS_{\mathrm{Trt}} &= \frac{1}{n}\sum_{i=1}^{a} y_{i.}^{2}-\frac{y_{..}^{2}}{N},\quad SS_{\mathrm{E}}=SS_{\mathrm{T}}-SS_{\mathrm{Trt}}
     \end{aligned}
     $$
     最终得到单因子固定效应ANOVA分析表：
     
     | 变异来源     | 平方和    | 自由度   | 均方     | $F_{0}$        |
     | -------- | --------- | --------------- | ---------- | -------------- |
-    | 处理之间     | $\displaystyle SS_{Trt} = n\sum_{i=1}^{a}(\overline{y}_{i.}-\overline{y}_{..})^{2}$ | $a-1$ | $MS_{Trt}$ | $F_{0} = \dfrac{MS_{Trt}}{MS_{E}}$ |
-    | 误差（处理内部） | $SS_{E} = SS_{T}-SS_{Trt}$                                            | $N-a$      | $MS_{E}$         |        |
-    | 总计       | $\displaystyle SS_{T} = \sum_{i=1}^{a}\sum_{j=1}^{n}(y_{ij}-\overline{y}_{..})^{2}$       | $N-1$     |          |        |
+    | 处理之间     | $\displaystyle SS_{\mathrm{Trt}} = n\sum_{i=1}^{a}(\overline{y}_{i.}-\overline{y}_{..})^{2}$ | $a-1$ | $MS_{\mathrm{Trt}}$ | $F_{0} = \dfrac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}$ |
+    | 误差（处理内部） | $SS_{\mathrm{E}} = SS_{\mathrm{T}}-SS_{\mathrm{Trt}}$                                            | $N-a$      | $MS_{\mathrm{E}}$         |        |
+    | 总计       | $\displaystyle SS_{\mathrm{T}} = \sum_{i=1}^{a}\sum_{j=1}^{n}(y_{ij}-\overline{y}_{..})^{2}$       | $N-1$     |          |        |
 ## 单因子固定效应模型参数估计
 + 总均值和处理效应的合理估计由下式给出：
     $$
-    \hat{\mu} = \overline{y}_{..},\quad \hat{\tau}_{i} = \overline{y}_{i.}-\overline{y}_{..}, \ i = 1, 2, \ldots, a
+    \hat{\mu} = \overline{y}_{..},\quad \hat{\tau}_{i} = \overline{y}_{i.}-\overline{y}_{..}, \ i = 1, 2, \cdots, a
     $$
     当然，也可以对均值模型中的$\mu_i$进行点估计：$\hat{\mu}_{i} = \hat{\mu}+\hat{\tau}_{i} = \overline{y}_{i.}$。
-+ 假定$\epsilon_{ij}$服从正态分布，那么若$\sigma^2$已知，可以用正态分布刻画置信区间。若用$MS_E$估计$\sigma^2$，那么可以用t分布刻画置信区间：
++ 假定$\epsilon_{ij}$服从正态分布，那么若$\sigma^2$已知，可以用正态分布刻画置信区间。若用$MS_{\mathrm{E}}$估计$\sigma^2$，那么可以用t分布刻画置信区间：
     $$
     \begin{aligned}
-    \mu_i&: \left[\overline{y}_{i.}-t_{\alpha/2}(N-a)\sqrt{\frac{MS_{E}}{n}},\ \overline{y}_{i.}+t_{\alpha/2}(N-a)\sqrt{\frac{MS_{E}}{n}}\right]\\
-    \mu_i-\mu_j&:\left[\overline{y}_{i.}-\overline{y}_{j.}-t_{\alpha/2}(N-a)\sqrt{\frac{2MS_{E}}{n}},\ \overline{y}_{i.}-\overline{y}_{j.}+t_{\alpha/2}(N-a)\sqrt{\frac{2MS_{E}}{n}}\right]
+    \mu_i&: \left[\overline{y}_{i.}-t_{\alpha/2}(N-a)\sqrt{\frac{MS_{\mathrm{E}}}{n}},\ \overline{y}_{i.}+t_{\alpha/2}(N-a)\sqrt{\frac{MS_{\mathrm{E}}}{n}}\right]\\
+    \mu_i-\mu_j&:\left[\overline{y}_{i.}-\overline{y}_{j.}-t_{\alpha/2}(N-a)\sqrt{\frac{2MS_{\mathrm{E}}}{n}},\ \overline{y}_{i.}-\overline{y}_{j.}+t_{\alpha/2}(N-a)\sqrt{\frac{2MS_{\mathrm{E}}}{n}}\right]
     \end{aligned}
     $$
-    而在实际情况中，往往会计算多个均值（差）的置信区间。如果有$r$个置信度水平为$1-\alpha$的置信区间，那么它们同时覆盖真值的概率至少为$1-r\alpha$。（$r\alpha$也被称为试验误差率或总置信系数）
+    而在实际情况中，往往会计算多个均值（差）的置信区间。如果有$r$个置信度水平为$1-\alpha$的置信区间，那么它们同时覆盖真值的概率至少为$1-r\alpha$。（其中$r\alpha$称为试验误差率，$1-r\alpha$称为总置信系数）
     + 当$r$增大时，总的置信水平就会下降。对此，可以采用Bonferroni方法：将每个置信区间的置信水平从$1-\alpha$改为$1-\dfrac{\alpha}{r}$。【此时置信区间变宽】
-+ 对于不平衡数据（即每个处理的观测值数量不同），上述ANOVA方法仍然使用，只需要对平方和公式稍作修改。设第$i$条处理的观测值数量为$n_i$（$i=1,2,\cdots,a$），$\displaystyle N=\sum_{i=1}^an_i$，则：
++ 对于不平衡数据（即每个处理的观测值数量不同），上述ANOVA方法仍然适用，只需要对平方和公式稍作修改。设第$i$个处理的观测值数量为$n_i$（$i=1,2,\cdots,a$），$\displaystyle N=\sum_{i=1}^an_i$，则：
     $$
     \begin{aligned}
-    SS_{T} &= \sum_{i=1}^{a}\sum_{j=1}^{n_{i}} y_{ij}^{2}-\frac{y_{..}^{2}}{N}\\
-    SS_{Trt} &= \sum_{i=1}^{a}\frac{y_{i.}^{2}}{n_{i}}-\frac{y_{..}^{2}}{N} 
+    SS_{\mathrm{T}} &= \sum_{i=1}^{a}\sum_{j=1}^{n_{i}} y_{ij}^{2}-\frac{y_{..}^{2}}{N}\\
+    SS_{\mathrm{Trt}} &= \sum_{i=1}^{a}\frac{y_{i.}^{2}}{n_{i}}-\frac{y_{..}^{2}}{N} 
     \end{aligned}
     $$
     当然，一般而言平衡数据往往更好。因为其对假定的等方差偏离不敏感，且检验功效最大。
@@ -269,7 +269,7 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
     $$
 + 首先需要对残差进行**正态性检验**（残差$\displaystyle e_{ij}\sim N\left(0,\sigma^2\left(1-\dfrac{1}{n_i}\right)\right)$），主要采用正态概率图。具体示意图如下：![normal](./试验设计-Cheat-Sheet/normal.png)
     一般来说，在固定效应方差分析中，中度偏离正态性关系不大；随机效应模型受非正态性的影响则要严重得多。
-    + 使用正态概率图检验时需要注意离群值的影响（会严重影响ANOVA结果）。可以用标准化残差$d_{ij}=\dfrac{e_{ij}}{\sqrt{MS_E}}$粗略检查离群值。【方差近似为$1$】
+    + 使用正态概率图检验时需要注意离群值的影响（会严重影响ANOVA结果）。可以用标准化残差$d_{ij}=\dfrac{e_{ij}}{\sqrt{MS_{\mathrm{E}}}}$粗略检查离群值。【方差近似为$1$】
     > 注意不能直接使用正态性检验（如A-D检验）的结果，因为这些检验假定数据独立，但残差并不独立。
 + 其次，如果将残差按时间顺序绘制，可以考察残差在时间上的自相关性。如果出现正残差与负残差成串交替的倾向，说明存在正相关，这就违背了残差在时间上的独立性假定。
 + 除此之外，残差的方差稳定性（方差齐性）也是另一个重要的检验方面。在某些情况下，残差对时间的图形呈现出一端的散布比另一端更大，这便是**非常数方差**问题。
@@ -277,7 +277,7 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
     + 在非平衡设计中，非常数方差的影响会更大。
 + 解决非常数方差问题的一般方法是使用**方差稳定化变换**。
     + 如果试验者知道观测值的理论分布，就可以利用这一信息来选择变换。（如泊松分布对应平方根变换，对数正态分布对应对数变换等）
-    + 当然也可以从数据凭经验选择变换。具体而言，设$\mathbb{E}(y)=\mu$，标准差$\sigma_y\propto\mu^\alpha$，那么只需要作变换$y^*=y^{1-\alpha}$即可。
+    + 当然也可以从数据凭经验选择变换。具体而言，设$\mathbb{E}(y)=\mu$，标准差$\sigma_y\propto\mu^\alpha$，那么只需要作变换$y^*=y^{1-\alpha}$即可（当$\alpha=1$时取对数变换$y^*=\ln y$）。
         + $\alpha$的估计：可以绘制$\log\sigma_{y_i}$关于$\log\mu_i$的曲线，其拟合出直线的斜率即为$\alpha$的估计。【一般用$S_i$和$\overline{y}_{i.}$估计$\sigma_{y_i}$和$\mu_i$】
     + 除此之外，还有一种Box-Cox变换，这里不详细展开。
 + 方差齐性检验的假设形式为：$H_0\colon \sigma_1^2=\sigma_2^2=\cdots=\sigma_a^2\quad\text{vs}\quad H_1\colon $至少一个$\sigma_i^2$不满足这一关系。
@@ -285,7 +285,7 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
 ## 均值比较方法
 在ANOVA的基础上，如果拒绝原假设（均值间存在差异），我们希望在此基础上进一步研究哪些均值间存在差异。这一类方法通常称为多重比较方法。
 + 最直接的方法是图形比较。若均值间没有差异，那它们可以看作独立同分布的随机样本，标准差为$\dfrac{\sigma}{\sqrt{n}}$。于是可以直接拿正态分布沿均值轴滑动，若假设成立则均值能被同一个分布包裹住（设定显著性水平）。
-    + 实际中$\sigma$往往未知，此时可用$\sqrt{MS_E}$替代，并用$t$分布代替正态分布。
+    + 实际中$\sigma$往往未知，此时可用$\sqrt{MS_{\mathrm{E}}}$替代，并用$t$分布代替正态分布。
 + 这一方法比较粗略，更精确的方法是使用对照：
 ### 对照
 + 定义：设待比较参数为$\mu_1,\cdots,\mu_a$，那么对照就是形如$\displaystyle\Gamma=\sum_{i=1}^ac_i\mu_i$的组合，其中$\displaystyle\sum_{i=1}^ac_i=0$。由此可将假设归纳为$H_0\colon \Gamma=0\quad\text{vs}\quad H_1\colon \Gamma\neq 0$。对这一假设进行检验的方法主要有下述两种：
@@ -293,59 +293,59 @@ cover: ./试验设计-Cheat-Sheet/cover.jpg
     $$
     Z = \frac{\displaystyle C - \sum_{i=1}^a c_i \mu_i}{\displaystyle\sqrt{\frac{\sigma^2}{n} \sum_{i=1}^a c_i^2}}\sim N(0,1)
     $$
-    当$\sigma^2$未知时，用$MS_E$替代，从而得到t检验统计量
+    当$\sigma^2$未知时，用$MS_{\mathrm{E}}$替代，从而得到t检验统计量
     $$
-    t_0=\frac{\displaystyle C}{\displaystyle\sqrt{\frac{MS_E}{n} \sum_{i=1}^a c_i^2}}\sim t(N-a)
+    t_0=\frac{\displaystyle C}{\displaystyle\sqrt{\frac{MS_{\mathrm{E}}}{n} \sum_{i=1}^a c_i^2}}\sim t(N-a)
     $$
-    若$|t_0|>t_{\frac\alpha2}(N-a)$即拒绝原假设。
+    若$|t_0|>t_{\alpha/2}(N-a)$即拒绝原假设。
 2. F检验：只需将上述$t_0$取平方，得到$F_0=t_0^2\sim F(1,N-a)$，然后$F_0>F_{\alpha}(1,N-a)$时拒绝原假设。
-    + 实际上这里的$F_0$可以表示为$F_0=\dfrac{SS_C/1}{MS_E}$，其中$SS_C=\displaystyle\frac{C^2}{\frac1n\sum_{i=1}^ac_i^2}$称为对照平方和。
+    + 实际上这里的$F_0$可以表示为$F_0=\dfrac{SS_{\mathrm{C}}/1}{MS_{\mathrm{E}}}$，其中$SS_{\mathrm{C}}=\displaystyle\frac{C^2}{\frac1n\sum_{i=1}^ac_i^2}$称为对照平方和。
 + 当然我们也能构造$\Gamma$的置信区间：
     $$
-    \sum_{i=1}^{a} c_{i}\overline{y}_{i.}-t_{\frac\alpha2}(N-a)\sqrt{\frac{MS_{E}}{n}\sum_{i=1}^{a} c_{i}^{2}} \leq \Gamma \leq \sum_{i=1}^{a} c_{i}\overline{y}_{i.}+t_{\frac\alpha2}(N-a)\sqrt{\frac{MS_{E}}{n}\sum_{i=1}^{a} c_{i}^{2}} 
+    \sum_{i=1}^{a} c_{i}\overline{y}_{i.}-t_{\alpha/2}(N-a)\sqrt{\frac{MS_{\mathrm{E}}}{n}\sum_{i=1}^{a} c_{i}^{2}} \leq \Gamma \leq \sum_{i=1}^{a} c_{i}\overline{y}_{i.}+t_{\alpha/2}(N-a)\sqrt{\frac{MS_{\mathrm{E}}}{n}\sum_{i=1}^{a} c_{i}^{2}} 
     $$
 + 另一方面，为了让对照的方差统一为$\sigma^2$，可以考虑将$C$转化为标准化对照
     $$
     C^*=\sum_{i=1}^ac_i^*\overline{y}_{i.}=\sum_{i=1}^a\frac{c_i\overline{y}_{i.}}{\sqrt{\frac1n\sum_{i=1}^ac_i^2}}
     $$
-+ 对于不平衡数据，对照的约束需要改为$\displaystyle\sum_{i=1}^an_ic_i=0$，相应的$t_0$和对照平方和也需要改为
++ 对于不平衡数据，若仍以处理均值$\overline{y}_{i.}$定义对照，约束仍为$\displaystyle\sum_{i=1}^ac_i=0$（若以处理总和$y_{i.}$定义则约束为$\displaystyle\sum_{i=1}^an_ic_i=0$），相应的$t_0$和对照平方和需要改为
     $$
-    t_0 = \frac{\displaystyle\sum_{i=1}^a c_i \overline{y}_{i.}}{\displaystyle\sqrt{MS_E \sum_{i=1}^a \frac{c_i^2}{n_i}}},\quad SS_C = \frac{\displaystyle\left( \sum_{i=1}^a c_i \overline{y}_{i.} \right)^2}{\displaystyle\sum_{i=1}^a \frac{c_i^2}{n_i}}
+    t_0 = \frac{\displaystyle\sum_{i=1}^a c_i \overline{y}_{i.}}{\displaystyle\sqrt{MS_{\mathrm{E}} \sum_{i=1}^a \frac{c_i^2}{n_i}}},\quad SS_{\mathrm{C}} = \frac{\displaystyle\left( \sum_{i=1}^a c_i \overline{y}_{i.} \right)^2}{\displaystyle\sum_{i=1}^a \frac{c_i^2}{n_i}}
     $$
 + 下面讨论一种特殊的对照性质：正交对照。具体而言，如果系数$\{c_i\}$和$\{d_i\}$满足$\displaystyle\sum_{i=1}^ac_id_i=0$（非平衡数据则为$\displaystyle\sum_{i=1}^a\frac{c_id_i}{n_i}=0$），则称对应的两个对照正交。
-    + 实际上，处理平方和$SS_{Trt}$可以分解为$a-1$个相互正交的对照平方和。于是我们就能将均值比较转化为正交对照的比较。
+    + 实际上，处理平方和$SS_{\mathrm{Trt}}$可以分解为$a-1$个相互正交的对照平方和。于是我们就能将均值比较转化为正交对照的比较。
     + 正交对照需要在试验之前就确定好，否则如果等到得到观测数据后再选择比较，就会产生数据窥探问题，放大第一类错误。
 ### 多重比较方法
 + 在确定好对照后，如何进行多重比较检验呢？历史上统计学家们提出了多种方法，包括（按提出时间排序）：
 1. Fisher LSD（最小显著性差异）方法  
-    检验统计量定义为$t_0=\displaystyle \frac{\overline{y}_{i.}-\overline{y}_{j.}}{\sqrt{MS_E(\frac{1}{n_i}+\frac{1}{n_j})}}$，若$|t_0|>t_{\frac{\alpha}{2}}(N-a)$则拒绝原假设$H_0\colon \mu_i=\mu_j$。
-    + 这里的LSD定义为$LSD=t_{\frac{\alpha}{2}}(N-a)\sqrt{MS_E(\frac{1}{n_i}+\frac{1}{n_j})}$，因此上述检验本质是均值差与LSD的比较。
+    检验统计量定义为$t_0=\displaystyle \frac{\overline{y}_{i.}-\overline{y}_{j.}}{\sqrt{MS_{\mathrm{E}}(\frac{1}{n_i}+\frac{1}{n_j})}}$，若$|t_0|>t_{\alpha/2}(N-a)$则拒绝原假设$H_0\colon \mu_i=\mu_j$。
+    + 这里的LSD定义为$\mathrm{LSD}=t_{\alpha/2}(N-a)\sqrt{MS_{\mathrm{E}}(\frac{1}{n_i}+\frac{1}{n_j})}$，因此上述检验本质是均值差与LSD的比较。
     + 相比其他多重比较方法而言，Fisher LSD方法的判定更加宽松，更容易得到有显著差异结论。【因此相应地第一类错误率也更高】
 2. Bonferroni方法   
     和前面的置信区间估计一样，设比较次数为$m$，则将每个比较的显著性水平$\alpha$调整为$\dfrac{\alpha}{m}$即可。它与Fisher LSD方法恰好处于两个极端，严格控制了第一类错误率，但也使得统计功效偏低。
 3. Tukey方法   
-    也称Tukey's HSD（诚实显著性差异）检验，其检验统计量基于极差统计量$q=\dfrac{\overline{y}_{\max}-\overline{y}_{\min}}{\sqrt{MS_E/n}}$，其中$\overline{y}_{\max}$和$\overline{y}_{\min}$分别为处理的最大与最小均值。由此得到HSD临界值$q_{\alpha}(a,f)\sqrt{\dfrac{MS_E}{n}}$（$f$为$MS_E$自由度），若均值差超过这一临界值则认为有显著差异。
-    + 对于不平衡数据，临界值根号内改为$\dfrac{MS_E}{2}\left(\dfrac{1}{n_i}+\dfrac{1}{n_j}\right)$，此时也称为Tukey-Kramer检验。
+    也称Tukey's HSD（诚实显著性差异）检验，其检验统计量基于极差统计量$q=\dfrac{\overline{y}_{\max}-\overline{y}_{\min}}{\sqrt{MS_{\mathrm{E}}/n}}$，其中$\overline{y}_{\max}$和$\overline{y}_{\min}$分别为处理的最大与最小均值。由此得到HSD临界值$q_{\alpha}(a,f)\sqrt{\dfrac{MS_{\mathrm{E}}}{n}}$（$f$为$MS_{\mathrm{E}}$自由度），若均值差超过这一临界值则认为有显著差异。
+    + 对于不平衡数据，临界值根号内改为$\dfrac{MS_{\mathrm{E}}}{2}\left(\dfrac{1}{n_i}+\dfrac{1}{n_j}\right)$，此时也称为Tukey-Kramer检验。
 4. Dunnett法   
-    Dunnett法处理的场景与前面几种有所不同，其主要用于单个对照与其余$a-1$个处理均值的比较。其核心公式为
+    Dunnett法处理的场景与前面几种有所不同，其主要用于单个对照组（记第$a$个处理为对照组）与其余$a-1$个处理均值（$i=1,2,\cdots,a-1$）的比较。以双侧检验为例，其核心公式为
     $$
-    \left|\overline{y}_{i.}-\overline{y}_{a.}\right| > d_{\alpha}(a-1,f)\sqrt{MS_{E}\left(\frac{1}{n_{i}}+\frac{1}{n_{a}}\right)} 
+    \left|\overline{y}_{i.}-\overline{y}_{a.}\right| > d_{\alpha/2}(a-1,f)\sqrt{MS_{\mathrm{E}}\left(\frac{1}{n_{i}}+\frac{1}{n_{a}}\right)} 
     $$
-    若某个处理均值满足上述条件则判定其与对照均值有显著差异。
+    其中$d_{\alpha/2}(a-1,f)$为双侧Dunnett临界值（若为单侧检验则改用单侧临界值$d_{\alpha}(a-1,f)$，且不取绝对值）。若某个处理均值满足上述条件则判定其与对照组均值有显著差异。
 5. Scheffé法  
     Scheffé法的适用场景与上述方法又不一样，它可以用于比较任意多对照的均值。具体而言，考虑下述$m$个对照
     $$
-    \Gamma_{u} = c_{1u}\mu_{1}+c_{2u}\mu_{2}+\cdots+c_{au}\mu_{a} \quad u = 1, 2, \ldots, m 
+    \Gamma_{u} = c_{1u}\mu_{1}+c_{2u}\mu_{2}+\cdots+c_{au}\mu_{a} \quad u = 1, 2, \cdots, m 
     $$
     对应的估计值为
     $$
-    C_{u} = c_{1u}\overline{y}_{1.}+c_{2u}\overline{y}_{2.}+\cdots+c_{au}\overline{y}_{a.} \quad u = 1, 2, \ldots, m
+    C_{u} = c_{1u}\overline{y}_{1.}+c_{2u}\overline{y}_{2.}+\cdots+c_{au}\overline{y}_{a.} \quad u = 1, 2, \cdots, m
     $$
-    构造其标准误$\displaystyle S_{C_{u}} = \sqrt{MS_{E}\sum_{i=1}^{a} (c_{iu}^{2}/n_{i})}$，那么可以得到临界值$S_{\alpha,u} = S_{C_{u}}\sqrt{(a-1)F_{\alpha,a-1,N-a}}$，当$|C_u|>S_{\alpha,u}$时拒绝原假设$H_0\colon \Gamma_u=0$。
+    构造其标准误$\displaystyle S_{C_{u}} = \sqrt{MS_{\mathrm{E}}\sum_{i=1}^{a} (c_{iu}^{2}/n_{i})}$，那么可以得到临界值$S_{\alpha,u} = S_{C_{u}}\sqrt{(a-1)F_{\alpha}(a-1,N-a)}$，当$|C_u|>S_{\alpha,u}$时拒绝原假设$H_0\colon \Gamma_u=0$。
     + 当然，Scheffé法通用性的代价就是其在两两简单比较上统计功效最低。
 ### 位置效应与离散效应
 前面我们探讨的因子水平对响应变量均值的影响也被称为位置效应，而有时我们也会探究因子水平对响应变量变异（如方差）的影响，这被称为离散效应。
-+ 在探究离散效应时，一般将$\log(s)$或$\log s^2$（或者相反数）作为相应变量，这可以有效地稳定样本标准差分布中的变异。其余分析与前面的方差分析一致。
++ 在探究离散效应时，一般将$\log(S)$或$\log S^2$（或者相反数）作为响应变量，这可以有效地稳定样本标准差分布中的变异。其余分析与前面的方差分析一致。
 ## 随机效应模型
 随机效应线性统计模型可以表示为
 $$
@@ -355,28 +355,28 @@ $$
 $$
 \begin{aligned}
 &\mathrm{Cov}(y_{ij},y_{ij'})=\sigma_\tau^2,\quad j\neq j'\\
-&\mathrm{Cov}(y_{ij},y_{i'j})=0,\quad i\neq i'
+&\mathrm{Cov}(y_{ij},y_{i'j'})=0,\quad i\neq i'
 \end{aligned}
 $$
 即不同处理观测值相互独立，而同一处理下观测值条件独立（在试验完成，$\tau_i$确定后相互独立）。
-+ 对随机效应模型的方差分析同样可以采用平方和分解$SS_{T}=SS_{Trt}+SS_{E}$。当然，与固定效应方差分析不同，随机效应方差分析主要关注方差分量假设
++ 对随机效应模型的方差分析同样可以采用平方和分解$SS_{\mathrm{T}}=SS_{\mathrm{Trt}}+SS_{\mathrm{E}}$。当然，与固定效应方差分析不同，随机效应方差分析主要关注方差分量假设
     $$
     H_0\colon \sigma_\tau^2=0\quad \text{vs}\quad H_1\colon \sigma_\tau^2\neq 0 
     $$
-    若原假设成立，那么就不认为存在随机效应。其假设检验采用F统计量$F_0=\dfrac{MS_{Trt}}{MS_E}$，在$H_0$成立时服从$F(a-1,N-a)$。另外，可以证明
+    若原假设成立，那么就不认为存在随机效应。其假设检验采用F统计量$F_0=\dfrac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}$，在$H_0$成立时服从$F(a-1,N-a)$。另外，可以证明
     $$
-    \mathbb{E}(MS_{Trt})=\sigma^2+n\sigma_\tau^2,\quad \mathbb{E}(MS_E)=\sigma^2
+    \mathbb{E}(MS_{\mathrm{Trt}})=\sigma^2+n\sigma_\tau^2,\quad \mathbb{E}(MS_{\mathrm{E}})=\sigma^2
     $$
     因此$F_0>F_\alpha(a-1,N-a)$时拒绝$H_0$。
 ### 随机效应模型的参数估计
 由上述期望表达式可得$\sigma_\tau^2$和$\sigma^2$的无偏估计分别为
 $$
-\hat{\sigma}^{2} = MS_{E},\quad \hat{\sigma}_{\tau}^{2} = \frac{MS_{Trt}-MS_{E}}{n}
+\hat{\sigma}^{2} = MS_{\mathrm{E}},\quad \hat{\sigma}_{\tau}^{2} = \frac{MS_{\mathrm{Trt}}-MS_{\mathrm{E}}}{n}
 $$
 对于不平衡数据，只需将$n$替换为$\displaystyle n_{0} = \frac{1}{a-1}\left[\sum_{i=1}^{a} n_{i}-\frac{\sum_{i=1}^{a} n_{i}^{2}}{\sum_{i=1}^{a} n_{i}}\right] $即可。
 + $\sigma^2$的$(1-\alpha)$置信区间则为
     $$
-    \frac{(N-a)MS_{E}}{\chi_{\alpha/2,N-a}^{2}} \leq \sigma^{2} \leq \frac{(N-a)MS_{E}}{\chi_{1-(\alpha/2),N-a}^{2}}
+    \frac{(N-a)MS_{\mathrm{E}}}{\chi_{\alpha/2}^{2}(N-a)} \leq \sigma^{2} \leq \frac{(N-a)MS_{\mathrm{E}}}{\chi_{1-\alpha/2}^{2}(N-a)}
     $$
 + 我们无法构造精确的$\sigma_\tau^2$的置信区间，但可以构造$\dfrac{\sigma_{\tau}^{2}}{\sigma_{\tau}^{2}+\sigma^{2}}$的（这也被称为组内相关系数）：
     $$
@@ -384,12 +384,12 @@ $$
     $$
     其中
     $$
-    L = \frac{1}{n}\left(\frac{MS_{Trt}}{MS_{E}}\frac{1}{F_{\frac\alpha2}(a-1,N-a)}-1\right),\quad U= \frac{1}{n}\left(\frac{MS_{Trt}}{MS_{E}}\frac{1}{F_{1-\frac\alpha2}(a-1,N-a)}-1\right) 
+    L = \frac{1}{n}\left(\frac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}\frac{1}{F_{\alpha/2}(a-1,N-a)}-1\right),\quad U= \frac{1}{n}\left(\frac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}\frac{1}{F_{1-\alpha/2}(a-1,N-a)}-1\right) 
     $$
     实际上$[L,U]$就是$\dfrac{\sigma_{\tau}^{2}}{\sigma^{2}}$的$1-\alpha$置信区间。
-+ 关于总均值$\mu$，其方差可以用$\dfrac{MS_{Trt}}{an}$来估计，置信区间为
++ 关于总均值$\mu$，其方差可以用$\dfrac{MS_{\mathrm{Trt}}}{an}$来估计，置信区间为
     $$
-    \overline{y}_{..}-t_{\frac\alpha2}(a-1)\sqrt{\frac{MS_{Trt}}{an}} \leq \mu \leq \overline{y}_{..}+t_{\frac\alpha2}(a-1)\sqrt{\frac{MS_{Trt}}{an}}
+    \overline{y}_{..}-t_{\alpha/2}(a-1)\sqrt{\frac{MS_{\mathrm{Trt}}}{an}} \leq \mu \leq \overline{y}_{..}+t_{\alpha/2}(a-1)\sqrt{\frac{MS_{\mathrm{Trt}}}{an}}
     $$
 # 随机区组及拉丁方设计
 上面我们提到，随机化的作用是抑制干扰因子的影响。当干扰变异源已知且可控时，可以采用区组化方法系统地消除它对处理之间统计比较的影响。
@@ -402,31 +402,31 @@ $$
 + RCBD方差分析：
     $$
     \begin{aligned}
-    SS_T=\sum_{i=1}^{a} \sum_{j=1}^{b} (y_{ij} - \overline{y}_{..})^{2} &= \sum_{i=1}^{a} \sum_{j=1}^{b} \left[ (\overline{y}_{i.} - \overline{y}_{..}) + (\overline{y}_{.j} - \overline{y}_{..}) + (y_{ij} - \overline{y}_{i.} - \overline{y}_{.j} + \overline{y}_{..}) \right]^{2}\\
-    &=\underbrace{b \sum_{i=1}^{a} (\overline{y}_{i.} - \overline{y}_{..})^{2}}_{SS_{Trt}} + \underbrace{a \sum_{j=1}^{b} (\overline{y}_{.j} - \overline{y}_{..})^{2}}_{SS_{Blk}} + \underbrace{\sum_{i=1}^{a} \sum_{j=1}^{b} (y_{ij} - \overline{y}_{.j} - \overline{y}_{i.} + \overline{y}_{..})^{2}}_{SS_E}
+    SS_{\mathrm{T}}=\sum_{i=1}^{a} \sum_{j=1}^{b} (y_{ij} - \overline{y}_{..})^{2} &= \sum_{i=1}^{a} \sum_{j=1}^{b} \left[ (\overline{y}_{i.} - \overline{y}_{..}) + (\overline{y}_{.j} - \overline{y}_{..}) + (y_{ij} - \overline{y}_{i.} - \overline{y}_{.j} + \overline{y}_{..}) \right]^{2}\\
+    &=\underbrace{b \sum_{i=1}^{a} (\overline{y}_{i.} - \overline{y}_{..})^{2}}_{SS_{\mathrm{Trt}}} + \underbrace{a \sum_{j=1}^{b} (\overline{y}_{.j} - \overline{y}_{..})^{2}}_{SS_{\mathrm{Blk}}} + \underbrace{\sum_{i=1}^{a} \sum_{j=1}^{b} (y_{ij} - \overline{y}_{.j} - \overline{y}_{i.} + \overline{y}_{..})^{2}}_{SS_{\mathrm{E}}}
     \end{aligned}
     $$
     对应的自由度：
     |平方和|自由度|
     |:----:|:---:|
-    |$SS_T$|$N-1=ab-1$|
-    |$SS_{Trt}$|$a-1$|
-    |$SS_{Blk}$|$b-1$|
-    |$SS_E$|$(a-1)(b-1)$|
+    |$SS_{\mathrm{T}}$|$N-1=ab-1$|
+    |$SS_{\mathrm{Trt}}$|$a-1$|
+    |$SS_{\mathrm{Blk}}$|$b-1$|
+    |$SS_{\mathrm{E}}$|$(a-1)(b-1)$|
 
     平方和快速计算方法：
     $$
     \begin{aligned}
-    SS_T &= \sum_{i=1}^{a} \sum_{j=1}^{b} y_{ij}^2 - \frac{y_{\cdot\cdot}^2}{N} \quad SS_{Trt} = \frac{1}{b} \sum_{i=1}^{a} y_{i\cdot}^2 - \frac{y_{\cdot\cdot}^2}{N} \quad SS_{Blk} = \frac{1}{a} \sum_{j=1}^{b} y_{\cdot j}^2 - \frac{y_{\cdot\cdot}^2}{N}\\
-    SS_E&=SS_T-SS_{Trt}-SS_{Blk}
+    SS_{\mathrm{T}} &= \sum_{i=1}^{a} \sum_{j=1}^{b} y_{ij}^2 - \frac{y_{..}^2}{N},\quad SS_{\mathrm{Trt}} = \frac{1}{b} \sum_{i=1}^{a} y_{i.}^2 - \frac{y_{..}^2}{N},\quad SS_{\mathrm{Blk}} = \frac{1}{a} \sum_{j=1}^{b} y_{.j}^2 - \frac{y_{..}^2}{N}\\
+    SS_{\mathrm{E}}&=SS_{\mathrm{T}}-SS_{\mathrm{Trt}}-SS_{\mathrm{Blk}}
     \end{aligned}
     $$
-+ 同样由Cochran定理可得，$\dfrac{SS_{Trt}}{\sigma^2},\dfrac{SS_{Blk}}{\sigma^2},\dfrac{SS_{E}}{\sigma^2}$为相互独立的卡方随机变量，且均方期望分别为
++ 同样由Cochran定理可得，$\dfrac{SS_{\mathrm{Trt}}}{\sigma^2},\dfrac{SS_{\mathrm{Blk}}}{\sigma^2},\dfrac{SS_{\mathrm{E}}}{\sigma^2}$相互独立，其中$\dfrac{SS_{\mathrm{E}}}{\sigma^2}\sim\chi^2((a-1)(b-1))$，而$\dfrac{SS_{\mathrm{Trt}}}{\sigma^2}$与$\dfrac{SS_{\mathrm{Blk}}}{\sigma^2}$在对应原假设成立时服从中心卡方分布（一般情形为非中心卡方分布），且均方期望分别为
     $$
-    \mathbb{E}(MS_{Trt}) = \sigma^{2} + \frac{b \sum_{i=1}^{a} \tau_{i}^{2}}{a-1},\quad \mathbb{E}(MS_{Blk}) = \sigma^{2} + \frac{a \sum_{j=1}^{b} \beta_{j}^{2}}{b-1},\quad \mathbb{E}(MS_{E}) = \sigma^{2} 
+    \mathbb{E}(MS_{\mathrm{Trt}}) = \sigma^{2} + \frac{b \sum_{i=1}^{a} \tau_{i}^{2}}{a-1},\quad \mathbb{E}(MS_{\mathrm{Blk}}) = \sigma^{2} + \frac{a \sum_{j=1}^{b} \beta_{j}^{2}}{b-1},\quad \mathbb{E}(MS_{\mathrm{E}}) = \sigma^{2} 
     $$
-    检验统计量仍然为$F_0=\dfrac{MS_{Trt}}{MS_E}\stackrel{H_0}{\sim} F(a-1,(a-1)(b-1))$。
-+ 当然，我们也可以考虑对区组均值的假设$H_0\colon \beta_1=\cdots=\beta_b=0$进行检验。不过对于检验统计量的选择存在争议，直接用$F_0=\dfrac{MS_{Blk}}{MS_E}$不太能视作精确检验方法，只能用于粗略评估。
+    检验统计量仍然为$F_0=\dfrac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}\stackrel{H_0}{\sim} F(a-1,(a-1)(b-1))$。
++ 当然，我们也可以考虑对区组均值的假设$H_0\colon \beta_1=\cdots=\beta_b=0$进行检验。不过对于检验统计量的选择存在争议，直接用$F_0=\dfrac{MS_{\mathrm{Blk}}}{MS_{\mathrm{E}}}$不太能视作精确检验方法，只能用于粗略评估。
 + RCBD参数估计：
     $$
     \begin{cases}
@@ -441,10 +441,10 @@ $$
     + 另一方面，还可以绘制残差对拟合值的分布图，如果图像呈现出某种曲线，那么说明区组与处理间可能存在交互作用，此时可考虑对观测值施加变换以消除这种作用。
 + RCBD模型可加性：由于随机区组模型没有区组处理交互项，因此区组效应与处理效应在线性预测上可以相加。也就是说，各区组中不同处理的差异保持恒定，区组只对每个处理造成一个相同的常数平移。
     + 如果模型不满足可加性（处理效应与区组有关），会放大误差均方，并可能对处理均值的比较产生不利影响。一种解决方法是进行尺度变换（如对数变换），不过更多情况下会考虑因子设计。【后面会详细展开】
-+ RCBD随机效应模型：在实际情况中，区组往往是随机因子，即$\beta_1,\cdots,\beta_b\stackrel{i.i.d.}{\sim}N(0,\sigma^2_{\beta})$，而处理为固定因子。此时可得
++ RCBD随机效应模型：在实际情况中，区组往往是随机因子，即$\beta_1,\cdots,\beta_b\stackrel{\text{i.i.d.}}{\sim}N(0,\sigma^2_{\beta})$，而处理为固定因子。此时可得
     $$
     \begin{aligned}
-    \mathbb{E}(y_{ij}) &= \mu + \tau_i, \quad i = 1, 2, \dots, a \\
+    \mathbb{E}(y_{ij}) &= \mu + \tau_i, \quad i = 1, 2, \cdots, a \\
     \mathrm{Var}(y_{ij}) &= \sigma_{\beta}^2 + \sigma^2 \\
     \mathrm{Cov}(y_{ij}, y_{i'j'}) &= 0, \quad j \neq j' \\
     \mathrm{Cov}(y_{ij}, y_{i'j}) &= \sigma_{\beta}^2, \quad i \neq i'
@@ -453,16 +453,16 @@ $$
     而期望均方为
     $$
     \begin{aligned}
-    E(MS_{Trt}) &= \sigma^2 + \frac{b \sum_{i=1}^{a} \tau_i^2}{a-1} \\
-    E(MS_{Blk}) &= \sigma^2 + a\sigma_\beta^2 \\
-    E(MS_E) &= \sigma^2
+    \mathbb{E}(MS_{\mathrm{Trt}}) &= \sigma^2 + \frac{b \sum_{i=1}^{a} \tau_i^2}{a-1} \\
+    \mathbb{E}(MS_{\mathrm{Blk}}) &= \sigma^2 + a\sigma_\beta^2 \\
+    \mathbb{E}(MS_{\mathrm{E}}) &= \sigma^2
     \end{aligned}
     $$
-    所以检验统计量同上。同时$\sigma_{\beta}^2$的估计为$\hat{\sigma}_{\beta}^2=\dfrac{MS_{Blk}-MS_E}{a}$。
+    所以检验统计量同上。同时$\sigma_{\beta}^2$的估计为$\hat{\sigma}_{\beta}^2=\dfrac{MS_{\mathrm{Blk}}-MS_{\mathrm{E}}}{a}$。
     > 另一方面，上述F统计量实际上也适用于处理与区组存在交互的模型。【推导略】
 + 缺失值估计：使用RCBD时，有时某个区组中会有一个观测值缺失。对此一般有两种处理方法：
     1. 近似分析：先估计缺失的观测值，然后像这些估计值就是真实数据一样进行通常的方差分析，并把误差自由度减$1$。
-        + 缺失观测值的估计（使$SS_E$最低）：$\hat{x}=\dfrac{ay_{i.}'+by_{.j}'-y_{..}'}{(a-1)(b-1)}$【带$'$表示去掉缺失值后的总和】
+        + 缺失观测值的估计（使$SS_{\mathrm{E}}$最低）：$\hat{x}=\dfrac{ay_{i.}'+by_{.j}'-y_{..}'}{(a-1)(b-1)}$【带$'$表示去掉缺失值后的总和】
     2. 精确分析：使用一般回归显著性检验【略】
 ## 拉丁方设计
 有时我们需要对两个或更多干扰因子进行区组化以控制其影响，此时就可以采用拉丁方设计。（这里假定这些干扰因子相互正交，不考虑其交互作用）下面以两干扰因子为例进行讨论：
@@ -478,18 +478,18 @@ $$
     + 特别地，当第一行与第一列都恰好为字母顺序时，称为标准拉丁方。
 + 拉丁方设计的统计模型如下：
     $$
-    y_{ijk} = \mu + \alpha_{i} + \tau_{j} + \beta_{k} + \epsilon_{ijk}, \quad \begin{cases} i = 1, 2, \ldots, p \\ j = 1, 2, \ldots, p \\ k = 1, 2, \ldots, p \end{cases}
+    y_{ijk} = \mu + \alpha_{i} + \tau_{j} + \beta_{k} + \epsilon_{ijk}, \quad \begin{cases} i = 1, 2, \cdots, p \\ j = 1, 2, \cdots, p \\ k = 1, 2, \cdots, p \end{cases}
     $$
     其中$y_{ijk}$是第$i$行第$k$列中第$j$个处理的观测值，$\mu$是总均值，$\alpha_{i}$是第$i$个行效应，$\tau_{j}$是第$j$个处理效应，$\beta_{k}$是第$k$个列效应，$\epsilon_{ijk}$是随机误差。
     + 与RCBD类似，这样的拉丁方设计也是可加的。
 + 拉丁方设计方差分析：直接上ANOVA表
     | 变异来源 | 平方和                                                                               | 自由度          | 均方                           | $F_{0}$                                 |
     | ---- | --------------------------------------------------------------------------------- | ------------ | ---------------------------- | --------------------------------------- |
-    | 处理   | $\displaystyle SS_{Trt} = \frac{1}{p} \sum_{j=1}^{p} y_{.j.}^{2} - \frac{y_{...}^{2}}{N}$ | $p-1$        | $\dfrac{SS_{Trt}}{p-1}$ | $F_{0} = \dfrac{MS_{Trt}}{MS_{E}}$ |
-    | 行    | $\displaystyle SS_{row} = \frac{1}{p} \sum_{i=1}^{p} y_{i..}^{2} - \frac{y_{...}^{2}}{N}$  | $p-1$        | $\dfrac{SS_{row}}{p-1}$  |                                         |
-    | 列    | $\displaystyle SS_{col} = \frac{1}{p} \sum_{k=1}^{p} y_{..k}^{2} - \frac{y_{...}^{2}}{N}$  | $p-1$        | $\dfrac{SS_{col}}{p-1}$  |                                         |
-    | 误差   | $SS_{E}=SS_T-SS_{Trt}-SS_{row}-SS_{col}$                                                                   | $(p-2)(p-1)$ | $\dfrac{SS_{E}}{(p-2)(p-1)}$  |                                         |
-    | 总计   | $\displaystyle SS_{T} = \sum_{i} \sum_{j} \sum_{k} y_{ijk}^{2} - \frac{y_{...}^{2}}{N}$         | $p^{2}-1$    |                              |                                         |
+    | 处理   | $\displaystyle SS_{\mathrm{Trt}} = \frac{1}{p} \sum_{j=1}^{p} y_{.j.}^{2} - \frac{y_{...}^{2}}{N}$ | $p-1$        | $\dfrac{SS_{\mathrm{Trt}}}{p-1}$ | $F_{0} = \dfrac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}$ |
+    | 行    | $\displaystyle SS_{\mathrm{row}} = \frac{1}{p} \sum_{i=1}^{p} y_{i..}^{2} - \frac{y_{...}^{2}}{N}$  | $p-1$        | $\dfrac{SS_{\mathrm{row}}}{p-1}$  |                                         |
+    | 列    | $\displaystyle SS_{\mathrm{col}} = \frac{1}{p} \sum_{k=1}^{p} y_{..k}^{2} - \frac{y_{...}^{2}}{N}$  | $p-1$        | $\dfrac{SS_{\mathrm{col}}}{p-1}$  |                                         |
+    | 误差   | $SS_{\mathrm{E}}=SS_{\mathrm{T}}-SS_{\mathrm{Trt}}-SS_{\mathrm{row}}-SS_{\mathrm{col}}$                                                                   | $(p-2)(p-1)$ | $\dfrac{SS_{\mathrm{E}}}{(p-2)(p-1)}$  |                                         |
+    | 总计   | $\displaystyle SS_{\mathrm{T}} = \sum_{i} \sum_{j} \sum_{k} y_{ijk}^{2} - \frac{y_{...}^{2}}{N}$         | $p^{2}-1$    |                              |                                         |
 + 拉丁方设计模型合适性检验：残差的计算公式
     $$
     e_{ijk} = y_{ijk} - \hat{y}_{ijk} = y_{ijk} - \overline{y}_{i..} - \overline{y}_{.j.} - \overline{y}_{..k} + 2\overline{y}_{...}
@@ -504,32 +504,32 @@ $$
 1. 在每次重复中使用相同的行干扰因子与列干扰因子
     | 变异来源 | 平方和                                                                  | 自由度               | 均方                               | $F_{0}$                         |
     | ---- | -------------------------------------------------------------------- | ----------------- | -------------------------------- | ------------------------------- |
-    | 处理   | $\displaystyle\frac{1}{np}\sum_{j=1}^{p} y_{.j..}^{2} - \frac{y_{....}^{2}}{N}$     | $p-1$             | $\dfrac{SS_{Trt}}{p-1}$     | $\dfrac{MS_{Trt}}{MS_{E}}$ |
-    | 行    | $\displaystyle\frac{1}{np}\sum_{i=1}^{p} y_{i...}^{2} - \frac{y_{....}^{2}}{N}$     | $p-1$             | $\dfrac{SS_{row}}{p-1}$      |                                 |
-    | 列    | $\displaystyle\frac{1}{np}\sum_{k=1}^{p} y_{..k.}^{2} - \frac{y_{....}^{2}}{N}$    | $p-1$             | $\dfrac{SS_{col}}{p-1}$      |                                 |
-    | 重复   | $\displaystyle\frac{1}{p^{2}}\sum_{l=1}^{n} y_{...l}^{2} - \frac{y_{....}^{2}}{N}$ | $n-1$             | $\dfrac{SS_{rep}}{n-1}$     |                                 |
-    | 误差   | 相减                                                                   | $(p-1)[n(p+1)-3]$ | $\dfrac{SS_{E}}{(p-1)[n(p+1)-3]}$ |                                 |
-    | 总计   | $\displaystyle\sum \sum \sum \sum y_{ijkl}^{2} - \frac{y_{....}^{2}}{N}$           | $np^{2}-1$        |                                  |                                 |
+    | 处理   | $\displaystyle\frac{1}{np}\sum_{j=1}^{p} y_{.j..}^{2} - \frac{y_{....}^{2}}{N}$     | $p-1$             | $\dfrac{SS_{\mathrm{Trt}}}{p-1}$     | $\dfrac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}$ |
+    | 行    | $\displaystyle\frac{1}{np}\sum_{i=1}^{p} y_{i...}^{2} - \frac{y_{....}^{2}}{N}$     | $p-1$             | $\dfrac{SS_{\mathrm{row}}}{p-1}$      |                                 |
+    | 列    | $\displaystyle\frac{1}{np}\sum_{k=1}^{p} y_{..k.}^{2} - \frac{y_{....}^{2}}{N}$    | $p-1$             | $\dfrac{SS_{\mathrm{col}}}{p-1}$      |                                 |
+    | 重复   | $\displaystyle\frac{1}{p^{2}}\sum_{l=1}^{n} y_{...l}^{2} - \frac{y_{....}^{2}}{N}$ | $n-1$             | $\dfrac{SS_{\mathrm{rep}}}{n-1}$     |                                 |
+    | 误差   | 相减                                                                   | $(p-1)[n(p+1)-3]$ | $\dfrac{SS_{\mathrm{E}}}{(p-1)[n(p+1)-3]}$ |                                 |
+    | 总计   | $\displaystyle\sum_{i}\sum_{j}\sum_{k}\sum_{l} y_{ijkl}^{2} - \frac{y_{....}^{2}}{N}$           | $np^{2}-1$        |                                  |                                 |
 2. 在每次重复中使用不同的行因子但相同的列因子
     | 变异来源 | 平方和                                                                                               | 自由度           | 均方                             | $F_{0}$                         |
     | ---- | ------------------------------------------------------------------------------------------------- | ------------- | ------------------------------ | ------------------------------- |
-    | 处理   | $\displaystyle\frac{1}{np}\sum_{j=1}^{p} y_{.j..}^{2} - \frac{y_{....}^{2}}{N}$                                  | $p-1$         | $\dfrac{SS_{Trt}}{p-1}$   | $\dfrac{MS_{Trt}}{MS_{E}}$ |
-    | 行    | $\displaystyle\frac{1}{p}\sum_{l=1}^{n}\sum_{i=1}^{p} y_{i..l}^{2} - \sum_{l=1}^{n}\frac{y_{...l}^{2}}{p^{2}}$ | $n(p-1)$      | $\dfrac{SS_{row}}{n(p-1)}$ |                                 |
-    | 列    | $\displaystyle\frac{1}{np}\sum_{k=1}^{p} y_{..k.}^{2} - \frac{y_{....}^{2}}{N}$                                  | $p-1$         | $\dfrac{SS_{col}}{p-1}$    |                                 |
-    | 重复   | $\displaystyle\frac{1}{p^{2}}\sum_{l=1}^{n} y_{...l}^{2} - \frac{y_{....}^{2}}{N}$                              | $n-1$         | $\dfrac{SS_{rep}}{n-1}$   |                                 |
-    | 误差   | 相减                                                                                                | $(p-1)(np-2)$ | $\dfrac{SS_{E}}{(p-1)(np-2)}$   |                                 |
-    | 总计   | $\displaystyle \sum_{i}\sum_{j}\sum_{k}\sum_{l} y_{ijkl}^{2} - \frac{y_{....}^{2}}{N}$                           | $np^{2}-1$    |                                | 
+    | 处理   | $\displaystyle\frac{1}{np}\sum_{j=1}^{p} y_{.j..}^{2} - \frac{y_{....}^{2}}{N}$                                  | $p-1$         | $\dfrac{SS_{\mathrm{Trt}}}{p-1}$   | $\dfrac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}$ |
+    | 行    | $\displaystyle\frac{1}{p}\sum_{l=1}^{n}\sum_{i=1}^{p} y_{i..l}^{2} - \sum_{l=1}^{n}\frac{y_{...l}^{2}}{p^{2}}$ | $n(p-1)$      | $\dfrac{SS_{\mathrm{row}}}{n(p-1)}$ |                                 |
+    | 列    | $\displaystyle\frac{1}{np}\sum_{k=1}^{p} y_{..k.}^{2} - \frac{y_{....}^{2}}{N}$                                  | $p-1$         | $\dfrac{SS_{\mathrm{col}}}{p-1}$    |                                 |
+    | 重复   | $\displaystyle\frac{1}{p^{2}}\sum_{l=1}^{n} y_{...l}^{2} - \frac{y_{....}^{2}}{N}$                              | $n-1$         | $\dfrac{SS_{\mathrm{rep}}}{n-1}$   |                                 |
+    | 误差   | 相减                                                                                                | $(p-1)(np-2)$ | $\dfrac{SS_{\mathrm{E}}}{(p-1)(np-2)}$   |                                 |
+    | 总计   | $\displaystyle \sum_{i}\sum_{j}\sum_{k}\sum_{l} y_{ijkl}^{2} - \frac{y_{....}^{2}}{N}$                           | $np^{2}-1$    |                                |                                 |
 3. 在每次重复中使用不同的列因子与行因子  
     | 变异来源 | 平方和                                                                                               | 自由度               | 均方                               | $F_{0}$                         |
     | ---- | ------------------------------------------------------------------------------------------------- | ----------------- | -------------------------------- | ------------------------------- |
-    | 处理   | $\displaystyle\frac{1}{np}\sum_{j=1}^{p} y_{.j..}^{2} - \frac{y_{....}^{2}}{N}$                                  | $p-1$             | $\dfrac{SS_{Trt}}{p-1}$     | $\dfrac{MS_{Trt}}{MS_{E}}$ |
-    | 行    | $\displaystyle\frac{1}{p}\sum_{l=1}^{n}\sum_{i=1}^{p} y_{i..l}^{2} - \sum_{l=1}^{n}\frac{y_{...l}^{2}}{p^{2}}$ | $n(p-1)$          | $\dfrac{SS_{row}}{n(p-1)}$   |                                 |
-    | 列    | $\displaystyle\frac{1}{p}\sum_{l=1}^{n}\sum_{k=1}^{p} y_{..kl}^{2} - \sum_{l=1}^{n}\frac{y_{...l}^{2}}{p^{2}}$ | $n(p-1)$          | $\dfrac{SS_{col}}{n(p-1)}$   |                                 |
-    | 重复   | $\displaystyle\frac{1}{p^{2}}\sum_{l=1}^{n} y_{...l}^{2} - \frac{y_{....}^{2}}{N}$                              | $n-1$             | $\dfrac{SS_{rep}}{n-1}$     |                                 |
-    | 误差   | 相减                                                                                                | $(p-1)[n(p-1)-1]$ | $\dfrac{SS_{E}}{(p-1)[n(p-1)-1]}$ |                                 |
+    | 处理   | $\displaystyle\frac{1}{np}\sum_{j=1}^{p} y_{.j..}^{2} - \frac{y_{....}^{2}}{N}$                                  | $p-1$             | $\dfrac{SS_{\mathrm{Trt}}}{p-1}$     | $\dfrac{MS_{\mathrm{Trt}}}{MS_{\mathrm{E}}}$ |
+    | 行    | $\displaystyle\frac{1}{p}\sum_{l=1}^{n}\sum_{i=1}^{p} y_{i..l}^{2} - \sum_{l=1}^{n}\frac{y_{...l}^{2}}{p^{2}}$ | $n(p-1)$          | $\dfrac{SS_{\mathrm{row}}}{n(p-1)}$   |                                 |
+    | 列    | $\displaystyle\frac{1}{p}\sum_{l=1}^{n}\sum_{k=1}^{p} y_{..kl}^{2} - \sum_{l=1}^{n}\frac{y_{...l}^{2}}{p^{2}}$ | $n(p-1)$          | $\dfrac{SS_{\mathrm{col}}}{n(p-1)}$   |                                 |
+    | 重复   | $\displaystyle\frac{1}{p^{2}}\sum_{l=1}^{n} y_{...l}^{2} - \frac{y_{....}^{2}}{N}$                              | $n-1$             | $\dfrac{SS_{\mathrm{rep}}}{n-1}$     |                                 |
+    | 误差   | 相减                                                                                                | $(p-1)[n(p-1)-1]$ | $\dfrac{SS_{\mathrm{E}}}{(p-1)[n(p-1)-1]}$ |                                 |
     | 总计   | $\displaystyle\sum_{i}\sum_{j}\sum_{k}\sum_{l} y_{ijkl}^{2} - \frac{y_{....}^{2}}{N}$                           | $np^{2}-1$        |                                  |                                 |
 
-+ 有时我们需要将时间作为区组因子。具体而言，有$p$个处理要在$p$个时间段上用$np$个试验单元进行检验。这一设计也称为交叉设计，其本质是将$n$个$p\times p$个拉丁方拼在一起，行作为时间段，那么每个试验单元就根据行顺序进行试验。
++ 有时我们需要将时间作为区组因子。具体而言，有$p$个处理要在$p$个时间段上用$np$个试验单元进行检验。这一设计也称为交叉设计，其本质是将$n$个$p\times p$拉丁方拼在一起，行作为时间段，那么每个试验单元就根据行顺序进行试验。
 ## 希腊-拉丁方设计
 当我们需要考虑更多干扰因子的区组化时，就需要采用希腊-拉丁方设计。以三因子区组化为例，将两个$p\times p$拉丁方叠加在一起，分别用希腊字母与拉丁字母表示，且每个希腊-拉丁字母组合恰好出现一次，就得到希腊-拉丁方设计（此时称两个拉丁方正交）。一个$4\times 4$希腊-拉丁方示例如下：
 | 行 | 列 1 | 列 2 | 列 3 | 列 4 |
@@ -541,14 +541,14 @@ $$
 
 希腊-拉丁方的统计模型为：
 $$
-y_{ijkl} = \mu + \theta_{i} + \tau_{j} + \omega_{k} + \Psi_{l} + \epsilon_{ijkl} \quad \begin{cases} i = 1, 2, \ldots, p \\ j = 1, 2, \ldots, p \\ k = 1, 2, \ldots, p \\ l = 1, 2, \ldots, p \end{cases}
+y_{ijkl} = \mu + \theta_{i} + \tau_{j} + \omega_{k} + \psi_{l} + \epsilon_{ijkl} \quad \begin{cases} i = 1, 2, \cdots, p \\ j = 1, 2, \cdots, p \\ k = 1, 2, \cdots, p \\ l = 1, 2, \cdots, p \end{cases}
 $$
 其中
 + $y_{ijkl}$是第$i$行、第$l$列中拉丁字母$j$、希腊字母$k$对应的观测值；
 + $\theta_{i}$是第$i$个行效应；
 + $\tau_{j}$是拉丁字母处理$j$的效应；
-+ $\omega_{k}$是希腊字母处理$k$的效应;
-+ $\Psi_{l}$是第$l$个列效应;
++ $\omega_{k}$是希腊字母处理$k$的效应；
++ $\psi_{l}$是第$l$个列效应；
 + $\epsilon_{ijkl}$是$\mathrm{NID}(0,\sigma^{2})$随机误差成分。
 
 完全确定一个观测值只需四个下标中的两个。
@@ -556,14 +556,14 @@ $$
 方差分析表：
 | 变异来源 | 平方和 | 自由度 |
 | --- | --- | --- |
-| 拉丁字母处理 | $\displaystyle SS_{L} = \frac{1}{p} \sum_{j=1}^{p} y_{.j..}^{2} - \frac{y^{2}_{....}}{N}$ | $p-1$ |
-| 希腊字母处理 | $\displaystyle SS_{G} = \frac{1}{p} \sum_{k=1}^{p} y_{..k.}^{2} - \frac{y^{2}_{....}}{N}$ | $p-1$ |
-| 行 | $\displaystyle SS_{row} = \frac{1}{p} \sum_{i=1}^{p} y_{i...}^{2} - \frac{y^{2}_{....}}{N}$ | $p-1$ |
-| 列 | $\displaystyle SS_{col} = \frac{1}{p} \sum_{l=1}^{p} y_{...l}^{2} - \frac{y^{2}_{....}}{N}$ | $p-1$ |
-| 误差 | $SS_{E}$（相减得到） | $(p-3)(p-1)$ |
-| 总计 | $\displaystyle SS_{T} = \sum_{i} \sum_{j} \sum_{k} \sum_{l} y_{ijkl}^{2} - \frac{y^{2}_{....}}{N}$ | $p^{2}-1$ |
+| 拉丁字母处理 | $\displaystyle SS_{\mathrm{L}} = \frac{1}{p} \sum_{j=1}^{p} y_{.j..}^{2} - \frac{y^{2}_{....}}{N}$ | $p-1$ |
+| 希腊字母处理 | $\displaystyle SS_{\mathrm{G}} = \frac{1}{p} \sum_{k=1}^{p} y_{..k.}^{2} - \frac{y^{2}_{....}}{N}$ | $p-1$ |
+| 行 | $\displaystyle SS_{\mathrm{row}} = \frac{1}{p} \sum_{i=1}^{p} y_{i...}^{2} - \frac{y^{2}_{....}}{N}$ | $p-1$ |
+| 列 | $\displaystyle SS_{\mathrm{col}} = \frac{1}{p} \sum_{l=1}^{p} y_{...l}^{2} - \frac{y^{2}_{....}}{N}$ | $p-1$ |
+| 误差 | $SS_{\mathrm{E}}$（相减得到） | $(p-3)(p-1)$ |
+| 总计 | $\displaystyle SS_{\mathrm{T}} = \sum_{i} \sum_{j} \sum_{k} \sum_{l} y_{ijkl}^{2} - \frac{y^{2}_{....}}{N}$ | $p^{2}-1$ |
 
-行、列、拉丁字母处理和希腊字母处理均值相等的原假设，通过把相应的均方除以误差均方来检验。拒绝域是$F_{p-1,(p-3)(p-1)}$分布的上尾分位点。
+行、列、拉丁字母处理和希腊字母处理均值相等的原假设，通过把相应的均方除以误差均方来检验。拒绝域为$F_0 > F_\alpha(p-1,(p-3)(p-1))$。
 
 + 当然，我们也可以将希腊-拉丁方推广到更多因子区组化设计上，即$p\times p$超方。
     + 若存在$p-1$个两两正交的$p$阶拉丁方，连同行、列，可安排共$p+1$个因子。此时会耗尽全部$p^2-1$个自由度，需要独立的误差估计。
