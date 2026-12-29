@@ -26,37 +26,37 @@ cover: ./线性模型-练习题集/lm.png
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
-        证明：记$X=A-BC^{-1}D,S=C-DA^{-1}B,R=A^{-1}+A^{-1}B S^{-1}D A^{-1}$，那么上述命题可以转化为证明$XR=RX=I$。
+        证明：记$X=A-BC^{-1}D,S=C-DA^{-1}B,R=A^{-1}+A^{-1}B S^{-1}D A^{-1}$，那么上述命题可以转化为证明$XR=RX=\mathbf{I}$。
         
         首先计算$XR$：
         $$
         \begin{aligned}
         XR
         &=(A-BC^{-1}D)\bigl(A^{-1}+A^{-1}BS^{-1}DA^{-1}\bigr)\\
-        &=I+BS^{-1}DA^{-1}-BC^{-1}DA^{-1}
+        &=\mathbf{I}+BS^{-1}DA^{-1}-BC^{-1}DA^{-1}
         -BC^{-1}DA^{-1}BS^{-1}DA^{-1}\\
-        &\xlongequal{E\triangleq DA^{-1}B}I+B\bigl(S^{-1}-C^{-1}-C^{-1}ES^{-1}\bigr)DA^{-1}.
+        &\xlongequal{E\triangleq DA^{-1}B}\mathbf{I}+B\bigl(S^{-1}-C^{-1}-C^{-1}ES^{-1}\bigr)DA^{-1}.
         \end{aligned}
         $$
-        又因为$S=C-E$，所以$S^{-1}-C^{-1}-C^{-1}ES^{-1}=S^{-1}-C^{-1}-C^{-1}(C-S)S^{-1}=0$，故$XR=I$。
+        又因为$S=C-E$，所以$S^{-1}-C^{-1}-C^{-1}ES^{-1}=S^{-1}-C^{-1}-C^{-1}(C-S)S^{-1}=\boldsymbol{0}$，故$XR=\mathbf{I}$。
 
         再计算$RX$：
         $$
         \begin{aligned}
         RX
         &=\bigl(A^{-1}+A^{-1}BS^{-1}DA^{-1}\bigr)(A-BC^{-1}D)\\
-        &=I-A^{-1}BC^{-1}D+A^{-1}BS^{-1}D
+        &=\mathbf{I}-A^{-1}BC^{-1}D+A^{-1}BS^{-1}D
         -A^{-1}BS^{-1}DA^{-1}BC^{-1}D\\
-        &=I+A^{-1}B\bigl(-C^{-1}+S^{-1}-S^{-1}EC^{-1}\bigr)D.
+        &=\mathbf{I}+A^{-1}B\bigl(-C^{-1}+S^{-1}-S^{-1}EC^{-1}\bigr)D.
         \end{aligned}
         $$
-        类似上面的推导可得$RX=I$。命题得证。
+        类似上面的推导可得$RX=\mathbf{I}$。命题得证。
         > 实际上，这便是著名的Woodbury恒等式，它在后续矩阵运算中有着重要作用。   
-        > 特别地，当$B$和$D$都为向量（此时$C$退化为标量）时，就退化为Sherman-Morrison公式：
+        > 特别地，当$B$和$D^\top$都为列向量（此时$C$退化为标量）时，就退化为Sherman-Morrison公式：
         > $$
         > \begin{aligned}
-        > (A + uv^{\top})^{-1} &= A^{-1} - \frac{A^{-1}uv^{\top}A^{-1}}{1 + v^{\top}A^{-1}u}\\
-        > (A - uv^{\top})^{-1} &= A^{-1} + \frac{A^{-1}uv^{\top}A^{-1}}{1 - v^{\top}A^{-1}u}\ ,1 - v^{\top}A^{-1}u\neq 0.
+        > (A + \boldsymbol{u}\boldsymbol{v}^{\top})^{-1} &= A^{-1} - \frac{A^{-1}\boldsymbol{u}\boldsymbol{v}^{\top}A^{-1}}{1 + \boldsymbol{v}^{\top}A^{-1}\boldsymbol{u}}\\
+        > (A - \boldsymbol{u}\boldsymbol{v}^{\top})^{-1} &= A^{-1} + \frac{A^{-1}\boldsymbol{u}\boldsymbol{v}^{\top}A^{-1}}{1 - \boldsymbol{v}^{\top}A^{-1}\boldsymbol{u}}\ ,\quad 1 - \boldsymbol{v}^{\top}A^{-1}\boldsymbol{u}\neq 0.
         > \end{aligned}
         > $$
         > 其广泛应用于最小二乘递归等在线学习方法中。
@@ -66,36 +66,36 @@ cover: ./线性模型-练习题集/lm.png
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      对任意矩阵$X\in\R^{n\times p}$，证明：
+      对任意矩阵$X\in\mathbb{R}^{n\times p}$，证明：
       1. $X(X^\top X)^-X^\top$与$(X^\top X)^-$的选取无关；
-      2. $X(X^\top X)^-X^\top$是$\R^n$到$\mathcal{M}(X)$上的投影矩阵。
+      2. $X(X^\top X)^-X^\top$是$\mathbb{R}^n$到$\mathcal{M}(X)$上的投影矩阵。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
-        证明：实际上只需要证明$P=X(X^\top X)^-X^\top$是$\R^n$到$\mathcal{M}(X)$的正交投影矩阵即可。由正交投影的唯一性即可得与广义逆选取无关。
+        证明：实际上只需要证明$P=X(X^\top X)^-X^\top$是$\mathbb{R}^n$到$\mathcal{M}(X)$的正交投影矩阵即可。由正交投影的唯一性即可得与广义逆选取无关。
 
         记$G$为$X^\top X$的任一广义逆，则其满足$X^\top XGX^\top X=X^\top X$。另记$B=XGX^\top X-X$，则$B$的所有列向量都在$\mathcal{M}(X)$中，且
         $$
-        X^\top B=X^\top(XGX^\top X-X)=X^\top XGX^\top X-X^\top X=0
+        X^\top B=X^\top(XGX^\top X-X)=X^\top XGX^\top X-X^\top X=\boldsymbol{0}
         $$
-        因此$B$的列向量都在$\mathcal{M}^\perp(X)$中。记$z$为$B$的一个列向量，则$z=Xw,X^\top Xw=0\Longrightarrow Xw=z=0$（这里用到了$\mathcal{M}(X^\top X)=\mathcal{M}(X^\top)$），因此$B=0$，即$XGX^\top X=X$。
+        因此$B$的列向量都在$\mathcal{M}^\perp(X)$中。记$\boldsymbol{z}$为$B$的一个列向量，则$\boldsymbol{z}=X\boldsymbol{w},X^\top X\boldsymbol{w}=\boldsymbol{0}\Longrightarrow X\boldsymbol{w}=\boldsymbol{z}=\boldsymbol{0}$（这里用到了$\mathcal{M}(X^\top X)=\mathcal{M}(X^\top)$），因此$B=\boldsymbol{0}$，即$XGX^\top X=X$。
 
-        下面证明$P$的像空间就是$\mathcal{M}(X)$：对任意$y\in\R^n$，
+        下面证明$P$的列空间就是$\mathcal{M}(X)$：对任意$\boldsymbol{y}\in\mathbb{R}^n$，
         $$
-        Py=XGX^\top y\in\mathcal{M}(X)\Longrightarrow \operatorname{Im}P\subset\mathcal{M}(X)
+        P\boldsymbol{y}=XGX^\top \boldsymbol{y}\in\mathcal{M}(X)\Longrightarrow \mathcal{M}(P)\subseteq\mathcal{M}(X)
         $$
-        再任取$u\in\mathcal{M}(X)$，则存在$a$使得$u=Xa$，于是
+        再任取$\boldsymbol{u}\in\mathcal{M}(X)$，则存在$\boldsymbol{a}$使得$\boldsymbol{u}=X\boldsymbol{a}$，于是
         $$
-        Pu=PXa=XGX^\top Xa=Xa=u
+        P\boldsymbol{u}=PX\boldsymbol{a}=XGX^\top X\boldsymbol{a}=X\boldsymbol{a}=\boldsymbol{u}
         $$
-        因此$u\in\operatorname{Im}P$，故$\in\operatorname{Im}P=\mathcal{M}(X)$。
+        因此$\boldsymbol{u}\in\mathcal{M}(P)$，故$\mathcal{M}(P)=\mathcal{M}(X)$。
 
-        再证明$P$会将$\mathcal{M}^\perp(X)$上元素映射为$0$：对任意$z\in\mathcal{M}^\perp(X)$，
+        再证明$P$会将$\mathcal{M}^\perp(X)$上元素映射为$\boldsymbol{0}$：对任意$\boldsymbol{z}\in\mathcal{M}^\perp(X)$，
         $$
-        X^\top z=0\Longrightarrow Pz=XGX^\top z=0
+        X^\top \boldsymbol{z}=\boldsymbol{0}\Longrightarrow P\boldsymbol{z}=XGX^\top \boldsymbol{z}=\boldsymbol{0}
         $$
-        因此$P$是$\R^n$到$\mathcal{M}(X)$的正交投影矩阵，命题得证。
+        因此$P$是$\mathbb{R}^n$到$\mathcal{M}(X)$的正交投影矩阵，命题得证。
         > 当然，这里正交投影矩阵也可以用对称幂等性证明，这里不详细展开。
         </div>
       </details>
@@ -103,7 +103,7 @@ cover: ./线性模型-练习题集/lm.png
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      设$X\in\R^{n\times p}$可以分块表示为$X=\begin{pmatrix}X_1&X_2\end{pmatrix}$，证明：
+      设$X\in\mathbb{R}^{n\times p}$可以分块表示为$X=\begin{pmatrix}X_1&X_2\end{pmatrix}$，证明：
       $$
       X(X^\top X)^-X^\top X_1=X_1,\quad X(X^\top X)^-X^\top X_2=X_2.
       $$
@@ -125,16 +125,16 @@ cover: ./线性模型-练习题集/lm.png
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      设$A$和$B$为半正定矩阵，且$A\preceq B$（按Loewner序），证明：$AB^-A\preceq A$，且$AB^-A$的取值与$B^-$的选择无关。
+      设$A$和$B$为半正定矩阵，且$A\preceq B$（按Löwner序），证明：$AB^-A\preceq A$，且$AB^-A$的取值与$B^-$的选择无关。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         证明：对$B$的任意广义逆$B^-$，其满足$BB^-B=B$。另记$B^+$为$B$的M-P逆。
 
-        因为$A\preceq B$，所以可得$\mathcal{M}(A)\subseteq\mathcal{M}(B)$。记$P=BB^+=B^+B$（因为$B$为半正定矩阵，所以$BB^+=B^+B$），则$P$为$\mathcal{M}(B)$的正交投影矩阵【证明留给读者】，从而也是到$\mathcal{M}(A)$的正交投影矩阵于是
+        因为$A\preceq B$，所以可得$\mathcal{M}(A)\subseteq\mathcal{M}(B)$。记$P=BB^+=B^+B$（因为$B$为半正定矩阵，所以$BB^+=B^+B$），则$P$为$\mathcal{M}(B)$的正交投影矩阵【证明留给读者】，从而在$\mathcal{M}(A)$上为恒等映射，于是
         $$
-        (I-P)A=A(I-P)=0\Longrightarrow A=BB^+A=AB^+B
+        (\mathbf{I}-P)A=A(\mathbf{I}-P)=\boldsymbol{0}\Longrightarrow A=BB^+A=AB^+B
         $$
         因此
         $$
@@ -150,17 +150,17 @@ cover: ./线性模型-练习题集/lm.png
         $$
         (B^+)^{1/2}A(B^+)^{1/2}\preceq(B^+)^{1/2}B(B^+)^{1/2}=P
         $$
-        又因为$I-P=(I-P)^\top(I-P)\succeq 0$，所以
+        又因为$\mathbf{I}-P=(\mathbf{I}-P)^\top(\mathbf{I}-P)\succeq \boldsymbol{0}$，所以
         $$
-        P\preceq I\Longrightarrow (B^+)^{1/2}A(B^+)^{1/2}\preceq I
+        P\preceq \mathbf{I}\Longrightarrow (B^+)^{1/2}A(B^+)^{1/2}\preceq \mathbf{I}
         $$
         于是$(B^+)^{1/2}A(B^+)^{1/2}$的特征值在$[0,1]$之间，故$[(B^+)^{1/2}A(B^+)^{1/2}]^2\preceq (B^+)^{1/2}A(B^+)^{1/2}$。所以
         $$
         AB^+A=B^{1/2}[(B^+)^{1/2}A(B^+)^{1/2}]^2B^{1/2}\preceq B^{1/2}(B^+)^{1/2}A(B^+)^{1/2}B^{1/2}=A
         $$
 
-        > 这里再补充一些关于Loewner序的结论，证明留给读者：设$A\preceq B$，则：
-        > 1. $\text{tr}(A)\leq\text{tr}(B)$；
+        > 这里再补充一些关于Löwner序的结论，证明留给读者：设$A\preceq B$，则：
+        > 1. $\operatorname{tr}(A)\leq\operatorname{tr}(B)$；
         > 2. $A$的最大（最小）特征值小于等于$B$的最大（最小）特征值；
         > 3. $|A|\leq|B|$；
         > 4. $\mathcal{M}(A)\subseteq\mathcal{M}(B)$；
@@ -172,24 +172,24 @@ cover: ./线性模型-练习题集/lm.png
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      设$\boldsymbol{X}$是一个随机向量，证明：$\boldsymbol{X}$非奇异当且仅当不存在确定性向量$\boldsymbol{a}\neq\mathbf{0}$和$\boldsymbol{b}$使得$\boldsymbol{a}^\top\boldsymbol{X}=\boldsymbol{b}$几乎必然成立。
+      设$\boldsymbol{X}$是一个随机向量，证明：$\boldsymbol{X}$非奇异当且仅当不存在确定性向量$\boldsymbol{a}\neq\boldsymbol{0}$和常数$b$使得$\boldsymbol{a}^\top\boldsymbol{X}=b$几乎必然成立。
       > 补充定义：$\boldsymbol{X}$非奇异是指其协方差矩阵非奇异（属于正定矩阵）。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
-        必要性（用反证法证明）：假设存在确定性向量$\boldsymbol{a}\neq\mathbf{0}$和$\boldsymbol{b}$使得$\boldsymbol{a}^\top\boldsymbol{X}=\boldsymbol{b},\ \text{a.s.}$，那么有$0=\mathrm{Var}(b)=\mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X})=\boldsymbol{a}^\top\Sigma\boldsymbol{a}$。而如果$\boldsymbol{X}$非奇异，那么$\Sigma$为正定矩阵，产生矛盾，故假设不成立。
+        必要性（用反证法证明）：假设存在确定性向量$\boldsymbol{a}\neq\boldsymbol{0}$和常数$b$使得$\boldsymbol{a}^\top\boldsymbol{X}=b,\ \text{a.s.}$，那么有$0=\mathrm{Var}(b)=\mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X})=\boldsymbol{a}^\top\Sigma\boldsymbol{a}$。而如果$\boldsymbol{X}$非奇异，那么$\Sigma$为正定矩阵，产生矛盾，故假设不成立。
 
-        充分性（同样用反证法）：假设$\boldsymbol{X}$奇异，那么一定存在非零向量$\boldsymbol{a}$使得$\boldsymbol{a}^\top\Sigma\boldsymbol{a}=0$，因此$\mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X})=0$。由此可得一定存在一个$\boldsymbol{b}$使得$\boldsymbol{a}^\top\boldsymbol{X}=\boldsymbol{b}$几乎必然成立，产生矛盾。故假设不成立。
+        充分性（同样用反证法）：假设$\boldsymbol{X}$奇异，那么一定存在非零向量$\boldsymbol{a}$使得$\boldsymbol{a}^\top\Sigma\boldsymbol{a}=0$，因此$\mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X})=0$。由此可得一定存在一个常数$b$使得$\boldsymbol{a}^\top\boldsymbol{X}=b$几乎必然成立，产生矛盾。故假设不成立。
         
-        > 这个定理可以从几何角度理解：如果$\boldsymbol{a}^\top\boldsymbol{X}=\boldsymbol{b},\ \text{a.s.}$，那么说明$\boldsymbol{X}$的所有取值都落在一个低维平面上。而$\boldsymbol{X}$非奇异说明其取值覆盖所有维度，不会压缩到低维平面上。
+        > 这个定理可以从几何角度理解：如果$\boldsymbol{a}^\top\boldsymbol{X}=b,\ \text{a.s.}$，那么说明$\boldsymbol{X}$的所有取值都落在一个低维超平面上。而$\boldsymbol{X}$非奇异说明其取值覆盖所有维度，不会压缩到低维超平面上。
         </div>
       </details>
     </div>
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      设$X_1,\cdots,X_n\stackrel{i.i.d}{\sim}N(\mu,\sigma^2)$，记
+      设$X_1,\cdots,X_n\stackrel{\mathrm{i.i.d.}}{\sim}N(\mu,\sigma^2)$，记
       $$
       S^2 = \frac{1}{n-1} \sum_{i=1}^{n} (X_i - \overline{X})^2 ,\quad Q = \frac{1}{2(n-1)} \sum_{i=1}^{n-1} (X_{i+1} - X_i)^2 .
       $$
@@ -201,17 +201,17 @@ cover: ./线性模型-练习题集/lm.png
         $$
         \begin{aligned}
         \mathrm{Var}(Q)&=\frac{1}{4(n-1)^2}\mathrm{Var}\left(\sum_{i=1}^{n-1}(X_{i+1}-X_i)^2\right)\\
-        &=\frac{1}{4(n-1)^2}\left(\sum_{i=1}^{n-1} \text{Var}\left( (X_{i+1} - X_i)^2 \right) + 2 \sum_{i<j} \text{Cov}\left( (X_{i+1} - X_i)^2, (X_{j+1} - X_j)^2 \right)\right)
+        &=\frac{1}{4(n-1)^2}\left(\sum_{i=1}^{n-1} \mathrm{Var}\left( (X_{i+1} - X_i)^2 \right) + 2 \sum_{i<j} \mathrm{Cov}\left( (X_{i+1} - X_i)^2, (X_{j+1} - X_j)^2 \right)\right)
         \end{aligned}
         $$
-        而$\dfrac{X_{i+1}-X_i}{\sqrt{2\sigma^2}}\sim N(0,1)\Longrightarrow\dfrac{(X_{i+1}-X_i)^2}{2\sigma^2}\sim \chi^2(1)$，所以
+        而$\dfrac{X_{i+1}-X_i}{\sqrt{2\sigma^2}}\sim N(0,1)\Longrightarrow\dfrac{(X_{i+1}-X_i)^2}{2\sigma^2}\sim \chi^2_1$，所以
         $$
-        \text{Var}\left(\frac{(X_{i+1}-X_i)^2}{2\sigma^2}\right) = 2 \implies \frac{1}{4\sigma^4}\text{Var}((X_{i+1}-X_i)^2) = 2 \implies \text{Var}((X_{i+1}-X_i)^2) = 8\sigma^4
+        \mathrm{Var}\left(\frac{(X_{i+1}-X_i)^2}{2\sigma^2}\right) = 2 \implies \frac{1}{4\sigma^4}\mathrm{Var}((X_{i+1}-X_i)^2) = 2 \implies \mathrm{Var}((X_{i+1}-X_i)^2) = 8\sigma^4
         $$
         而对于协方差，当$|i-j|>1$时，没有公共项，故相互独立，协方差为$0$；当$|i-j|=1$时，
         $$
         \begin{aligned}
-        &\text{Cov}\left( (X_{i+1} - X_i)^2, (X_{i+2} - X_{i+1})^2 \right)\\
+        &\mathrm{Cov}\left( (X_{i+1} - X_i)^2, (X_{i+2} - X_{i+1})^2 \right)\\
         &=\mathbb{E}((X_{i+1} - X_i)^2(X_{i+2} - X_{i+1})^2)-\mathbb{E}((X_{i+1} - X_i)^2)\mathbb{E}((X_{i+2} - X_{i+1})^2)\\
         &=6\sigma^4-(2\sigma^2)^2=2\sigma^4
         \end{aligned}
@@ -220,7 +220,7 @@ cover: ./线性模型-练习题集/lm.png
         $$
         \mathrm{Var}(Q)=\frac{1}{4(n-1)^2}[(n-1)\cdot 8\sigma^4+2(n-2)\cdot 2\sigma^4]=\frac{3n-4}{(n-1)^2}\sigma^4
         $$
-        而$\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\Longrightarrow\mathrm{Var}\left(\dfrac{(n-1)S^2}{\sigma^2}\right)=2(n-1)\Longrightarrow\mathrm{Var}(S^2)=\dfrac{2\sigma^4}{n-1}$，于是
+        而$\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}\Longrightarrow\mathrm{Var}\left(\dfrac{(n-1)S^2}{\sigma^2}\right)=2(n-1)\Longrightarrow\mathrm{Var}(S^2)=\dfrac{2\sigma^4}{n-1}$，于是
         $$
         \lim_{n\to\infty}\frac{\mathrm{Var}(S^2)}{\mathrm{Var}(Q)}
         =
@@ -324,47 +324,47 @@ cover: ./线性模型-练习题集/lm.png
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      设$\boldsymbol{Y}\sim N_n(\boldsymbol{0},\mathbf{I}_n)$，且$\boldsymbol{A}$为对称矩阵。
+      设$\boldsymbol{Y}\sim N_n(\boldsymbol{0},\mathbf{I}_n)$，且$A$为对称矩阵。
 
-      1. 证明$\boldsymbol{Y}^\top\boldsymbol{A}\boldsymbol{Y}$的矩母函数为$[\det(\mathbf{I}_n-2t\boldsymbol{A})]^{-1/2}$。
-      2. 若$\boldsymbol{A}$是秩为$r$的幂等矩阵，证明其矩母函数为$(1-2t)^{-r/2}$。
-      3. 求$\boldsymbol{Y}\sim N_n(\boldsymbol{0},\boldsymbol{\Sigma})$的矩母函数。
+      1. 证明$\boldsymbol{Y}^\top A\boldsymbol{Y}$的矩母函数为$[\det(\mathbf{I}_n-2tA)]^{-1/2}$。
+      2. 若$A$是秩为$r$的幂等矩阵，证明其矩母函数为$(1-2t)^{-r/2}$。
+      3. 求$\boldsymbol{Y}\sim N_n(\boldsymbol{0},\Sigma)$的矩母函数。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
-        1. 证明：因为$\boldsymbol{A}$为实对称矩阵，因此存在正交矩阵$\boldsymbol{P}$使得$\boldsymbol{P}^\top\boldsymbol{AP}=\boldsymbol{\Lambda}=\operatorname{diag}(\lambda_1,\cdots,\lambda_n)$（即矩阵谱分解）。  
-            另一方面，作正交变换$\boldsymbol{Z}=\boldsymbol{P}^\top\boldsymbol{Y}=(Z_1,\cdots,Z_n)^\top$，则$\boldsymbol{Z}\sim N_n(\mathbf{0},\boldsymbol{P}^\top\mathbf{I}_n\boldsymbol{P})=N_n(\mathbf{0},\mathbf{I}_n)$，因此
+        1. 证明：因为$A$为实对称矩阵，因此存在正交矩阵$P$使得$P^\top AP=\Lambda=\operatorname{diag}(\lambda_1,\cdots,\lambda_n)$（即矩阵谱分解）。  
+            另一方面，作正交变换$\boldsymbol{Z}=P^\top\boldsymbol{Y}=(Z_1,\cdots,Z_n)^\top$，则$\boldsymbol{Z}\sim N_n(\boldsymbol{0},P^\top\mathbf{I}_n P)=N_n(\boldsymbol{0},\mathbf{I}_n)$，因此
             $$
-            Z_i\stackrel{i.i.d}{\sim}N(0,1)\Longrightarrow Z_i^2\stackrel{i.i.d}{\sim}\chi^2(1)
+            Z_i\stackrel{\mathrm{i.i.d.}}{\sim}N(0,1)\Longrightarrow Z_i^2\stackrel{\mathrm{i.i.d.}}{\sim}\chi^2_1
             $$
             再将正交变换代入二次型，得
             $$
-            \boldsymbol{Y}^\top\boldsymbol{A}\boldsymbol{Y}=\boldsymbol{Z}^\top\boldsymbol{P}^\top\boldsymbol{APZ}=\boldsymbol{Z}^\top\boldsymbol{\Lambda}\boldsymbol{Z}=\sum_{i=1}^n\lambda_iZ_i^2
+            \boldsymbol{Y}^\top A\boldsymbol{Y}=\boldsymbol{Z}^\top P^\top AP\boldsymbol{Z}=\boldsymbol{Z}^\top\Lambda\boldsymbol{Z}=\sum_{i=1}^n\lambda_iZ_i^2
             $$
             故
             $$
             \begin{aligned}
-            M_{\boldsymbol{Y}^\top\boldsymbol{A}\boldsymbol{Y}}(t) &= \mathbb{E}\left[\exp\left(t\sum_{i=1}^n \lambda_i Z_i^2\right)\right] = \prod_{i=1}^n \mathbb{E}\left[e^{t\lambda_i Z_i^2}\right]\\
+            M_{\boldsymbol{Y}^\top A\boldsymbol{Y}}(t) &= \mathbb{E}\left[\exp\left(t\sum_{i=1}^n \lambda_i Z_i^2\right)\right] = \prod_{i=1}^n \mathbb{E}\left[e^{t\lambda_i Z_i^2}\right]\\
             &=\prod_{i=1}^n\int_{-\infty}^{+\infty} \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2}(1 - 2t\lambda_i)z^2}\, \mathrm{d}z\\
             &=\prod_{i=1}^n (1 - 2t\lambda_i)^{-1/2}=\left[\prod_{i=1}^n (1 - 2t\lambda_i)\right]^{-1/2}
             \end{aligned}
             $$
             而
             $$
-            \det(\mathbf{I}_n-2t\boldsymbol{A})=\det(\boldsymbol{P}^\top(\mathbf{I}_n-2t\boldsymbol{A})\boldsymbol{P})=\det(\mathbf{I}_n-2t\boldsymbol{\Lambda})=\prod_{i=1}^n(1-2t\lambda_i)
+            \det(\mathbf{I}_n-2tA)=\det(P^\top(\mathbf{I}_n-2tA)P)=\det(\mathbf{I}_n-2t\Lambda)=\prod_{i=1}^n(1-2t\lambda_i)
             $$
             因此命题得证。
-        2. 证明：因为$\boldsymbol{A}$为幂等矩阵，所以其特征值只能为$0$和$1$。又因为其秩为$r$，因此$\lambda_1,\cdots,\lambda_n$中有$r$个$1$和$n-r$个$0$。于是
+        2. 证明：因为$A$为幂等矩阵，所以其特征值只能为$0$和$1$。又因为其秩为$r$，因此$\lambda_1,\cdots,\lambda_n$中有$r$个$1$和$n-r$个$0$。于是
             $$
             \prod_{i=1}^n(1-2t\lambda_i)=(1-2t)^r\cdot(1-0)^{n-r}=(1-2t)^r
             $$
             故矩母函数为$(1-2t)^{-r/2}$。
-        3. 因为$\boldsymbol{\Sigma}$为半正定矩阵，所以存在$\boldsymbol{C}$使得$\boldsymbol{CC}^\top=\boldsymbol{\Sigma}$。那么$\boldsymbol{Y}\stackrel{d}{=}\boldsymbol{CZ}$，故
+        3. 因为$\Sigma$为半正定矩阵，所以存在$C$使得$CC^\top=\Sigma$。令$\boldsymbol{Z}\sim N_n(\boldsymbol{0},\mathbf{I}_n)$，那么$\boldsymbol{Y}\stackrel{d}{=}C\boldsymbol{Z}$，故
             $$
             \begin{aligned}
-            M_{\boldsymbol{Y}}(\boldsymbol{t}) &= E\left[e^{\boldsymbol{t}^\top\boldsymbol{Y}}\right] = E\left[e^{\boldsymbol{t}^\top\boldsymbol{C}\boldsymbol{Z}}\right] = E\left[e^{(\boldsymbol{C}^\top\boldsymbol{t})^\top\boldsymbol{Z}}\right]\\
-            &=\exp\left(\frac{1}{2}\boldsymbol{t}^\top\boldsymbol{C}\boldsymbol{C}^\top\boldsymbol{t}\right) = \exp\left(\frac{1}{2}\boldsymbol{t}^\top\boldsymbol{\Sigma}\boldsymbol{t}\right).
+            M_{\boldsymbol{Y}}(\boldsymbol{t}) &= \mathbb{E}\left[e^{\boldsymbol{t}^\top\boldsymbol{Y}}\right] = \mathbb{E}\left[e^{\boldsymbol{t}^\top C\boldsymbol{Z}}\right] = \mathbb{E}\left[e^{(C^\top\boldsymbol{t})^\top\boldsymbol{Z}}\right]\\
+            &=\exp\left(\frac{1}{2}\boldsymbol{t}^\top CC^\top\boldsymbol{t}\right) = \exp\left(\frac{1}{2}\boldsymbol{t}^\top\Sigma\boldsymbol{t}\right).
             \end{aligned}
             $$
         </div>
@@ -373,29 +373,29 @@ cover: ./线性模型-练习题集/lm.png
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      设$\boldsymbol{Y}\sim N_n(\boldsymbol{\mu},\boldsymbol{\Sigma})$，$\boldsymbol{\Sigma}$为半正定矩阵，证明：$(\boldsymbol{Y}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^-(\boldsymbol{Y}-\boldsymbol{\mu})\sim\chi^2_r$，其中$r=\text{rank}(\boldsymbol{\Sigma})$。
+      设$\boldsymbol{Y}\sim N_n(\boldsymbol{\mu},\Sigma)$，$\Sigma$为半正定矩阵，证明：$(\boldsymbol{Y}-\boldsymbol{\mu})^\top\Sigma^-(\boldsymbol{Y}-\boldsymbol{\mu})\sim\chi^2_r$，其中$r=\operatorname{rank}(\Sigma)$。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
-        证明：因为$\boldsymbol{\Sigma}$为半正定矩阵，且$\text{rank}(\boldsymbol{\Sigma})=r$，所以可以进行分解：$\boldsymbol{\Sigma}=\boldsymbol{BB}^\top$，其中$\boldsymbol{B}\in\R^{n\times r}$且列满秩。  
-        另设$\boldsymbol{Z}\sim N_n(\mathbf{0},\mathbf{1}_n)$，那么
+        证明：因为$\Sigma$为半正定矩阵，且$\operatorname{rank}(\Sigma)=r$，所以可以进行分解：$\Sigma=BB^\top$，其中$B\in\mathbb{R}^{n\times r}$且列满秩。  
+        另设$\boldsymbol{Z}\sim N_r(\boldsymbol{0},\mathbf{I}_r)$，那么
         $$
-        \boldsymbol{BZ}\sim N_n(\mathbf{0},\boldsymbol{\Sigma})\Longrightarrow\boldsymbol{BZ}\stackrel{d}{=}\boldsymbol{Y}-\boldsymbol{\mu}
+        B\boldsymbol{Z}\sim N_n(\boldsymbol{0},\Sigma)\Longrightarrow B\boldsymbol{Z}\stackrel{d}{=}\boldsymbol{Y}-\boldsymbol{\mu}
         $$
         于是
         $$
-        (\boldsymbol{Y}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^-(\boldsymbol{Y}-\boldsymbol{\mu})\stackrel{d}{=}(\boldsymbol{BZ})^\top\boldsymbol{\Sigma}^-(\boldsymbol{BZ})=\boldsymbol{Z}^\top(\boldsymbol{B}^\top\boldsymbol{\Sigma}^-\boldsymbol{B})\boldsymbol{Z}
+        (\boldsymbol{Y}-\boldsymbol{\mu})^\top\Sigma^-(\boldsymbol{Y}-\boldsymbol{\mu})\stackrel{d}{=}(B\boldsymbol{Z})^\top\Sigma^-(B\boldsymbol{Z})=\boldsymbol{Z}^\top(B^\top\Sigma^- B)\boldsymbol{Z}
         $$
         又因为
         $$
         \begin{aligned}
-        &\mathbf{B}\mathbf{B}^{\top}\boldsymbol{\Sigma}^{-}\mathbf{B}\mathbf{B}^{\top} = \mathbf{B}\mathbf{B}^{\top} \\
-        \Longrightarrow&(\mathbf{B}^{\top}\mathbf{B})^{-1}\mathbf{B}^{\top}(\mathbf{B}\mathbf{B}^{\top}\boldsymbol{\Sigma}^{-}\mathbf{B}\mathbf{B}^{\top})\mathbf{B}(\mathbf{B}^{\top}\mathbf{B})^{-1} = (\mathbf{B}^{\top}\mathbf{B})^{-1}\mathbf{B}^{\top}(\mathbf{B}\mathbf{B}^{\top})\mathbf{B}(\mathbf{B}^{\top}\mathbf{B})^{-1} \\
-        \Longrightarrow&\mathbf{B}^{\top}\boldsymbol{\Sigma}^{-}\mathbf{B} = \mathbf{I}_{r}
+        &BB^{\top}\Sigma^{-}BB^{\top} = BB^{\top} \\
+        \Longrightarrow&(B^{\top}B)^{-1}B^{\top}(BB^{\top}\Sigma^{-}BB^{\top})B(B^{\top}B)^{-1} = (B^{\top}B)^{-1}B^{\top}(BB^{\top})B(B^{\top}B)^{-1} \\
+        \Longrightarrow&B^{\top}\Sigma^{-}B = \mathbf{I}_{r}
         \end{aligned}
         $$
-        因此$\displaystyle(\boldsymbol{Y}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^-(\boldsymbol{Y}-\boldsymbol{\mu})\stackrel{d}{=}\boldsymbol{Z}^\top\boldsymbol{Z}=\sum_{i=1}^rZ_i^2\sim\chi^2_r$。
+        因此$\displaystyle(\boldsymbol{Y}-\boldsymbol{\mu})^\top\Sigma^-(\boldsymbol{Y}-\boldsymbol{\mu})\stackrel{d}{=}\boldsymbol{Z}^\top\boldsymbol{Z}=\sum_{i=1}^r Z_i^2\sim\chi^2_r$。
         </div>
       </details>
     </div>
@@ -406,7 +406,7 @@ cover: ./线性模型-练习题集/lm.png
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
       设$(\boldsymbol{x}^\top,Y)^\top$是一个密度函数为$d(\boldsymbol{x}^\top,y)$的$p+1$维随机向量。
-      1. 证明：对某个给定函数$f$，有$\mathbf{E}(Y|\boldsymbol{x})=f(\boldsymbol{x})$，当且仅当$Y$关于$\boldsymbol{x}$的条件密度函数具有形式$h(y-f(\boldsymbol{x});\boldsymbol{x})$，其中对任意固定的$\boldsymbol{x}$，$h(\cdot;\boldsymbol{x})$是某个均值为零的密度函数。
+      1. 证明：对某个给定函数$f$，有$\mathbb{E}(Y|\boldsymbol{x})=f(\boldsymbol{x})$，当且仅当$Y$关于$\boldsymbol{x}$的条件密度函数具有形式$h(y-f(\boldsymbol{x});\boldsymbol{x})$，其中对任意固定的$\boldsymbol{x}$，$h(\cdot;\boldsymbol{x})$是某个均值为零的密度函数。
       2. 给出使$f$为线性函数的条件。
       3. 给出使$Y$关于$\boldsymbol{x}$的条件方差为常数的条件。
       </div>
@@ -414,9 +414,9 @@ cover: ./线性模型-练习题集/lm.png
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         记边缘概率密度函数$\displaystyle d_{\boldsymbol{x}}(\boldsymbol{x})=\int_{-\infty}^\infty d(\boldsymbol{x}^\top,y)\mathrm{d}y$，条件概率密度函数$g(y|\boldsymbol{x})=\dfrac{d(\boldsymbol{x}^\top,y)}{d_{\boldsymbol{x}}(\boldsymbol{x})}$。【默认条件期望存在】
-        1. 必要性：若对给定函数$f$有$\mathbf{E}(Y|\boldsymbol{x})=f(\boldsymbol{x})$，那么定义
+        1. 必要性：若对给定函数$f$有$\mathbb{E}(Y|\boldsymbol{x})=f(\boldsymbol{x})$，那么定义
             $$
-            h(u;\boldsymbol{x})=g(u+f(\boldsymbol{x})|\boldsymbol{x}),\quad u\in\R
+            h(u;\boldsymbol{x})=g(u+f(\boldsymbol{x})|\boldsymbol{x}),\quad u\in\mathbb{R}
             $$
             则$g(y|\boldsymbol{x})=h(y-f(\boldsymbol{x});\boldsymbol{x})$。下证对任意$\boldsymbol{x}$，$h(\cdot;\boldsymbol{x})$是均值$0$的概率密度函数：
             + 非负性：显然满足；
@@ -431,7 +431,7 @@ cover: ./线性模型-练习题集/lm.png
                 &= \int_{-\infty}^{\infty} \big(y - f(\boldsymbol{x})\big)\, g(y|\boldsymbol{x})\,\mathrm{d}y \\[2pt]
                 &= \int_{-\infty}^{\infty} y\, g(y|\boldsymbol{x})\,\mathrm{d}y
                   - f(\boldsymbol{x}) \int_{-\infty}^{\infty} g(y|\boldsymbol{x})\,\mathrm{d}y \\[2pt]
-                &= \mathbf{E}(Y|\boldsymbol{x}) - f(\boldsymbol{x})\cdot 1 = 0
+                &= \mathbb{E}(Y|\boldsymbol{x}) - f(\boldsymbol{x})\cdot 1 = 0
                 \end{aligned}
                 $$
             于是必要性成立。   
@@ -442,7 +442,7 @@ cover: ./线性模型-练习题集/lm.png
             则有
             $$
             \begin{aligned}
-            \mathbf{E}(Y|\boldsymbol{x})
+            \mathbb{E}(Y|\boldsymbol{x})
             &= \int_{-\infty}^{\infty} y\, h\big(y - f(\boldsymbol{x});\boldsymbol{x}\big)\,\mathrm{d}y \\[2pt]
             &= \int_{-\infty}^{\infty} \big(u + f(\boldsymbol{x})\big)\, h(u;\boldsymbol{x})\,\mathrm{d}u \\[2pt]
             &= \int_{-\infty}^{\infty} u\, h(u;\boldsymbol{x})\,\mathrm{d}u
@@ -450,25 +450,25 @@ cover: ./线性模型-练习题集/lm.png
             &= 0 + f(\boldsymbol{x})\cdot 1 = f(\boldsymbol{x})
             \end{aligned}
             $$
-        2. 充要条件：条件密度具有形式$g(y|\boldsymbol{x})=h(y-\alpha-\boldsymbol{\beta}^\top\boldsymbol{x};\boldsymbol{x})$，即模型可写作
+        2. 充要条件：条件密度具有形式$g(y|\boldsymbol{x})=h(y-\beta_0-\boldsymbol{x}^\top\boldsymbol{\beta}_c;\boldsymbol{x})$，即模型可写作
             $$
-            Y=\alpha+\boldsymbol{\beta}^\top\boldsymbol{x}+\epsilon,\quad\mathbb{E}(\epsilon|\boldsymbol{x})=0
+            Y=\beta_0+\boldsymbol{x}^\top\boldsymbol{\beta}_c+\epsilon,\quad\mathbb{E}(\epsilon|\boldsymbol{x})=0
             $$
-            充分条件：$(\boldsymbol{x}^\top,Y)^\top\sim N_{p+1}(\boldsymbol{\mu},\boldsymbol{\Sigma})$且$\boldsymbol{\Sigma}_{\boldsymbol{xx}}$正定，则
+            充分条件：$(\boldsymbol{x}^\top,Y)^\top\sim N_{p+1}(\boldsymbol{\mu},\Sigma)$且$\Sigma_{\boldsymbol{xx}}$正定，则
             $$
-            \mathbf{E}(Y|\boldsymbol{x})
-            = \mu_Y + \boldsymbol{\Sigma}_{Yx}\boldsymbol{\Sigma}_{xx}^{-1}\big(\boldsymbol{x}-\boldsymbol{\mu}_x\big)
+            \mathbb{E}(Y|\boldsymbol{x})
+            = \mu_Y + \Sigma_{Y\boldsymbol{x}}\Sigma_{\boldsymbol{xx}}^{-1}\big(\boldsymbol{x}-\boldsymbol{\mu}_{\boldsymbol{x}}\big)
             $$
             是关于$\boldsymbol{x}$的线性函数。
         3. 充要条件：因为条件方差
             $$
-            \mathrm{Var}(Y|\boldsymbol{x}) = \mathbf{E}\big[(Y - f(\boldsymbol{x}))^2 |\boldsymbol{x}\big] = \int_{-\infty}^{\infty} \big(y - f(\boldsymbol{x})\big)^2 h\big(y - f(\boldsymbol{x}); \boldsymbol{x}\big)\,\mathrm{d}y = \int_{-\infty}^{\infty} u^2 h(u; \boldsymbol{x})\,\mathrm{d}u
+            \mathrm{Var}(Y|\boldsymbol{x}) = \mathbb{E}\big[(Y - f(\boldsymbol{x}))^2 |\boldsymbol{x}\big] = \int_{-\infty}^{\infty} \big(y - f(\boldsymbol{x})\big)^2 h\big(y - f(\boldsymbol{x}); \boldsymbol{x}\big)\,\mathrm{d}y = \int_{-\infty}^{\infty} u^2 h(u; \boldsymbol{x})\,\mathrm{d}u
             $$
             因此要使其为常数，应使零均值密度函数$h(\cdot; \boldsymbol{x})$的二阶矩存在且与$\boldsymbol{x}$无关。
 
-            充分条件：$(\boldsymbol{x}^\top,Y)^\top\sim N_{p+1}(\boldsymbol{\mu},\boldsymbol{\Sigma})$且$\boldsymbol{\Sigma}_{\boldsymbol{xx}}$正定，则
+            充分条件：$(\boldsymbol{x}^\top,Y)^\top\sim N_{p+1}(\boldsymbol{\mu},\Sigma)$且$\Sigma_{\boldsymbol{xx}}$正定，则
             $$
-            \mathrm{Var}(Y|\boldsymbol{x}) = \sigma_Y^2 - \boldsymbol{\Sigma}_{Y\boldsymbol{x}}\boldsymbol{\Sigma}_{\boldsymbol{x}\boldsymbol{x}}^{-1}\boldsymbol{\Sigma}_{\boldsymbol{x}Y}
+            \mathrm{Var}(Y|\boldsymbol{x}) = \Sigma_{YY} - \Sigma_{Y\boldsymbol{x}}\Sigma_{\boldsymbol{xx}}^{-1}\Sigma_{\boldsymbol{x}Y}
             $$
             为常数。
         </div>
@@ -505,26 +505,26 @@ cover: ./线性模型-练习题集/lm.png
 <div class="quiz-group">
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      【低效设计】考虑简单线性回归模型$Y_i=\beta_0+x_i\beta_1+\epsilon,i=1,\cdots,n$，其中$x_i$为标量，且$i\geq m$时都取值$x_m$。
-      1. 讨论$n\to\infty$时$\mathrm{Var}(\hat{\beta}_0^{\text{LS}}),\mathrm{Var}(\hat{\beta}_1^{\text{LS}})$和$\mathrm{Var}(\hat{\beta}_0^{\text{LS}}+x_m\hat{\beta}_1^{\text{LS}})$的极限；
-      2. 给出$\displaystyle\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_0^{\text{LS}})=\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_1^{\text{LS}})=0$的条件，并解释其原理。
+      【低效设计】考虑简单线性回归模型$Y_i=\beta_0+x_i\beta_1+\epsilon_i,\ i=1,\cdots,n$，其中$\epsilon_i\sim(0,\sigma^2)$彼此不相关，$x_i$为标量，且$i\geq m$时都取值$x_m$。
+      1. 讨论$n\to\infty$时$\mathrm{Var}(\hat{\beta}_{0,\mathrm{LS}}),\mathrm{Var}(\hat{\beta}_{1,\mathrm{LS}})$和$\mathrm{Var}(\hat{\beta}_{0,\mathrm{LS}}+x_m\hat{\beta}_{1,\mathrm{LS}})$的极限；
+      2. 给出$\displaystyle\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_{0,\mathrm{LS}})=\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_{1,\mathrm{LS}})=0$的条件，并解释其原理。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         1. 记$\displaystyle S_{xx}=\sum_{i=1}^n(x_i-\overline{x})^2,S_{xy}=\sum_{i=1}^n(x_i-\overline{x})(Y_i-\overline{Y})$，则
             $$
-            \hat{\beta}_1^{\text{LS}}=\frac{S_{xy}}{S_{xx}},\quad \hat{\beta}_0^{\text{LS}}=\overline{Y}-\hat{\beta}_1^{\text{LS}}\overline{x}
+            \hat{\beta}_{1,\mathrm{LS}}=\frac{S_{xy}}{S_{xx}},\quad \hat{\beta}_{0,\mathrm{LS}}=\overline{Y}-\hat{\beta}_{1,\mathrm{LS}}\overline{x}
             $$
             于是
             $$
             \begin{aligned}
-            \mathrm{Var}(\hat{\beta}_1^{\text{LS}})&=\mathrm{Var}\left(\frac{\sum_{i=1}^n(x_i-\overline{x})Y_i}{S_{xx}}\right)=\sigma^2\sum_{i=1}^n\frac{(x_i-\overline{x})^2}{S_{xx}^2}=\frac{\sigma^2}{S_{xx}},\\
-            \mathrm{Var}(\hat{\beta}_0^{\text{LS}})&=\sum_i\left[\frac{1}{n}-\frac{\overline{x}(x_i-\overline{x})}{S_{xx}}\right]Y_i\\
-            &=\sigma^2\sum_i\left[\frac{1}{n^{2}}-\frac{2\overline{x}(x_i-\overline{x})}{nS_{xx}}+\frac{\overline{x}^{2}(x_i-\overline{x})^{2}}{S_{xx}^{2}}\right]\\
+            \mathrm{Var}(\hat{\beta}_{1,\mathrm{LS}})&=\mathrm{Var}\left(\frac{\sum_{i=1}^n(x_i-\overline{x})Y_i}{S_{xx}}\right)=\sigma^2\sum_{i=1}^n\frac{(x_i-\overline{x})^2}{S_{xx}^2}=\frac{\sigma^2}{S_{xx}},\\
+            \mathrm{Var}(\hat{\beta}_{0,\mathrm{LS}})&=\mathrm{Var}\left(\sum_{i=1}^n\left[\frac{1}{n}-\frac{\overline{x}(x_i-\overline{x})}{S_{xx}}\right]Y_i\right)\\
+            &=\sigma^2\sum_{i=1}^n\left[\frac{1}{n^{2}}-\frac{2\overline{x}(x_i-\overline{x})}{nS_{xx}}+\frac{\overline{x}^{2}(x_i-\overline{x})^{2}}{S_{xx}^{2}}\right]\\
             &=\sigma^{2}\left(\frac{1}{n}+\frac{\overline{x}^{2}}{S_{xx}}\right),\\
-            \mathrm{Var}(\hat{\beta}_0^{\text{LS}}+x_m\hat{\beta}_1^{\text{LS}})&=\mathrm{Var}(\overline{Y}+\hat{\beta}_1(x_m-\overline{x}))\\
-            &=\mathrm{Var}(\overline{Y})+\mathrm{Var}\left(\hat{\beta}_1(x_m-\overline{x})\right)+\underbrace{\mathrm{Cov}(\overline{Y},\hat{\beta}_1)}_{=0}(x_m-\overline{x})\\
+            \mathrm{Var}(\hat{\beta}_{0,\mathrm{LS}}+x_m\hat{\beta}_{1,\mathrm{LS}})&=\mathrm{Var}\big(\overline{Y}+\hat{\beta}_{1,\mathrm{LS}}(x_m-\overline{x})\big)\\
+            &=\mathrm{Var}(\overline{Y})+\mathrm{Var}\left(\hat{\beta}_{1,\mathrm{LS}}(x_m-\overline{x})\right)+2\underbrace{\mathrm{Cov}(\overline{Y},\hat{\beta}_{1,\mathrm{LS}})}_{=0}(x_m-\overline{x})\\
             &=\frac{\sigma^{2}}{n}+\frac{\sigma^{2}(x_m-\overline{x})^{2}}{S_{xx}}.
             \end{aligned}
             $$
@@ -535,14 +535,14 @@ cover: ./线性模型-练习题集/lm.png
             因此
             $$
             \begin{aligned}
-            &\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_0^{\text{LS}})=\frac{\sigma^2x_m^2}{D},\quad \lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_1^{\text{LS}})=\frac{\sigma^2}{D},\\
-            &\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_0^{\text{LS}}+x_m\hat{\beta}_1^{\text{LS}})=0.
+            &\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_{0,\mathrm{LS}})=\frac{\sigma^2x_m^2}{D},\quad \lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_{1,\mathrm{LS}})=\frac{\sigma^2}{D},\\
+            &\lim_{n\to\infty}\mathrm{Var}(\hat{\beta}_{0,\mathrm{LS}}+x_m\hat{\beta}_{1,\mathrm{LS}})=0.
             \end{aligned}
             $$
         2. 由上一问结果可得
             $$
-            \lim_{n\to\infty}\operatorname{Var}(\hat{\beta}_0^{LS})
-            =\lim_{n\to\infty}\operatorname{Var}(\hat{\beta}_1^{LS})=0
+            \lim_{n\to\infty}\operatorname{Var}(\hat{\beta}_{0,\mathrm{LS}})
+            =\lim_{n\to\infty}\operatorname{Var}(\hat{\beta}_{1,\mathrm{LS}})=0
             \iff S_{xx,n}\to\infty,\ 
             \frac{\overline{x}_n^{2}}{S_{xx,n}}\to 0
             $$
@@ -556,66 +556,60 @@ cover: ./线性模型-练习题集/lm.png
       考虑线性回归模型
       $$
       \begin{cases}
-      \boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\beta}+\epsilon,\quad \epsilon\sim(0,\sigma^2\mathbf{I}_n);\\
+      \boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\beta}+\boldsymbol{\epsilon},\quad \boldsymbol{\epsilon}\sim(\boldsymbol{0},\sigma^2\mathbf{I}_n);\\
       A\boldsymbol{\beta}=\boldsymbol{c},
       \end{cases}
       $$
       其中$A$行满秩。记$\hat{\boldsymbol{Y}}_R=\boldsymbol{X}\hat{\boldsymbol{\beta}}_R$为线性约束下最小二乘估计对应的拟合值，$\hat{\boldsymbol{Y}}=\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$为无约束最小二乘估计对应的拟合值。若$\boldsymbol{X}$列满秩，试证明：
-      1. $\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}_R\|^2=\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2+\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$；【这里$\|\cdot\|$表示Frobenius范数】
-      2. 若$\epsilon$服从正态分布，则$\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2$与$\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$相互独立；
-      3. $\dfrac{\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}_R\|^2}{\sigma^2}\sim\chi^2(\text{rank}(A))$。
+      1. $\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}_R\|^2=\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2+\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$；
+      2. 若$\boldsymbol{\epsilon}$服从正态分布，则$\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2$与$\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$相互独立；
+      3. 在第 2 问正态假设下，$\dfrac{\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2}{\sigma^2}\sim\chi^2_{\operatorname{rank}(A)}$。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
         1. 证明：线性回归的约束最小二乘法得到的参数估计为
             $$
-            \hat{\boldsymbol{\beta}}_R = \hat{\boldsymbol{\beta}}_{\text{LS}} - (\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top [A(\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top]^{-1} (A\hat{\boldsymbol{\beta}} - \boldsymbol{c})
+            \hat{\boldsymbol{\beta}}_R = \hat{\boldsymbol{\beta}}_{\mathrm{LS}} - (\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top \left[A(\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top\right]^{-1} (A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c})
             $$
             因此
             $$
             \begin{aligned}
             \boldsymbol{Y} - \hat{\boldsymbol{Y}}_R &= \boldsymbol{Y} - \boldsymbol{X}\hat{\boldsymbol{\beta}}_R \\
-            &= \boldsymbol{Y} - \boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}} + \boldsymbol{X}(\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top [A(\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top]^{-1} (A\hat{\boldsymbol{\beta}} - \boldsymbol{c}) \\
-            &= \boldsymbol{Y} - \hat{\boldsymbol{Y}} + \hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R
+            &= \boldsymbol{Y} - \boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}} + \boldsymbol{X}(\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top \left[A(\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top\right]^{-1} (A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}) \\
+            &= (\boldsymbol{Y} - \hat{\boldsymbol{Y}}) + (\hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R)
             \end{aligned}
             $$
-            又因为$\boldsymbol{Y} - \hat{\boldsymbol{Y}}=\boldsymbol{NY}$，于是
+            又因为$\boldsymbol{Y} - \hat{\boldsymbol{Y}}=\boldsymbol{N}_X\boldsymbol{Y}$，且$\boldsymbol{N}_X\boldsymbol{X}=\boldsymbol{0}$，于是
             $$
-            (\boldsymbol{Y} - \hat{\boldsymbol{Y}})^\top (\hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R) = \boldsymbol{Y}^\top \boldsymbol{N} \boldsymbol{X} (\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top [A(\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top]^{-1} (A\hat{\boldsymbol{\beta}} - \boldsymbol{c}) = 0.
+            (\boldsymbol{Y} - \hat{\boldsymbol{Y}})^\top (\hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R) = \boldsymbol{Y}^\top \boldsymbol{N}_X \boldsymbol{X} (\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top \left[A(\boldsymbol{X}^\top \boldsymbol{X})^{-1} A^\top\right]^{-1} (A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}) = 0.
             $$
-            因此$\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}_R\|^2=\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2+\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$。
-        2. 因为
+            因此$\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}_R\|^2=\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2+\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$（即$\mathrm{RSS}_R=\mathrm{RSS}+\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$）。
+        2. 记$A_1=\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top$，则$\boldsymbol{P}_{A_1}=A_1(A_1^\top A_1)^{-1}A_1^\top=\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top]^{-1}A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$为投影矩阵，且在约束$A\boldsymbol{\beta}=\boldsymbol{c}$成立时，$\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R=\boldsymbol{P}_{A_1}\boldsymbol{\epsilon}$。因为
             $$
             \begin{aligned}
-            \boldsymbol{Y} - \hat{\boldsymbol{Y}} &= \boldsymbol{N}\boldsymbol{Y} = \boldsymbol{N}(\boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}) = \boldsymbol{N}\boldsymbol{\epsilon}\\
-            \Longrightarrow \|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2&=\boldsymbol{\epsilon}^\top \boldsymbol{N}^\top \boldsymbol{N} \boldsymbol{\epsilon} = \boldsymbol{\epsilon}^\top \boldsymbol{N} \boldsymbol{\epsilon}\\
-            \hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R &= (\boldsymbol{P} - \boldsymbol{P}_R)\boldsymbol{Y} = (\boldsymbol{P} - \boldsymbol{P}_R)(\boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon})\\
-            \Longrightarrow\|\hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R\|^2 &= \boldsymbol{\epsilon}^\top (\boldsymbol{P} - \boldsymbol{P}_R)^\top (\boldsymbol{P} - \boldsymbol{P}_R) \boldsymbol{\epsilon} = \boldsymbol{\epsilon}^\top (\boldsymbol{P} - \boldsymbol{P}_R) \boldsymbol{\epsilon}
+            \boldsymbol{Y} - \hat{\boldsymbol{Y}} &= \boldsymbol{N}_X\boldsymbol{Y} = \boldsymbol{N}_X(\boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}) = \boldsymbol{N}_X\boldsymbol{\epsilon} \Longrightarrow \|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2 = \boldsymbol{\epsilon}^\top \boldsymbol{N}_X \boldsymbol{\epsilon},\\
+            \hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R &= \boldsymbol{P}_{A_1}\boldsymbol{\epsilon} \Longrightarrow \|\hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R\|^2 = \boldsymbol{\epsilon}^\top \boldsymbol{P}_{A_1} \boldsymbol{\epsilon},
             \end{aligned}
             $$
-            而
+            且$\mathcal{M}(A_1)\subseteq\mathcal{M}(\boldsymbol{X})$，故$\boldsymbol{P}_X\boldsymbol{P}_{A_1}=\boldsymbol{P}_{A_1}$，从而
             $$
-            \begin{aligned}
-            \boldsymbol{N}(\boldsymbol{P} - \boldsymbol{P}_R) &= (\boldsymbol{I} - \boldsymbol{P})(\boldsymbol{P} - \boldsymbol{P}_R) \\[1ex]
-            &= \boldsymbol{P} - \boldsymbol{P}_R - \boldsymbol{P}^2 + \boldsymbol{P}\boldsymbol{P}_R \\[1ex]
-            &= \boldsymbol{P} - \boldsymbol{P}_R - \boldsymbol{P} + \boldsymbol{P}_R = \boldsymbol{0}
-            \end{aligned}
+            \boldsymbol{N}_X\boldsymbol{P}_{A_1} = (\mathbf{I}_n - \boldsymbol{P}_X)\boldsymbol{P}_{A_1} = \boldsymbol{P}_{A_1} - \boldsymbol{P}_{A_1} = \boldsymbol{0}.
             $$
-            由正态分布下二次型独立性定理，$\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2$与$\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$相互独立。
+            由正态分布下二次型独立性定理，$\|\boldsymbol{Y}-\hat{\boldsymbol{Y}}\|^2 \perp\!\!\!\perp \|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2$。
         3. 因为
             $$
-            \|\hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R\|^2 = (A\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{c})^\top \left[A(\boldsymbol{X}^\top \boldsymbol{X})^{-1}A^\top\right]^{-1} (A\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{c}),
+            \|\hat{\boldsymbol{Y}} - \hat{\boldsymbol{Y}}_R\|^2 = (A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c})^\top \left[A(\boldsymbol{X}^\top \boldsymbol{X})^{-1}A^\top\right]^{-1} (A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}),
             $$
-            而
+            而在$A\boldsymbol{\beta}=\boldsymbol{c}$下
             $$
-            A\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{c} \sim N(0, \sigma^2 A(\boldsymbol{X}^\top \boldsymbol{X})^{-1}A^\top),
+            A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c} \sim N\big(\boldsymbol{0}, \sigma^2 A(\boldsymbol{X}^\top \boldsymbol{X})^{-1}A^\top\big),
             $$
             所以
             $$
-            \left[\sigma^2 A(\boldsymbol{X}^\top \boldsymbol{X})^{-1}A^\top\right]^{-1/2} (A\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{c}) \sim N(0, \mathbf{I}_{\text{rank}(A)}).
+            \left[\sigma^2 A(\boldsymbol{X}^\top \boldsymbol{X})^{-1}A^\top\right]^{-1/2} (A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}) \sim N\big(\boldsymbol{0}, \mathbf{I}_{\operatorname{rank}(A)}\big),
             $$
-            于是命题得证。
+            故其模长平方$\dfrac{\|\hat{\boldsymbol{Y}}-\hat{\boldsymbol{Y}}_R\|^2}{\sigma^2}\sim\chi^2_{\operatorname{rank}(A)}$，命题得证。
         </div>
       </details>
     </div>
@@ -624,48 +618,47 @@ cover: ./线性模型-练习题集/lm.png
       <div class="quiz-question">
       设$\boldsymbol{X}=(\mathbf{1}_n,\tilde{\boldsymbol{X}}_{n\times(p-1)})$，证明：
       $$
-      \boldsymbol{P}_{\boldsymbol{X}} = \boldsymbol{P}_{\mathbf{1}_n} + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}} ,\quad \boldsymbol{N}_{\boldsymbol{X}} = \boldsymbol{N}_{\mathbf{1}_n} - \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}.
+      \boldsymbol{P}_X = \boldsymbol{P}_{\mathbf{1}_n} + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}} ,\quad \boldsymbol{N}_X = \boldsymbol{N}_{\mathbf{1}_n} - \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}.
       $$
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
-        证明：记矩阵$\boldsymbol{A}= \boldsymbol{P}_{\mathbf{1}_n} + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}} $，下面我们证明$\boldsymbol{A}$为对称幂等矩阵，且$\mathcal{M}(\boldsymbol{A})=\mathcal{M}(\boldsymbol{X})$（这样由正交子空间唯一性可得$\boldsymbol{A}=\boldsymbol{P_X}$）：
+        证明：记矩阵$A= \boldsymbol{P}_{\mathbf{1}_n} + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}} $，下面我们证明$A$为对称幂等矩阵，且$\mathcal{M}(A)=\mathcal{M}(\boldsymbol{X})$（这样由正交投影唯一性可得$A=\boldsymbol{P}_X$）：
         1. 对称性：显然满足；
-        2. 幂等性：$\boldsymbol{A}^2=\left(\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}\right)^{2}=\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\mathbf{1}_n}\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}=\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}=\boldsymbol{A}$
+        2. 幂等性：$A^2=\left(\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}\right)^{2}=\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\mathbf{1}_n}\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}=\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}=A$；
         3. 列空间相等：
             $$
             \begin{aligned}
-            \boldsymbol{A}\mathbf{1}_n
+            A\mathbf{1}_n
             &= \mathbf{1}_n + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}\mathbf{1}_n
             = \mathbf{1}_n + \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}\big(\tilde{\boldsymbol{X}}^{\top}\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}\big)^{-1}
-            \underbrace{\tilde{\boldsymbol{X}}^{\top}\boldsymbol{N}_{\mathbf{1}_n}\mathbf{1}_n}_{=\,0}
+            \underbrace{\tilde{\boldsymbol{X}}^{\top}\boldsymbol{N}_{\mathbf{1}_n}\mathbf{1}_n}_{=\,\boldsymbol{0}}
             = \mathbf{1}_n,\\
-            \boldsymbol{A}\tilde{\boldsymbol{X}}
+            A\tilde{\boldsymbol{X}}
             &= \boldsymbol{P}_{\mathbf{1}_n}\tilde{\boldsymbol{X}} + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}\tilde{\boldsymbol{X}}
             = \boldsymbol{P}_{\mathbf{1}_n}\tilde{\boldsymbol{X}} + \boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}\big(\boldsymbol{P}_{\mathbf{1}_n}\tilde{\boldsymbol{X}} + \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}\big)\\
-            &= \boldsymbol{P}_{\mathbf{1}_n}\tilde{\boldsymbol{X}} + \mathbf{0} + \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}
+            &= \boldsymbol{P}_{\mathbf{1}_n}\tilde{\boldsymbol{X}} + \boldsymbol{0} + \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}
             = \tilde{\boldsymbol{X}}
             \end{aligned}
             $$
-            于是$\boldsymbol{AX}=\boldsymbol{X}\Longrightarrow\mathcal{M}(\boldsymbol{X})\subseteq\mathcal{M}(\boldsymbol{A})$。另一方面，对任意$\boldsymbol{y}\in\R^n$，
+            于是$A\boldsymbol{X}=\boldsymbol{X}\Longrightarrow\mathcal{M}(\boldsymbol{X})\subseteq\mathcal{M}(A)$。另一方面，对任意$\boldsymbol{y}\in\mathbb{R}^n$，
             $$
-            \boldsymbol{Ay}=\mathbf{1}_n\boldsymbol{y}+\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}\boldsymbol{y}\Longrightarrow\mathcal{M}(\boldsymbol{A})\subseteq\mathcal{M}(\mathbf{1}_n)+\mathcal{M}(\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}})
+            A\boldsymbol{y}=\boldsymbol{P}_{\mathbf{1}_n}\boldsymbol{y}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}\boldsymbol{y}\Longrightarrow\mathcal{M}(A)\subseteq\mathcal{M}(\mathbf{1}_n)+\mathcal{M}(\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}})
             $$
             又因为
             $$
             \begin{aligned}
-            \mathbf{1} &= \boldsymbol{X}\boldsymbol{e}_1
-            = \boldsymbol{X}\begin{pmatrix}1\\ \mathbf{0}\end{pmatrix}
+            \mathbf{1}_n &= \boldsymbol{X}\begin{pmatrix}1\\ \boldsymbol{0}\end{pmatrix}
             \in \mathcal{M}(\boldsymbol{X}),\\[2mm]
-            \boldsymbol{N}_{\mathbf{1}}\tilde{\boldsymbol{X}}
-            &= \tilde{\boldsymbol{X}} - \boldsymbol{P}_{\mathbf{1}}\tilde{\boldsymbol{X}}
-            = \tilde{\boldsymbol{X}} - \mathbf{1}\cdot\tfrac{1}{n}\mathbf{1}^{\top}\tilde{\boldsymbol{X}}
-            = \boldsymbol{X}\begin{pmatrix}-\tfrac{1}{n}\mathbf{1}^{\top}\tilde{\boldsymbol{X}}\\[1mm] \boldsymbol{I}_{p-1}\end{pmatrix}
+            \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}
+            &= \tilde{\boldsymbol{X}} - \boldsymbol{P}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}
+            = \tilde{\boldsymbol{X}} - \mathbf{1}_n\cdot\tfrac{1}{n}\mathbf{1}_n^{\top}\tilde{\boldsymbol{X}}
+            = \boldsymbol{X}\begin{pmatrix}-\tfrac{1}{n}\mathbf{1}_n^{\top}\tilde{\boldsymbol{X}}\\[1mm] \mathbf{I}_{p-1}\end{pmatrix}
             \in \mathcal{M}(\boldsymbol{X}).
             \end{aligned}
             $$
-            于是$\mathcal{M}(\mathbf{1}_n)+\mathcal{M}(\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}})\subseteq\mathcal{M}(\boldsymbol{X})\Longrightarrow\mathcal{M}(\boldsymbol{A})=\mathcal{M}(\boldsymbol{X})$。
+            于是$\mathcal{M}(\mathbf{1}_n)+\mathcal{M}(\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}})\subseteq\mathcal{M}(\boldsymbol{X})\Longrightarrow\mathcal{M}(A)=\mathcal{M}(\boldsymbol{X})$，故$\boldsymbol{P}_X=\boldsymbol{P}_{\mathbf{1}_n}+\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}$，再用$\mathbf{I}_n$减去两边即得$\boldsymbol{N}_X=\boldsymbol{N}_{\mathbf{1}_n}-\boldsymbol{P}_{\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}}$。
             
         综上，命题得证。
         </div>
@@ -676,224 +669,224 @@ cover: ./线性模型-练习题集/lm.png
       <div class="quiz-question">
       考虑包含截距项的多元线性回归模型：
       $$
-      \boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \epsilon
+      \boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}
       $$
-      其中$\boldsymbol{X} \in \mathbb{R}^{n \times p}$列满秩，随机误差向量满足$\mathbb{E}(\epsilon) = 0$，$\mathrm{Cov}(\epsilon) = \sigma^2 \mathbf{I}_n$。请证明或推导：
+      其中$\boldsymbol{X} \in \mathbb{R}^{n \times p}$列满秩，随机误差向量满足$\mathbb{E}(\boldsymbol{\epsilon}) = \boldsymbol{0}$，$\mathrm{Var}(\boldsymbol{\epsilon}) = \sigma^2 \mathbf{I}_n$。记残差向量为$\hat{\boldsymbol{e}}=\boldsymbol{Y}-\hat{\boldsymbol{Y}}$。请证明或推导：
 
-      1. 证明$\hat{\boldsymbol{\beta}}_{\text{LS}}$是$\boldsymbol{\beta}$的无偏估计量，并求其协方差矩阵$\mathrm{Cov}(\hat{\boldsymbol{\beta}}_{\text{LS}})$。
-      2. 证明解释变量与残差正交：$\boldsymbol{X}^\top e = 0$；
-      3. 证明拟合值与残差正交：$\displaystyle\hat{\boldsymbol{Y}}^\top e = \sum_{i=1}^n \hat{Y}_i(Y_i - \hat{Y}_i) = 0$；
-      4. 证明残差和为零：$\displaystyle\sum_{i=1}^n e_i=\sum_{i=1}^n(Y_i - \hat{Y}_i)  = 0$，并由此推得$\displaystyle\sum_{i=1}^n Y_i = \sum_{i=1}^n \hat{Y}_i$。
-      5. 证明残差平方和满足$\text{RSS} = e^\top e = \epsilon^\top \boldsymbol{N}_{\boldsymbol{X}} \epsilon$；计算$\mathbb{E}(\text{RSS})$，并构造$\sigma^2$的一个无偏估计量$\hat{\sigma}^2$。
-      6. （Gauss-Markov 定理）：对任意常数矩阵$A \in \mathbb{R}^{q \times p}$，证明$A\hat{\boldsymbol{\beta}}_{\text{LS}}$是$A\boldsymbol{\beta}$的最佳线性无偏估计量（BLUE）。
+      1. 证明$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$是$\boldsymbol{\beta}$的无偏估计量，并求其协方差矩阵$\mathrm{Var}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}})$。
+      2. 证明解释变量与残差正交：$\boldsymbol{X}^\top \hat{\boldsymbol{e}} = \boldsymbol{0}$；
+      3. 证明拟合值与残差正交：$\displaystyle\hat{\boldsymbol{Y}}^\top \hat{\boldsymbol{e}} = \sum_{i=1}^n \hat{Y}_i(Y_i - \hat{Y}_i) = 0$；
+      4. 证明残差和为零：$\displaystyle\sum_{i=1}^n \hat{e}_i=\sum_{i=1}^n(Y_i - \hat{Y}_i)  = 0$，并由此推得$\displaystyle\sum_{i=1}^n Y_i = \sum_{i=1}^n \hat{Y}_i$。
+      5. 证明残差平方和满足$\mathrm{RSS} = \hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}} = \boldsymbol{\epsilon}^\top \boldsymbol{N}_X \boldsymbol{\epsilon}$；计算$\mathbb{E}(\mathrm{RSS})$，并构造$\sigma^2$的一个无偏估计量$\hat{\sigma}_{\mathrm{LS}}^2$。
+      6. （Gauss-Markov 定理）：对任意常数矩阵$A \in \mathbb{R}^{q \times p}$，证明$A\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$是$A\boldsymbol{\beta}$的最佳线性无偏估计量（BLUE）。
       
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看1~3答案</summary>
         <div class="mdx-collapse__content">
         证明：
-        （1）由$\mathbb{E}(\epsilon)=0$知$\mathbb{E}(\boldsymbol{Y})=\boldsymbol{X}\boldsymbol{\beta}$，因此
+        （1）由$\mathbb{E}(\boldsymbol{\epsilon})=\boldsymbol{0}$知$\mathbb{E}(\boldsymbol{Y})=\boldsymbol{X}\boldsymbol{\beta}$，因此
             $$
-            \mathbb{E}(\hat{\boldsymbol{\beta}})=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top \mathbb{E}(\boldsymbol{Y})=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}\boldsymbol{\beta}=\boldsymbol{\beta}
+            \mathbb{E}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}})=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top \mathbb{E}(\boldsymbol{Y})=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}\boldsymbol{\beta}=\boldsymbol{\beta}
             $$
-            故$\hat{\boldsymbol{\beta}}$是$\boldsymbol{\beta}$的无偏估计量。
-            由$\mathrm{Cov}(\boldsymbol{Y})=\mathrm{Cov}(\epsilon)=\sigma^2 \mathbf{I}_n$，有
+            故$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$是$\boldsymbol{\beta}$的无偏估计量。
+            由$\mathrm{Var}(\boldsymbol{Y})=\mathrm{Var}(\boldsymbol{\epsilon})=\sigma^2 \mathbf{I}_n$，有
             $$
             \begin{aligned}
-            \mathrm{Cov}(\hat{\boldsymbol{\beta}}) &= (\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\mathrm{Cov}(\boldsymbol{Y})\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1} \\
+            \mathrm{Var}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}) &= (\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\mathrm{Var}(\boldsymbol{Y})\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1} \\
             &= \sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1} \\
             &= \sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}
             \end{aligned}
             $$
-        （2）记$\boldsymbol{P}_{\boldsymbol{X}}=\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$，$\boldsymbol{N}_{\boldsymbol{X}}=\mathbf{I}_n-\boldsymbol{P}_{\boldsymbol{X}}$，则
+        （2）记$\boldsymbol{P}_X=\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$，$\boldsymbol{N}_X=\mathbf{I}_n-\boldsymbol{P}_X$，则
             $$
-            \hat{\boldsymbol{Y}}=\boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{Y},\quad e=\boldsymbol{Y}-\hat{\boldsymbol{Y}}=\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}
+            \hat{\boldsymbol{Y}}=\boldsymbol{P}_X\boldsymbol{Y},\quad \hat{\boldsymbol{e}}=\boldsymbol{Y}-\hat{\boldsymbol{Y}}=\boldsymbol{N}_X\boldsymbol{Y}
             $$
-            容易验证$\boldsymbol{P}_{\boldsymbol{X}}$和$\boldsymbol{N}_{\boldsymbol{X}}$均为对称幂等矩阵，且满足：
+            容易验证$\boldsymbol{P}_X$和$\boldsymbol{N}_X$均为对称幂等矩阵，且满足：
             $$
-            \boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{X}=\boldsymbol{X},\quad \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{X}=0,\quad\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{X}}=0,\quad \boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{N}_{\boldsymbol{X}}=0
+            \boldsymbol{P}_X\boldsymbol{X}=\boldsymbol{X},\quad \boldsymbol{N}_X\boldsymbol{X}=\boldsymbol{0},\quad\boldsymbol{X}^\top \boldsymbol{N}_X=\boldsymbol{0},\quad \boldsymbol{P}_X\boldsymbol{N}_X=\boldsymbol{0}
             $$
-            那么拟合值与解释变量：
+            那么解释变量与残差：
             $$
-            \boldsymbol{X}^\top e=\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}=0
+            \boldsymbol{X}^\top \hat{\boldsymbol{e}}=\boldsymbol{X}^\top \boldsymbol{N}_X\boldsymbol{Y}=\boldsymbol{0}
             $$
         （3）拟合值与残差：
             $$
-            \sum_{i=1}^n\hat{Y}_i(Y_i-\hat{Y}_i)=\hat{\boldsymbol{Y}}^\top e=(\boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{Y})^\top(\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y})=\boldsymbol{Y}^\top \boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}=0.
+            \sum_{i=1}^n\hat{Y}_i(Y_i-\hat{Y}_i)=\hat{\boldsymbol{Y}}^\top \hat{\boldsymbol{e}}=(\boldsymbol{P}_X\boldsymbol{Y})^\top(\boldsymbol{N}_X\boldsymbol{Y})=\boldsymbol{Y}^\top \boldsymbol{P}_X\boldsymbol{N}_X\boldsymbol{Y}=0.
             $$
         </div>
       </details>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看4~6答案</summary>
         <div class="mdx-collapse__content">
-        （4）由于模型包含截距项，全$1$向量$\mathbf{1}_n$是$\boldsymbol{X}$的一列（位于$\boldsymbol{X}$的列空间中），因此$\boldsymbol{P}_{\boldsymbol{X}}\mathbf{1}_n=\mathbf{1}_n$，进而$\boldsymbol{N}_{\boldsymbol{X}}\mathbf{1}_n=(\mathbf{I}_n-\boldsymbol{P}_{\boldsymbol{X}})\mathbf{1}_n=0$。于是：
+        （4）由于模型包含截距项，全$1$向量$\mathbf{1}_n$是$\boldsymbol{X}$的一列（位于$\mathcal{M}(\boldsymbol{X})$中），因此$\boldsymbol{P}_X\mathbf{1}_n=\mathbf{1}_n$，进而$\boldsymbol{N}_X\mathbf{1}_n=(\mathbf{I}_n-\boldsymbol{P}_X)\mathbf{1}_n=\boldsymbol{0}$。于是：
             $$
-            \sum_{i=1}^n e_i=e^\top\mathbf{1}_n=\boldsymbol{Y}^\top \boldsymbol{N}_{\boldsymbol{X}}\mathbf{1}_n=0
+            \sum_{i=1}^n \hat{e}_i=\hat{\boldsymbol{e}}^\top\mathbf{1}_n=\boldsymbol{Y}^\top \boldsymbol{N}_X\mathbf{1}_n=0
             $$
             且
             $$
-            \sum_{i=1}^n\hat{Y}_i=\mathbf{1}_n^\top\hat{\boldsymbol{Y}}=\mathbf{1}_n^\top \boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{Y}=\mathbf{1}_n^\top\boldsymbol{Y}=\sum_{i=1}^n Y_i
+            \sum_{i=1}^n\hat{Y}_i=\mathbf{1}_n^\top\hat{\boldsymbol{Y}}=\mathbf{1}_n^\top \boldsymbol{P}_X\boldsymbol{Y}=\mathbf{1}_n^\top\boldsymbol{Y}=\sum_{i=1}^n Y_i
             $$
-        （5）由$\boldsymbol{N}_{\boldsymbol{X}}$对称幂等且$\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{X}=0$，残差向量可化为：
+        （5）由$\boldsymbol{N}_X$对称幂等且$\boldsymbol{N}_X\boldsymbol{X}=\boldsymbol{0}$，残差向量可化为：
             $$
-            e=\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}=\boldsymbol{N}_{\boldsymbol{X}}(\boldsymbol{X}\boldsymbol{\beta}+\epsilon)=\boldsymbol{N}_{\boldsymbol{X}}\epsilon
+            \hat{\boldsymbol{e}}=\boldsymbol{N}_X\boldsymbol{Y}=\boldsymbol{N}_X(\boldsymbol{X}\boldsymbol{\beta}+\boldsymbol{\epsilon})=\boldsymbol{N}_X\boldsymbol{\epsilon}
             $$
             从而残差平方和满足：
             $$
-            \text{RSS}=e^\top e=\epsilon^\top \boldsymbol{N}_{\boldsymbol{X}}^\top \boldsymbol{N}_{\boldsymbol{X}}\epsilon=\epsilon^\top \boldsymbol{N}_{\boldsymbol{X}}\epsilon
+            \mathrm{RSS}=\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}=\boldsymbol{\epsilon}^\top \boldsymbol{N}_X^\top \boldsymbol{N}_X\boldsymbol{\epsilon}=\boldsymbol{\epsilon}^\top \boldsymbol{N}_X\boldsymbol{\epsilon}
             $$
-            对$\text{RSS}$取数学期望，利用标量等于其迹以及迹的循环不变性：
-            $$
-            \begin{aligned}
-            \mathbb{E}(e^\top e) &= \mathbb{E}(\epsilon^\top \boldsymbol{N}_{\boldsymbol{X}}\epsilon)=\mathbb{E}\big[\mathrm{tr}(\epsilon^\top \boldsymbol{N}_{\boldsymbol{X}}\epsilon)\big] \\
-            &= \mathbb{E}\big[\mathrm{tr}(\boldsymbol{N}_{\boldsymbol{X}}\epsilon\epsilon^\top)\big]=\mathrm{tr}\big[\boldsymbol{N}_{\boldsymbol{X}}\mathbb{E}(\epsilon\epsilon^\top)\big] \\
-            &= \sigma^2\mathrm{tr}(\boldsymbol{N}_{\boldsymbol{X}})
-            \end{aligned}
-            $$
-            计算$\boldsymbol{N}_{\boldsymbol{X}}$的迹：
+            对$\mathrm{RSS}$取数学期望，利用标量等于其迹以及迹的循环不变性：
             $$
             \begin{aligned}
-            \mathrm{tr}(\boldsymbol{N}_{\boldsymbol{X}}) &= \mathrm{tr}(\mathbf{I}_n)-\mathrm{tr}\big(\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\big) \\
-            &= n-\mathrm{tr}\big((\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}\big) \\
-            &= n-\mathrm{tr}(\mathbf{I}_p)=n-p
+            \mathbb{E}(\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}) &= \mathbb{E}(\boldsymbol{\epsilon}^\top \boldsymbol{N}_X\boldsymbol{\epsilon})=\mathbb{E}\big[\operatorname{tr}(\boldsymbol{\epsilon}^\top \boldsymbol{N}_X\boldsymbol{\epsilon})\big] \\
+            &= \mathbb{E}\big[\operatorname{tr}(\boldsymbol{N}_X\boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top)\big]=\operatorname{tr}\big[\boldsymbol{N}_X\mathbb{E}(\boldsymbol{\epsilon}\boldsymbol{\epsilon}^\top)\big] \\
+            &= \sigma^2\operatorname{tr}(\boldsymbol{N}_X)
             \end{aligned}
             $$
-            因此$\mathbb{E}(e^\top e)=(n-p)\sigma^2$，从而$\sigma^2$的一个无偏估计量为：
+            计算$\boldsymbol{N}_X$的迹：
             $$
-            \hat{\sigma}^2=\frac{e^\top e}{n-p}
+            \begin{aligned}
+            \operatorname{tr}(\boldsymbol{N}_X) &= \operatorname{tr}(\mathbf{I}_n)-\operatorname{tr}\big(\boldsymbol{X}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\big) \\
+            &= n-\operatorname{tr}\big((\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}\big) \\
+            &= n-\operatorname{tr}(\mathbf{I}_p)=n-p
+            \end{aligned}
             $$
-        （6）先对任意常数矩阵$\tilde{A}\in\mathbb{R}^{q\times n}$，证明$\tilde{A}\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}}$是$\tilde{A}\boldsymbol{X}\boldsymbol{\beta}$的最佳线性无偏估计量（BLUE）。
-            设$D\boldsymbol{Y}+c$（$D\in\mathbb{R}^{q\times n}$，$c\in\mathbb{R}^q$为常数）是$\tilde{A}\boldsymbol{X}\boldsymbol{\beta}$的任意线性无偏估计。
+            因此$\mathbb{E}(\mathrm{RSS})=(n-p)\sigma^2$，从而$\sigma^2$的一个无偏估计量为：
+            $$
+            \hat{\sigma}_{\mathrm{LS}}^2 = S^2 = \frac{\mathrm{RSS}}{n-p} = \frac{\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}}{n-p}
+            $$
+        （6）先对任意常数矩阵$\tilde{A}\in\mathbb{R}^{q\times n}$，证明$\tilde{A}\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$是$\tilde{A}\boldsymbol{X}\boldsymbol{\beta}$的最佳线性无偏估计量（BLUE）。
+            设$\boldsymbol{Q}\boldsymbol{Y}+\boldsymbol{c}$（$\boldsymbol{Q}\in\mathbb{R}^{q\times n}$，$\boldsymbol{c}\in\mathbb{R}^q$为常数）是$\tilde{A}\boldsymbol{X}\boldsymbol{\beta}$的任意线性无偏估计。
             + （无偏性条件）对任意$\boldsymbol{\beta}\in\mathbb{R}^p$，均有
                 $$
-                \mathbb{E}(D\boldsymbol{Y}+c)=D\boldsymbol{X}\boldsymbol{\beta}+c=\tilde{A}\boldsymbol{X}\boldsymbol{\beta}
+                \mathbb{E}(\boldsymbol{Q}\boldsymbol{Y}+\boldsymbol{c})=\boldsymbol{Q}\boldsymbol{X}\boldsymbol{\beta}+\boldsymbol{c}=\tilde{A}\boldsymbol{X}\boldsymbol{\beta}
                 $$
-                由此可得$c=0$且$D\boldsymbol{X}=\tilde{A}\boldsymbol{X}$。两边右乘$(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$，得
+                由此可得$\boldsymbol{c}=\boldsymbol{0}$且$\boldsymbol{Q}\boldsymbol{X}=\tilde{A}\boldsymbol{X}$。两边右乘$(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$，得
                 $$
-                D\boldsymbol{P}_{\boldsymbol{X}}=\tilde{A}\boldsymbol{P}_{\boldsymbol{X}}
+                \boldsymbol{Q}\boldsymbol{P}_X=\tilde{A}\boldsymbol{P}_X
                 $$
-            + （方差分解与比较）：利用$\boldsymbol{P}_{\boldsymbol{X}}$和$\boldsymbol{N}_{\boldsymbol{X}}=\mathbf{I}_n-\boldsymbol{P}_{\boldsymbol{X}}$的对称幂等性（$\boldsymbol{P}_{\boldsymbol{X}}=\boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{P}_{\boldsymbol{X}}^\top$，$\boldsymbol{N}_{\boldsymbol{X}}=\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{N}_{\boldsymbol{X}}^\top\ge 0$），有
+            + （方差分解与比较）：利用$\boldsymbol{P}_X$和$\boldsymbol{N}_X=\mathbf{I}_n-\boldsymbol{P}_X$的对称幂等性（$\boldsymbol{P}_X=\boldsymbol{P}_X\boldsymbol{P}_X^\top$，$\boldsymbol{N}_X=\boldsymbol{N}_X\boldsymbol{N}_X^\top\succeq \boldsymbol{0}$），有
                 $$
                 \begin{aligned}
-                \mathrm{Cov}(D\boldsymbol{Y}) &= \sigma^2 DD^\top \\
-                &= \sigma^2 D\boldsymbol{P}_{\boldsymbol{X}}D^\top+\sigma^2 D(\mathbf{I}_n-\boldsymbol{P}_{\boldsymbol{X}})D^\top \\
-                &= \sigma^2 (D\boldsymbol{P}_{\boldsymbol{X}})(D\boldsymbol{P}_{\boldsymbol{X}})^\top+\sigma^2 (D\boldsymbol{N}_{\boldsymbol{X}})(D\boldsymbol{N}_{\boldsymbol{X}})^\top \\
-                &= \sigma^2 (\tilde{A}\boldsymbol{P}_{\boldsymbol{X}})(\tilde{A}\boldsymbol{P}_{\boldsymbol{X}})^\top+\sigma^2 (D\boldsymbol{N}_{\boldsymbol{X}})(D\boldsymbol{N}_{\boldsymbol{X}})^\top \\
-                &= \sigma^2 \tilde{A}\boldsymbol{P}_{\boldsymbol{X}}\tilde{A}^\top+\sigma^2 D(\mathbf{I}_n-\boldsymbol{P}_{\boldsymbol{X}})D^\top \\
-                &\ge \sigma^2 \tilde{A}\boldsymbol{P}_{\boldsymbol{X}}\tilde{A}^\top=\mathrm{Cov}(\tilde{A}\boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{Y})=\mathrm{Cov}(\tilde{A}\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}})
+                \mathrm{Var}(\boldsymbol{Q}\boldsymbol{Y}) &= \sigma^2 \boldsymbol{Q}\boldsymbol{Q}^\top \\
+                &= \sigma^2 \boldsymbol{Q}\boldsymbol{P}_X\boldsymbol{Q}^\top+\sigma^2 \boldsymbol{Q}(\mathbf{I}_n-\boldsymbol{P}_X)\boldsymbol{Q}^\top \\
+                &= \sigma^2 (\boldsymbol{Q}\boldsymbol{P}_X)(\boldsymbol{Q}\boldsymbol{P}_X)^\top+\sigma^2 (\boldsymbol{Q}\boldsymbol{N}_X)(\boldsymbol{Q}\boldsymbol{N}_X)^\top \\
+                &= \sigma^2 (\tilde{A}\boldsymbol{P}_X)(\tilde{A}\boldsymbol{P}_X)^\top+\sigma^2 (\boldsymbol{Q}\boldsymbol{N}_X)(\boldsymbol{Q}\boldsymbol{N}_X)^\top \\
+                &= \sigma^2 \tilde{A}\boldsymbol{P}_X\tilde{A}^\top+\sigma^2 \boldsymbol{Q}(\mathbf{I}_n-\boldsymbol{P}_X)\boldsymbol{Q}^\top \\
+                &\succeq \sigma^2 \tilde{A}\boldsymbol{P}_X\tilde{A}^\top=\mathrm{Var}(\tilde{A}\boldsymbol{P}_X\boldsymbol{Y})=\mathrm{Var}(\tilde{A}\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}})
                 \end{aligned}
                 $$
-              （不等式在半正定矩阵意义下成立，因为$(D\boldsymbol{N}_{\boldsymbol{X}})(D\boldsymbol{N}_{\boldsymbol{X}})^\top\ge 0$。）
+              （不等式在Löwner序下成立，因为$(\boldsymbol{Q}\boldsymbol{N}_X)(\boldsymbol{Q}\boldsymbol{N}_X)^\top\succeq \boldsymbol{0}$。）
             + （推广至$A\boldsymbol{\beta}$）：由于$\boldsymbol{X}$列满秩，对任意$A\in\mathbb{R}^{q\times p}$，令$\tilde{A}=A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top$，则有
                 $$
-                A\boldsymbol{\beta}=A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}\boldsymbol{\beta}=\tilde{A}\boldsymbol{X}\boldsymbol{\beta},\quad \tilde{A}\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\text{LS}}=A\hat{\boldsymbol{\beta}}_{\text{LS}}
+                A\boldsymbol{\beta}=A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}\boldsymbol{\beta}=\tilde{A}\boldsymbol{X}\boldsymbol{\beta},\quad \tilde{A}\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}}=A\hat{\boldsymbol{\beta}}_{\mathrm{LS}}
                 $$
-                代入上述结论即得$\mathrm{Cov}(A\hat{\boldsymbol{\beta}}_{\text{LS}})\le\mathrm{Cov}(D\boldsymbol{Y}+c)$，故$A\hat{\boldsymbol{\beta}}_{\text{LS}}$是$A\boldsymbol{\beta}$的 BLUE，证毕。
+                代入上述结论即得$\mathrm{Var}(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}})\preceq\mathrm{Var}(\boldsymbol{Q}\boldsymbol{Y}+\boldsymbol{c})$，故$A\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$是$A\boldsymbol{\beta}$的 BLUE，证毕。
         </div>
       </details>
     </div>
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      在上一题的模型设定下，进一步假设随机误差项服从多元正态分布：$\epsilon \sim N(0, \sigma^2 \mathbf{I}_n)$。请证明或推导以下结论：
-      1. 推导$\hat{\boldsymbol{\beta}}_{\text{LS}}$的精确分布，并证明此时$\hat{\boldsymbol{\beta}}_{\text{LS}}$也是$\boldsymbol{\beta}$的UMVUE；
-      2. 证明拟合向量$\hat{\mathbf{Y}}$与残差向量$e$相互独立；
-      3. 证明$\hat{\boldsymbol{\beta}}_{\text{LS}}$与残差向量$e$相互独立（进而说明$\hat{\boldsymbol{\beta}}_{\text{LS}}$与$\text{RSS}$相互独立）；
-      4. 证明样本均值$\overline{Y}$与$\hat{\boldsymbol{\beta}}_{\text{LS}}$的非截距项相互独立；
+      在上一题的模型设定下，进一步假设随机误差项服从多元正态分布：$\boldsymbol{\epsilon} \sim N(\boldsymbol{0}, \sigma^2 \mathbf{I}_n)$。请证明或推导以下结论：
+      1. 推导$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$的精确分布，并证明此时$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$也是$\boldsymbol{\beta}$的UMVUE；
+      2. 证明拟合向量$\hat{\boldsymbol{Y}}$与残差向量$\hat{\boldsymbol{e}}$相互独立；
+      3. 证明$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$与残差向量$\hat{\boldsymbol{e}}$相互独立（进而说明$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$与$\mathrm{RSS}$相互独立）；
+      4. 证明样本均值$\overline{Y}$与$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$的非截距项$\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}$相互独立；
       5. 证明：
           $$
-          \frac{(\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{\beta})^\top (\mathbf{X}^\top \mathbf{X}) (\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{\beta})}{\sigma^2} \sim \chi^2(p),\quad \frac{e^\top e}{\sigma^2} \sim \chi^2(n - p)
+          \frac{(\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta})^\top (\boldsymbol{X}^\top \boldsymbol{X}) (\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta})}{\sigma^2} \sim \chi^2_p,\quad \frac{\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}}{\sigma^2} \sim \chi^2_{n - p}
           $$
       6. 由上一小问结论，证明：
           $$
-          \frac{(\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{\beta})^\top (\mathbf{X}^\top \mathbf{X}) (\hat{\boldsymbol{\beta}}_{\text{LS}} - \boldsymbol{\beta}) / p}{e^\top e / (n - p)} \sim F(p, n - p)
+          \frac{(\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta})^\top (\boldsymbol{X}^\top \boldsymbol{X}) (\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta}) / p}{\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}} / (n - p)} \sim F_{p, n - p}
           $$
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看1~3答案</summary>
         <div class="mdx-collapse__content">
-        （1）$\hat{\boldsymbol{\beta}}_{\text{LS}}$的精确分布：在多元正态假设下，$\boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\beta}+\epsilon\sim N(\boldsymbol{X}\boldsymbol{\beta},\sigma^2 \mathbf{I}_n)$。因为$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$是$\boldsymbol{Y}$的线性变换，所以$\hat{\boldsymbol{\beta}}_{\text{LS}}$仍服从多元正态分布。结合上一题求得的均值与协方差矩阵，有：
+        （1）$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$的精确分布：在多元正态假设下，$\boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\beta}+\boldsymbol{\epsilon}\sim N(\boldsymbol{X}\boldsymbol{\beta},\sigma^2 \mathbf{I}_n)$。因为$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$是$\boldsymbol{Y}$的线性变换，所以$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$仍服从多元正态分布。结合上一题求得的均值与协方差矩阵，有：
             $$
-            \hat{\boldsymbol{\beta}}_{\text{LS}}\sim N\big(\boldsymbol{\beta},\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\big)
+            \hat{\boldsymbol{\beta}}_{\mathrm{LS}}\sim N\big(\boldsymbol{\beta},\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\big)
             $$
-            另一方面，由于$\hat{\boldsymbol{\beta}}_{\text{LS}}$的方差达到了C-R下界（推导留给读者），因此此时其也是$\boldsymbol{\beta}$的UMVUE。
-        （2）由于$\hat{\boldsymbol{Y}}=\boldsymbol{P}_{\boldsymbol{X}}\boldsymbol{Y}$，$e=\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}$，二者均可表示为正态随机向量$\boldsymbol{Y}$的线性变换，因此$(\hat{\boldsymbol{Y}}^\top,e^\top)^\top$服从联合正态分布。计算二者的协方差矩阵：
+            另一方面，由于$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$的方差达到了C-R下界$\mathcal{F}_n(\boldsymbol{\beta})^{-1}=\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}$（推导留给读者），因此此时其也是$\boldsymbol{\beta}$的UMVUE。
+        （2）由于$\hat{\boldsymbol{Y}}=\boldsymbol{P}_X\boldsymbol{Y}$，$\hat{\boldsymbol{e}}=\boldsymbol{N}_X\boldsymbol{Y}$，二者均可表示为正态随机向量$\boldsymbol{Y}$的线性变换，因此$(\hat{\boldsymbol{Y}}^\top,\hat{\boldsymbol{e}}^\top)^\top$服从联合正态分布。计算二者的协方差矩阵：
             $$
-            \mathrm{Cov}(e,\hat{\boldsymbol{Y}})=\boldsymbol{N}_{\boldsymbol{X}}\mathrm{Cov}(\boldsymbol{Y})\boldsymbol{P}_{\boldsymbol{X}}^\top=\sigma^2 \boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{P}_{\boldsymbol{X}}=0
+            \mathrm{Cov}(\hat{\boldsymbol{e}},\hat{\boldsymbol{Y}})=\boldsymbol{N}_X\mathrm{Var}(\boldsymbol{Y})\boldsymbol{P}_X^\top=\sigma^2 \boldsymbol{N}_X\boldsymbol{P}_X=\boldsymbol{0}
             $$
-            联合正态分布且协方差矩阵为零，故$\hat{\boldsymbol{Y}}$与$e$相互独立。
-        （3）同理，$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$与$e=\boldsymbol{N}_{\boldsymbol{X}}\boldsymbol{Y}$也是$\boldsymbol{Y}$的线性变换，故$(\hat{\boldsymbol{\beta}}_{\text{LS}}^\top,e^\top)^\top$服从联合正态分布。计算二者的协方差矩阵：
+            联合正态分布且协方差矩阵为零，故$\hat{\boldsymbol{Y}}\perp\!\!\!\perp\hat{\boldsymbol{e}}$。
+        （3）同理，$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$与$\hat{\boldsymbol{e}}=\boldsymbol{N}_X\boldsymbol{Y}$也是$\boldsymbol{Y}$的线性变换，故$(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}^\top,\hat{\boldsymbol{e}}^\top)^\top$服从联合正态分布。计算二者的协方差矩阵：
             $$
-            \mathrm{Cov}(\hat{\boldsymbol{\beta}}_{\text{LS}},e)=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\mathrm{Cov}(\boldsymbol{Y})\boldsymbol{N}_{\boldsymbol{X}}^\top=\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{X}}=0
+            \mathrm{Cov}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}},\hat{\boldsymbol{e}})=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\mathrm{Var}(\boldsymbol{Y})\boldsymbol{N}_X^\top=\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top \boldsymbol{N}_X=\boldsymbol{0}
             $$
-            （最后一步利用了$\boldsymbol{X}^\top \boldsymbol{N}_{\boldsymbol{X}}=0$）。联合正态且协方差为零，故$\hat{\boldsymbol{\beta}}_{\text{LS}}$与$e$相互独立。进一步，因为$e^\top e$是$e$的可测函数，所以$\hat{\boldsymbol{\beta}}_{\text{LS}}$与残差平方和$e^\top e$也相互独立。 
+            （最后一步利用了$\boldsymbol{X}^\top \boldsymbol{N}_X=\boldsymbol{0}$）。联合正态且协方差为零，故$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}\perp\!\!\!\perp\hat{\boldsymbol{e}}$。进一步，因为$\mathrm{RSS}=\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}$是$\hat{\boldsymbol{e}}$的可测函数，所以$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}\perp\!\!\!\perp\mathrm{RSS}$。 
         </div>
       </details>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看4~6答案</summary>
         <div class="mdx-collapse__content">
-        （4） 将设计矩阵与参数按截距项和非截距项分块为$\boldsymbol{X}=(\mathbf{1}_n,\boldsymbol{X}_1)$，$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\hat{\beta}_0,\hat{\boldsymbol{\beta}}_1^\top)^\top$，其中$\hat{\boldsymbol{\beta}}_1\in\mathbb{R}^{p-1}$为非截距项估计；记样本均值$\overline{Y}=\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{Y}$。  
-        + 法一：因为$\hat{\boldsymbol{\beta}}_{\text{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$与$\overline{Y}=\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{Y}$均为正态向量$\boldsymbol{Y}$的线性变换，所以$(\hat{\boldsymbol{\beta}}_{\text{LS}}^\top,\overline{Y})^\top$服从联合正态分布。取第一单位基向量$e_1=(1,0,\dots,0)^\top\in\mathbb{R}^p$，由$\mathbf{1}_n=\boldsymbol{X}e_1$可得：
+        （4）将设计矩阵与参数按截距项和非截距项分块为$\boldsymbol{X}=(\mathbf{1}_n,\tilde{\boldsymbol{X}})$，$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}=(\hat{\beta}_0,\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}^\top)^\top$，其中$\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}\in\mathbb{R}^{p-1}$为非截距项估计；记样本均值$\overline{Y}=\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{Y}$。  
+        + 法一：因为$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}=(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}$与$\overline{Y}=\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{Y}$均为正态向量$\boldsymbol{Y}$的线性变换，所以$(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}^\top,\overline{Y})^\top$服从联合正态分布。取第一单位基向量$\boldsymbol{u}_1=(1,0,\dots,0)^\top\in\mathbb{R}^p$，由$\mathbf{1}_n=\boldsymbol{X}\boldsymbol{u}_1$可得：
             $$
             \begin{aligned}
-            \mathrm{Cov}(\hat{\boldsymbol{\beta}}_{\text{LS}},\overline{Y}) &= (\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\mathrm{Cov}(\boldsymbol{Y})\left(\frac{1}{n}\mathbf{1}_n\right) \\
-            &= \frac{\sigma^2}{n}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}e_1 \\
-            &= \frac{\sigma^2}{n}e_1 = \begin{pmatrix}\dfrac{\sigma^2}{n}\\ \mathbf{0}_{p-1}\end{pmatrix}
+            \mathrm{Cov}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}},\overline{Y}) &= (\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\mathrm{Var}(\boldsymbol{Y})\left(\frac{1}{n}\mathbf{1}_n\right) \\
+            &= \frac{\sigma^2}{n}(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{X}\boldsymbol{u}_1 \\
+            &= \frac{\sigma^2}{n}\boldsymbol{u}_1 = \begin{pmatrix}\dfrac{\sigma^2}{n}\\ \boldsymbol{0}_{p-1}\end{pmatrix}
             \end{aligned}
             $$
-            由此可知$\mathrm{Cov}(\hat{\boldsymbol{\beta}}_1,\overline{Y})=\mathbf{0}_{p-1}$。由联合正态性，协方差为零即得$\overline{Y}$与$\hat{\boldsymbol{\beta}}_1$相互独立。
-        + 法二：定义中心化矩阵$\boldsymbol{N}_{\mathbf{1}}=\mathbf{I}_n-\frac{1}{n}\mathbf{1}_n\mathbf{1}_n^\top$，易知$\boldsymbol{N}_{\mathbf{1}}$对称幂等且满足$\boldsymbol{N}_{\mathbf{1}}\mathbf{1}_n=0,\mathbf{1}_n^\top \boldsymbol{N}_{\mathbf{1}}=0$。将回归模型改写为：
+            由此可知$\mathrm{Cov}(\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}},\overline{Y})=\boldsymbol{0}_{p-1}$。由联合正态性，协方差为零即得$\overline{Y}\perp\!\!\!\perp\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}$。
+        + 法二：定义中心化矩阵$\boldsymbol{N}_{\mathbf{1}_n}=\mathbf{I}_n-\frac{1}{n}\mathbf{1}_n\mathbf{1}_n^\top$，易知$\boldsymbol{N}_{\mathbf{1}_n}$对称幂等且满足$\boldsymbol{N}_{\mathbf{1}_n}\mathbf{1}_n=\boldsymbol{0},\mathbf{1}_n^\top \boldsymbol{N}_{\mathbf{1}_n}=\boldsymbol{0}^\top$。将回归模型改写为：
             $$
-            \boldsymbol{Y}=\mathbf{1}_n\alpha+\boldsymbol{N}_{\mathbf{1}}\boldsymbol{X}_1\boldsymbol{\beta}_1+\epsilon,\quad \alpha=\beta_0+\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{X}_1\boldsymbol{\beta}_1
+            \boldsymbol{Y}=\mathbf{1}_n\alpha_0+\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}\boldsymbol{\beta}_c+\boldsymbol{\epsilon},\quad \alpha_0=\beta_0+\frac{1}{n}\mathbf{1}_n^\top\tilde{\boldsymbol{X}}\boldsymbol{\beta}_c
             $$
-            由于$\mathbf{1}_n^\top(\boldsymbol{N}_{\mathbf{1}}\boldsymbol{X}_1)=0$，两部分解释变量正交，由分块正规方程（残差化回归公式）可得非截距项的最小二乘估计为：
+            由于$\mathbf{1}_n^\top(\boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}})=\boldsymbol{0}^\top$，两部分解释变量正交，由中心化最小二乘公式可得非截距项的最小二乘估计为：
             $$
-            \hat{\boldsymbol{\beta}}_1=(\boldsymbol{X}_1^\top \boldsymbol{N}_{\mathbf{1}}\boldsymbol{X}_1)^{-1}\boldsymbol{X}_1^\top \boldsymbol{N}_{\mathbf{1}}\boldsymbol{Y}
+            \hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}=(\tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}})^{-1}\tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{Y}
             $$
-            因为$\hat{\boldsymbol{\beta}}_1$与$\overline{Y}=\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{Y}$均为正态向量$\boldsymbol{Y}$的线性变换，故$(\hat{\boldsymbol{\beta}}_1^\top,\overline{Y})^\top$服从联合正态分布。计算二者的协方差：
+            因为$\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}$与$\overline{Y}=\frac{1}{n}\mathbf{1}_n^\top\boldsymbol{Y}$均为正态向量$\boldsymbol{Y}$的线性变换，故$(\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}^\top,\overline{Y})^\top$服从联合正态分布。计算二者的协方差：
             $$
             \begin{aligned}
-            \mathrm{Cov}(\hat{\boldsymbol{\beta}}_1,\overline{Y}) &= (\boldsymbol{X}_1^\top \boldsymbol{N}_{\mathbf{1}}\boldsymbol{X}_1)^{-1}\boldsymbol{X}_1^\top \boldsymbol{N}_{\mathbf{1}}\mathrm{Cov}(\boldsymbol{Y})\left(\frac{1}{n}\mathbf{1}_n\right) \\
-            &= \frac{\sigma^2}{n}(\boldsymbol{X}_1^\top \boldsymbol{N}_{\mathbf{1}}\boldsymbol{X}_1)^{-1}\boldsymbol{X}_1^\top \boldsymbol{N}_{\mathbf{1}}\mathbf{1}_n = \mathbf{0}_{p-1}
+            \mathrm{Cov}(\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}},\overline{Y}) &= (\tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}})^{-1}\tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n}\mathrm{Var}(\boldsymbol{Y})\left(\frac{1}{n}\mathbf{1}_n\right) \\
+            &= \frac{\sigma^2}{n}(\tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}})^{-1}\tilde{\boldsymbol{X}}^\top \boldsymbol{N}_{\mathbf{1}_n}\mathbf{1}_n = \boldsymbol{0}_{p-1}
             \end{aligned}
             $$
-            联合正态且协方差为零，故$\overline{Y}$与$\hat{\boldsymbol{\beta}}_1$相互独立。
+            联合正态且协方差为零，故$\overline{Y}\perp\!\!\!\perp\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}$。
         
-        （5）由于$\boldsymbol{X}$列满秩，$\boldsymbol{X}^\top\boldsymbol{X}$为$p\times p$对称正定矩阵，故存在唯一的对称正定平方根矩阵$(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}$。由$\hat{\boldsymbol{\beta}}\sim N(\boldsymbol{\beta},\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1})$，作标准化线性变换：
+        （5）由于$\boldsymbol{X}$列满秩，$\boldsymbol{X}^\top\boldsymbol{X}$为$p\times p$对称正定矩阵，故存在唯一的对称正定平方根矩阵$(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}$。由$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}\sim N(\boldsymbol{\beta},\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1})$，作标准化线性变换：
             $$
-            Z=\frac{1}{\sigma}(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})
+            \boldsymbol{Z}=\frac{1}{\sigma}(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}-\boldsymbol{\beta})
             $$
-            显然$Z$服从多元正态分布，且$\mathbb{E}(Z)=0$，协方差矩阵为：
+            显然$\boldsymbol{Z}$服从多元正态分布，且$\mathbb{E}(\boldsymbol{Z})=\boldsymbol{0}$，协方差矩阵为：
             $$
-            \mathrm{Cov}(Z)=\frac{1}{\sigma^2}(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}\cdot\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\cdot(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}=\mathbf{I}_p
+            \mathrm{Var}(\boldsymbol{Z})=\frac{1}{\sigma^2}(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}\cdot\sigma^2(\boldsymbol{X}^\top\boldsymbol{X})^{-1}\cdot(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}=\mathbf{I}_p
             $$
-            即$Z\sim N(0,\mathbf{I}_p)$。因此$Z$的各分量独立同分布于$N(0,1)$，其平方和服从自由度为$p$的卡方分布：
+            即$\boldsymbol{Z}\sim N(\boldsymbol{0},\mathbf{I}_p)$。因此$\boldsymbol{Z}$的各分量独立同分布于$N(0,1)$，其平方和服从自由度为$p$的卡方分布：
             $$
-            Z^\top Z=\frac{(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})^\top(\boldsymbol{X}^\top\boldsymbol{X})(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})}{\sigma^2}\sim\chi^2(p)
+            \boldsymbol{Z}^\top \boldsymbol{Z}=\frac{(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}-\boldsymbol{\beta})^\top(\boldsymbol{X}^\top\boldsymbol{X})(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}-\boldsymbol{\beta})}{\sigma^2}\sim\chi^2_p
             $$
             
-            $\boldsymbol{N}_{\boldsymbol{X}}$为对称幂等矩阵，其特征值只能为$0$或$1$，且特征值$1$的重数等于$\mathrm{rank}(\boldsymbol{N}_{\boldsymbol{X}})=\mathrm{tr}(\boldsymbol{N}_{\boldsymbol{X}})=n-p$，特征值$0$的重数为$p$。对$\boldsymbol{N}_{\boldsymbol{X}}$作正交特征分解：
+            $\boldsymbol{N}_X$为对称幂等矩阵，其特征值只能为$0$或$1$，且特征值$1$的重数等于$\operatorname{rank}(\boldsymbol{N}_X)=\operatorname{tr}(\boldsymbol{N}_X)=n-p$，特征值$0$的重数为$p$。对$\boldsymbol{N}_X$作正交特征分解：
             $$
-            \boldsymbol{N}_{\boldsymbol{X}}=Q\begin{pmatrix}\mathbf{I}_{n-p} & 0\\ 0 & 0\end{pmatrix}Q^\top=Q_1 Q_1^\top
+            \boldsymbol{N}_X=Q\begin{pmatrix}\mathbf{I}_{n-p} & \boldsymbol{0}\\ \boldsymbol{0} & \boldsymbol{0}\end{pmatrix}Q^\top=Q_1 Q_1^\top
             $$
-            其中正交矩阵$Q=(Q_1,Q_2)$满足$Q_1\in\mathbb{R}^{n\times(n-p)}$，$Q_1^\top Q_1=\mathbf{I}_{n-p}$，$Q_2^\top Q_2=\mathbf{I}_p$，$Q_1^\top Q_2=0$。
-            因为$\epsilon\sim N(0,\sigma^2 \mathbf{I}_n)$，线性变换$Q_1^\top\epsilon$服从多元正态分布，均值为$0$，协方差矩阵为$\mathrm{Cov}(Q_1^\top\epsilon)=\sigma^2 Q_1^\top Q_1=\sigma^2 \mathbf{I}_{n-p}$，即：
+            其中正交矩阵$Q=(Q_1,Q_2)$满足$Q_1\in\mathbb{R}^{n\times(n-p)}$，$Q_1^\top Q_1=\mathbf{I}_{n-p}$，$Q_2^\top Q_2=\mathbf{I}_p$，$Q_1^\top Q_2=\boldsymbol{0}$。
+            因为$\boldsymbol{\epsilon}\sim N(\boldsymbol{0},\sigma^2 \mathbf{I}_n)$，线性变换$Q_1^\top\boldsymbol{\epsilon}$服从多元正态分布，均值为$\boldsymbol{0}$，协方差矩阵为$\mathrm{Var}(Q_1^\top\boldsymbol{\epsilon})=\sigma^2 Q_1^\top Q_1=\sigma^2 \mathbf{I}_{n-p}$，即：
             $$
-            \frac{1}{\sigma}Q_1^\top\epsilon\sim N(0,\mathbf{I}_{n-p})
+            \frac{1}{\sigma}Q_1^\top\boldsymbol{\epsilon}\sim N(\boldsymbol{0},\mathbf{I}_{n-p})
             $$
-            结合上一题第5问的结论$e^\top e=\epsilon^\top \boldsymbol{N}_{\boldsymbol{X}}\epsilon$，有：
+            结合上一题第5问的结论$\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}=\boldsymbol{\epsilon}^\top \boldsymbol{N}_X\boldsymbol{\epsilon}$，有：
             $$
-            \frac{e^\top e}{\sigma^2}=\frac{\epsilon^\top \boldsymbol{N}_{\boldsymbol{X}}\epsilon}{\sigma^2}=\frac{\epsilon^\top Q_1 Q_1^\top\epsilon}{\sigma^2}=\left(\frac{1}{\sigma}Q_1^\top\epsilon\right)^\top\left(\frac{1}{\sigma}Q_1^\top\epsilon\right)\sim\chi^2(n-p)
+            \frac{\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}}{\sigma^2}=\frac{\boldsymbol{\epsilon}^\top \boldsymbol{N}_X\boldsymbol{\epsilon}}{\sigma^2}=\frac{\boldsymbol{\epsilon}^\top Q_1 Q_1^\top\boldsymbol{\epsilon}}{\sigma^2}=\left(\frac{1}{\sigma}Q_1^\top\boldsymbol{\epsilon}\right)^\top\left(\frac{1}{\sigma}Q_1^\top\boldsymbol{\epsilon}\right)\sim\chi^2_{n-p}
             $$
           （6）记两个统计量：
             $$
-            U=\frac{(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})^\top(\boldsymbol{X}^\top\boldsymbol{X})(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})}{\sigma^2},\quad V=\frac{e^\top e}{\sigma^2}
+            U=\frac{(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}-\boldsymbol{\beta})^\top(\boldsymbol{X}^\top\boldsymbol{X})(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}-\boldsymbol{\beta})}{\sigma^2},\quad V=\frac{\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}}{\sigma^2}
             $$
-            由第2问知$\hat{\boldsymbol{\beta}}$与$e$相互独立，而$U$是$\hat{\boldsymbol{\beta}}$的函数、$V$是$e$的函数，因此$U$与$V$相互独立。
+            由第3问知$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}\perp\!\!\!\perp\hat{\boldsymbol{e}}$，而$U$是$\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$的函数、$V$是$\hat{\boldsymbol{e}}$的函数，因此$U\perp\!\!\!\perp V$。
 
             再结合上一问的结论，得到：
             $$
-            \frac{U/p}{V/(n-p)}=\frac{(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})^\top(\boldsymbol{X}^\top\boldsymbol{X})(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta})/p}{e^\top e/(n-p)}\sim F(p,n-p)
+            \frac{U/p}{V/(n-p)}=\frac{(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}-\boldsymbol{\beta})^\top(\boldsymbol{X}^\top\boldsymbol{X})(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}-\boldsymbol{\beta})/p}{\hat{\boldsymbol{e}}^\top \hat{\boldsymbol{e}}/(n-p)}\sim F_{p,n-p}
             $$
             证毕。
         </div>
@@ -922,20 +915,20 @@ cover: ./线性模型-练习题集/lm.png
         令响应向量、误差向量、参数向量与解释变量向量分别为：
         $$
         \begin{aligned}
-        \boldsymbol{Y}&=(y_1,\dots,y_{n+m})^\top,\quad \epsilon=(\epsilon_1,\dots,\epsilon_{n+m})^\top,\quad \boldsymbol{\theta}=(\beta_0,\beta_1,\gamma)^\top\\
+        \boldsymbol{Y}&=(y_1,\dots,y_{n+m})^\top,\quad \boldsymbol{\epsilon}=(\epsilon_1,\dots,\epsilon_{n+m})^\top,\quad \boldsymbol{\theta}=(\beta_0,\beta_1,\gamma)^\top\\
         \boldsymbol{X}_1&=(x_1,\dots,x_n)^\top,\quad \boldsymbol{X}_2=(x_{n+1},\dots,x_{n+m})^\top
         \end{aligned}
         $$
         将设计矩阵$\boldsymbol{X}\in\mathbb{R}^{(n+m)\times 3}$按行分块构造为：
         $$
         \boldsymbol{X}=\begin{pmatrix}
-        \mathbf{1}_n & \boldsymbol{X}_1 & \mathbf{0}_n \\
-        \mathbf{1}_m & \mathbf{0}_m & \boldsymbol{X}_2
+        \mathbf{1}_n & \boldsymbol{X}_1 & \boldsymbol{0}_n \\
+        \mathbf{1}_m & \boldsymbol{0}_m & \boldsymbol{X}_2
         \end{pmatrix}
         $$
         则上述两个独立模型可统一写为如下多元线性回归模型：
         $$
-        \boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\theta}+\epsilon,\quad \epsilon\sim(0,\sigma^2\mathbf{I}_{n+m})
+        \boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\theta}+\boldsymbol{\epsilon},\quad \boldsymbol{\epsilon}\sim(\boldsymbol{0},\sigma^2\mathbf{I}_{n+m})
         $$
         </div>
       </details>
@@ -943,65 +936,65 @@ cover: ./线性模型-练习题集/lm.png
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      考虑以下两个模型，其中$\epsilon \sim N(0, \sigma^2 \mathbf{I}_n)$：
-      - 模型 A：$\boldsymbol{Y} = \boldsymbol{X}_{n \times p}\boldsymbol{\beta} + \epsilon = \boldsymbol{X}_j \beta_j + \boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j} + \epsilon$
-      - 模型 B：$\boldsymbol{Y} = \boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j} + \epsilon$
+      考虑以下两个模型，其中$\boldsymbol{\epsilon} \sim N(\boldsymbol{0}, \sigma^2 \mathbf{I}_n)$：
+      - 模型 A：$\boldsymbol{Y} = \boldsymbol{X}_{n \times p}\boldsymbol{\beta} + \boldsymbol{\epsilon} = \boldsymbol{X}_j \beta_j + \boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j} + \boldsymbol{\epsilon}$
+      - 模型 B：$\boldsymbol{Y} = \boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j} + \boldsymbol{\epsilon}$
 
       这里$\boldsymbol{X}_j$是$\boldsymbol{X}$的第$j$列，$\beta_j$是$\boldsymbol{\beta}$的第$j$个分量；$\boldsymbol{X}_{-j}$是删去$\boldsymbol{X}_j$后的矩阵，$\boldsymbol{\beta}_{-j}$同理。
 
       1. 证明模型 A 下的最小二乘估计为：
           $$
-          \hat{\boldsymbol{\beta}}_{-j} = (\boldsymbol{X}_{-j}^\top \boldsymbol{N}_{\boldsymbol{X}_j} \boldsymbol{X}_{-j})^{-1} \boldsymbol{X}_{-j}^\top \boldsymbol{N}_{\boldsymbol{X}_j} \boldsymbol{Y}
+          \hat{\boldsymbol{\beta}}_{-j} = (\boldsymbol{X}_{-j}^\top \boldsymbol{N}_{X_j} \boldsymbol{X}_{-j})^{-1} \boldsymbol{X}_{-j}^\top \boldsymbol{N}_{X_j} \boldsymbol{Y}
           $$
       2. 证明模型 A 下：
           $$
-          \hat{\boldsymbol{\beta}}_{-j} \sim N\big(\boldsymbol{\beta}_{-j}, \sigma^2(\boldsymbol{X}_{-j}^\top \boldsymbol{N}_{\boldsymbol{X}_j} \boldsymbol{X}_{-j})^{-1}\big)
+          \hat{\boldsymbol{\beta}}_{-j} \sim N\big(\boldsymbol{\beta}_{-j}, \sigma^2(\boldsymbol{X}_{-j}^\top \boldsymbol{N}_{X_j} \boldsymbol{X}_{-j})^{-1}\big)
           $$
       3. 假设真实模型为 A，却拟合模型 B，所得到的估计在什么条件下是无偏的？
-      4. 记模型 B 下的最小二乘估计为$\tilde{\boldsymbol{\beta}}_{-j}$，证明$\mathrm{Var}(\hat{\boldsymbol{\beta}}_{-j}) \ge \mathrm{Var}(\tilde{\boldsymbol{\beta}}_{-j})$。
+      4. 记模型 B 下的最小二乘估计为$\tilde{\boldsymbol{\beta}}_{-j}$，证明$\mathrm{Var}(\hat{\boldsymbol{\beta}}_{-j}) \succeq \mathrm{Var}(\tilde{\boldsymbol{\beta}}_{-j})$。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
-        1. 记$\boldsymbol{X}_j$列空间上的投影矩阵与正交补投影矩阵分别为：
+        1. 记$\mathcal{M}(\boldsymbol{X}_j)$上的投影矩阵与残差矩阵分别为：
             $$
-            \boldsymbol{P}_{\boldsymbol{X}_j}=\boldsymbol{X}_j(\boldsymbol{X}_j^\top\boldsymbol{X}_j)^{-1}\boldsymbol{X}_j^\top,\quad \boldsymbol{N}_{\boldsymbol{X}_j}=\mathbf{I}_n-\boldsymbol{P}_{\boldsymbol{X}_j}
+            \boldsymbol{P}_{X_j}=\boldsymbol{X}_j(\boldsymbol{X}_j^\top\boldsymbol{X}_j)^{-1}\boldsymbol{X}_j^\top,\quad \boldsymbol{N}_{X_j}=\mathbf{I}_n-\boldsymbol{P}_{X_j}
             $$
-            易知$\boldsymbol{N}_{\boldsymbol{X}_j}$为对称幂等矩阵，且满足$\boldsymbol{X}_j^\top\boldsymbol{N}_{\boldsymbol{X}_j}=0$。利用分解$\boldsymbol{X}_{-j}=\boldsymbol{P}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j}+\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j}$，将模型 A 改写为：
+            易知$\boldsymbol{N}_{X_j}$为对称幂等矩阵，且满足$\boldsymbol{X}_j^\top\boldsymbol{N}_{X_j}=\boldsymbol{0}^\top$。利用分解$\boldsymbol{X}_{-j}=\boldsymbol{P}_{X_j}\boldsymbol{X}_{-j}+\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j}$，将模型 A 改写为：
             $$
-            \boldsymbol{Y}=\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j}+\boldsymbol{X}_j\alpha+\epsilon
+            \boldsymbol{Y}=\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j}+\boldsymbol{X}_j\alpha+\boldsymbol{\epsilon}
             $$
             其中
             $$
             \alpha=\beta_j+(\boldsymbol{X}_j^\top\boldsymbol{X}_j)^{-1}\boldsymbol{X}_j^\top\boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j}
             $$
-            由于$\boldsymbol{X}_j^\top(\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})=0$，两部分解释变量正交，由分块正规方程（残差化回归公式）及$\boldsymbol{N}_{\boldsymbol{X}_j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}=\boldsymbol{N}_{\boldsymbol{X}_j}$，可得$\boldsymbol{\beta}_{-j}$的最小二乘估计为：
+            由于$\boldsymbol{X}_j^\top(\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})=\boldsymbol{0}^\top$，两部分解释变量正交，由FWL定理（分块正规方程）及$\boldsymbol{N}_{X_j}^\top\boldsymbol{N}_{X_j}=\boldsymbol{N}_{X_j}$，可得$\boldsymbol{\beta}_{-j}$的最小二乘估计为：
             $$
             \begin{aligned}
-            \hat{\boldsymbol{\beta}}_{-j} &= \big((\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^\top(\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})\big)^{-1}(\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^\top\boldsymbol{Y} \\
-            &= (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{Y}
+            \hat{\boldsymbol{\beta}}_{-j} &= \big((\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^\top(\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})\big)^{-1}(\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^\top\boldsymbol{Y} \\
+            &= (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{Y}
             \end{aligned}
             $$
         2. 在模型 A 下，$\boldsymbol{Y}\sim N(\boldsymbol{X}_j\beta_j+\boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j},\sigma^2\mathbf{I}_n)$。因为$\hat{\boldsymbol{\beta}}_{-j}$是多元正态随机向量$\boldsymbol{Y}$的线性变换，故$\hat{\boldsymbol{\beta}}_{-j}$服从多元正态分布。
-            利用$\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_j=0$计算数学期望：
+            利用$\boldsymbol{N}_{X_j}\boldsymbol{X}_j=\boldsymbol{0}$计算数学期望：
             $$
             \begin{aligned}
-            \mathbb{E}(\hat{\boldsymbol{\beta}}_{-j}) &= (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}(\boldsymbol{X}_j\beta_j+\boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j}) \\
-            &= (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j} \\
+            \mathbb{E}(\hat{\boldsymbol{\beta}}_{-j}) &= (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}(\boldsymbol{X}_j\beta_j+\boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j}) \\
+            &= (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j}\boldsymbol{\beta}_{-j} \\
             &= \boldsymbol{\beta}_{-j}
             \end{aligned}
             $$
-            利用$\boldsymbol{N}_{\boldsymbol{X}_j}$的对称幂等性计算协方差矩阵：
+            利用$\boldsymbol{N}_{X_j}$的对称幂等性计算协方差矩阵：
             $$
             \begin{aligned}
-            \mathrm{Var}(\hat{\boldsymbol{\beta}}_{-j}) &= (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}(\sigma^2\mathbf{I}_n)\boldsymbol{N}_{\boldsymbol{X}_j}^\top\boldsymbol{X}_{-j}(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1} \\
-            &= \sigma^2(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j}(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1} \\
-            &= \sigma^2(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1}
+            \mathrm{Var}(\hat{\boldsymbol{\beta}}_{-j}) &= (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}(\sigma^2\mathbf{I}_n)\boldsymbol{N}_{X_j}^\top\boldsymbol{X}_{-j}(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1} \\
+            &= \sigma^2(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1}\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j}(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1} \\
+            &= \sigma^2(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1}
             \end{aligned}
             $$
             综上，
             $$
-            \hat{\boldsymbol{\beta}}_{-j}\sim N\big(\boldsymbol{\beta}_{-j},\sigma^2(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1}\big)
+            \hat{\boldsymbol{\beta}}_{-j}\sim N\big(\boldsymbol{\beta}_{-j},\sigma^2(\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1}\big)
             $$
         3. 拟合模型 B 得到的最小二乘估计为：
             $$
@@ -1016,26 +1009,26 @@ cover: ./线性模型-练习题集/lm.png
             $$
             由于$(\boldsymbol{X}_{-j}^\top\boldsymbol{X}_{-j})^{-1}$可逆，$\tilde{\boldsymbol{\beta}}_{-j}$无偏的充要条件为：
             $$
-            \boldsymbol{X}_{-j}^\top\boldsymbol{X}_j\beta_j=\mathbf{0}_{p-1}
+            \boldsymbol{X}_{-j}^\top\boldsymbol{X}_j\beta_j=\boldsymbol{0}_{p-1}
             $$
             即以下两个条件至少满足其一：
-            - $\boldsymbol{X}_{-j}^\top\boldsymbol{X}_j=\mathbf{0}_{p-1}$（遗漏变量$\boldsymbol{X}_j$与保留变量$\boldsymbol{X}_{-j}$正交）；
+            - $\boldsymbol{X}_{-j}^\top\boldsymbol{X}_j=\boldsymbol{0}_{p-1}$（遗漏变量$\boldsymbol{X}_j$与保留变量$\boldsymbol{X}_{-j}$正交）；
             - $\beta_j=0$（遗漏变量的真实回归系数为零）。
         4. 在模型 B 下，$\tilde{\boldsymbol{\beta}}_{-j}$的协方差矩阵为：
             $$
             \mathrm{Var}(\tilde{\boldsymbol{\beta}}_{-j})=\sigma^2(\boldsymbol{X}_{-j}^\top\boldsymbol{X}_{-j})^{-1}
             $$
-            由于$\boldsymbol{P}_{\boldsymbol{X}_j}$是对称幂等矩阵，有$\boldsymbol{P}_{\boldsymbol{X}_j}=\boldsymbol{P}_{\boldsymbol{X}_j}^\top\boldsymbol{P}_{\boldsymbol{X}_j}\ge 0$，从而在半正定矩阵意义下满足$\boldsymbol{N}_{\boldsymbol{X}_j}=\mathbf{I}_n-\boldsymbol{P}_{\boldsymbol{X}_j}\le\mathbf{I}_n$。两边分别左乘$\boldsymbol{X}_{-j}^\top$、右乘$\boldsymbol{X}_{-j}$，得：
+            由于$\boldsymbol{P}_{X_j}$是对称幂等矩阵，有$\boldsymbol{P}_{X_j}=\boldsymbol{P}_{X_j}^\top\boldsymbol{P}_{X_j}\succeq \boldsymbol{0}$，从而按Löwner序满足$\boldsymbol{N}_{X_j}=\mathbf{I}_n-\boldsymbol{P}_{X_j}\preceq\mathbf{I}_n$。两边分别左乘$\boldsymbol{X}_{-j}^\top$、右乘$\boldsymbol{X}_{-j}$，得：
             $$
-            \boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j}\le\boldsymbol{X}_{-j}^\top\boldsymbol{X}_{-j}
+            \boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j}\preceq\boldsymbol{X}_{-j}^\top\boldsymbol{X}_{-j}
             $$
             又因为$\boldsymbol{X}$列满秩，上述两个矩阵均为对称正定矩阵，由正定矩阵求逆的反序性可得：
             $$
-            (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{\boldsymbol{X}_j}\boldsymbol{X}_{-j})^{-1}\ge(\boldsymbol{X}_{-j}^\top\boldsymbol{X}_{-j})^{-1}
+            (\boldsymbol{X}_{-j}^\top\boldsymbol{N}_{X_j}\boldsymbol{X}_{-j})^{-1}\succeq(\boldsymbol{X}_{-j}^\top\boldsymbol{X}_{-j})^{-1}
             $$
             两侧同乘$\sigma^2>0$，即得：
             $$
-            \mathrm{Var}(\hat{\boldsymbol{\beta}}_{-j})\ge\mathrm{Var}(\tilde{\boldsymbol{\beta}}_{-j})
+            \mathrm{Var}(\hat{\boldsymbol{\beta}}_{-j})\succeq\mathrm{Var}(\tilde{\boldsymbol{\beta}}_{-j})
             $$
             证毕。
         </div>
@@ -1044,12 +1037,543 @@ cover: ./线性模型-练习题集/lm.png
 
     <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
       <div class="quiz-question">
-      
+      考虑线性回归模型：
+        $$
+        Y_{ij} = \boldsymbol{X}_i^\top\boldsymbol{\beta} + \epsilon_{ij}, \quad j = 1,2,\dots,n_i;\ i = 1,2,\dots,n,
+        $$
+        其中 $\epsilon_{ij}$ 满足：
+        + 均具有零均值与常数方差 $\sigma^2$；
+        + 在每一组 $i = 1,2,\dots,n$ 内具有相同的相关性（等相关）；
+        + 对不同的 $i$ 和 $k$，$\epsilon_{ij}$ 与 $\epsilon_{ks}$ 均不相关。
+
+        问题：
+        1. 比较系数 $\boldsymbol{\beta}$ 的最小二乘（LS）估计与广义最小二乘（GLS）估计的方差；
+        2. 找出使 LS 估计与 GLS 估计相同的条件。
       </div>
       <details class="mdx-collapse">
         <summary class="mdx-collapse__summary">点击查看答案</summary>
         <div class="mdx-collapse__content">
+        记总样本量 $N=\sum_{i=1}^n n_i$，第 $i$ 组响应向量 $\boldsymbol{Y}_i=(Y_{i1},\dots,Y_{in_i})^\top$，组均值 $\overline{Y}_i=\frac{1}{n_i}\mathbf{1}_{n_i}^\top\boldsymbol{Y}_i$，组间设计矩阵 $\boldsymbol{X}=(\boldsymbol{X}_1,\dots,\boldsymbol{X}_n)^\top\in\mathbb{R}^{n\times p}$（设列满秩）。将全样本模型写为矩阵形式：
+        $$
+        \boldsymbol{Y} = \tilde{\boldsymbol{X}}\boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \tilde{\boldsymbol{X}} = \begin{pmatrix}\mathbf{1}_{n_1}\boldsymbol{X}_1^\top \\ \vdots \\ \mathbf{1}_{n_n}\boldsymbol{X}_n^\top\end{pmatrix} \in \mathbb{R}^{N\times p}, \quad \mathrm{Var}(\boldsymbol{\epsilon}) = \sigma^2 V = \sigma^2\operatorname{diag}(V_1,\dots,V_n),
+        $$
+        其中设组内相关系数为 $\rho$（满足 $V > 0$），则 $V_i=(1-\rho)\mathbf{I}_{n_i}+\rho\mathbf{1}_{n_i}\mathbf{1}_{n_i}^\top$。注意到 $\mathbf{1}_{n_i}$ 恰为 $V_i$ 的特征向量：
+        $$
+        V_i\mathbf{1}_{n_i} = \big[1+(n_i-1)\rho\big]\mathbf{1}_{n_i} \triangleq \lambda_i\mathbf{1}_{n_i}, \quad V_i^{-1}\mathbf{1}_{n_i} = \lambda_i^{-1}\mathbf{1}_{n_i} \quad (\lambda_i > 0).
+        $$
+        1. **LS 估计与 GLS 估计的方差比较**：
+            - **LS 估计**：由 $\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}}=\sum_{i=1}^n n_i\boldsymbol{X}_i\boldsymbol{X}_i^\top$ 及 $\tilde{\boldsymbol{X}}^\top\boldsymbol{Y}=\sum_{i=1}^n n_i\overline{Y}_i\boldsymbol{X}_i$，可得
+                $$
+                \hat{\boldsymbol{\beta}}_{\mathrm{LS}} = (\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}})^{-1}\tilde{\boldsymbol{X}}^\top\boldsymbol{Y} = \left(\sum_{i=1}^n n_i\boldsymbol{X}_i\boldsymbol{X}_i^\top\right)^{-1}\sum_{i=1}^n n_i\overline{Y}_i\boldsymbol{X}_i.
+                $$
+                又因 $\tilde{\boldsymbol{X}}^\top V\tilde{\boldsymbol{X}}=\sum_{i=1}^n \boldsymbol{X}_i(\mathbf{1}_{n_i}^\top V_i\mathbf{1}_{n_i})\boldsymbol{X}_i^\top=\sum_{i=1}^n n_i\lambda_i\boldsymbol{X}_i\boldsymbol{X}_i^\top$，故其协方差矩阵为：
+                $$
+                \mathrm{Var}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}) = \sigma^2(\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}})^{-1}(\tilde{\boldsymbol{X}}^\top V\tilde{\boldsymbol{X}})(\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}})^{-1} = \sigma^2\left(\sum_{i=1}^n n_i\boldsymbol{X}_i\boldsymbol{X}_i^\top\right)^{-1}\left(\sum_{i=1}^n n_i\lambda_i\boldsymbol{X}_i\boldsymbol{X}_i^\top\right)\left(\sum_{i=1}^n n_i\boldsymbol{X}_i\boldsymbol{X}_i^\top\right)^{-1}.
+                $$
+            - **GLS 估计（高斯-马尔可夫估计）**：记 $w_i=\frac{n_i}{\lambda_i}=\frac{n_i}{1+(n_i-1)\rho}$，由 $\tilde{\boldsymbol{X}}^\top V^{-1}\tilde{\boldsymbol{X}}=\sum_{i=1}^n w_i\boldsymbol{X}_i\boldsymbol{X}_i^\top$ 及 $\tilde{\boldsymbol{X}}^\top V^{-1}\boldsymbol{Y}=\sum_{i=1}^n w_i\overline{Y}_i\boldsymbol{X}_i$，可得
+                $$
+                \hat{\boldsymbol{\beta}}_{\mathrm{GLS}} = (\tilde{\boldsymbol{X}}^\top V^{-1}\tilde{\boldsymbol{X}})^{-1}\tilde{\boldsymbol{X}}^\top V^{-1}\boldsymbol{Y} = \left(\sum_{i=1}^n w_i\boldsymbol{X}_i\boldsymbol{X}_i^\top\right)^{-1}\sum_{i=1}^n w_i\overline{Y}_i\boldsymbol{X}_i,
+                $$
+                其协方差矩阵为：
+                $$
+                \mathrm{Var}(\hat{\boldsymbol{\beta}}_{\mathrm{GLS}}) = \sigma^2(\tilde{\boldsymbol{X}}^\top V^{-1}\tilde{\boldsymbol{X}})^{-1} = \sigma^2\left(\sum_{i=1}^n \frac{n_i}{1+(n_i-1)\rho}\boldsymbol{X}_i\boldsymbol{X}_i^\top\right)^{-1}.
+                $$
+            - **方差比较**：由高斯-马尔可夫定理，按 Löwner 序恒有
+                $$
+                \mathrm{Var}(\hat{\boldsymbol{\beta}}_{\mathrm{GLS}}) \preceq \mathrm{Var}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}}),
+                $$
+                即 GLS 估计在半正定意义下方差不大于 LS 估计。
+        2. **LS 估计与 GLS 估计相同的条件**：
+            由 Zyskind 定理，$\hat{\boldsymbol{\beta}}_{\mathrm{GLS}}=\hat{\boldsymbol{\beta}}_{\mathrm{LS}}\ \text{a.s.}$（亦等价于二者协方差矩阵相等）的**充要条件**是 $\mathcal{M}(\tilde{\boldsymbol{X}})$ 为 $V$ 的不变子空间（即 $\mathcal{M}(V\tilde{\boldsymbol{X}})\subseteq\mathcal{M}(\tilde{\boldsymbol{X}})$，或 $V\boldsymbol{P}_{\tilde{X}}=\boldsymbol{P}_{\tilde{X}}V$），故存在可逆矩阵 $C\in\mathbb{R}^{p\times p}$ 使得 $V\tilde{\boldsymbol{X}}=\tilde{\boldsymbol{X}}C$。
+            注意到 $V\tilde{\boldsymbol{X}}$ 的第 $i$ 个子块为 $V_i(\mathbf{1}_{n_i}\boldsymbol{X}_i^\top)=\mathbf{1}_{n_i}(\lambda_i\boldsymbol{X}_i^\top)$，记 $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$，则上述条件等价于 $\mathcal{M}(\boldsymbol{X})$ 为 $\Lambda$ 的不变子空间：
+            $$
+            \Lambda\boldsymbol{X} = \boldsymbol{X}C \iff \mathcal{M}(\Lambda\boldsymbol{X}) \subseteq \mathcal{M}(\boldsymbol{X}).
+            $$
+            特别地，常见的充分条件包括：
+            - $\rho=0$（组内观测不相关，此时 $\Lambda=\mathbf{I}_n$）；
+            - $n_1=n_2=\dots=n_n$（平衡设计，各组样本量相等，此时 $\lambda_i$ 为与 $i$ 无关的常数，$\Lambda$ 为纯量矩阵）；
+            - $\mathcal{M}(\boldsymbol{X})$ 恰由 $\Lambda$ 的若干特征子空间直和张成（例如 $n=p$ 即 $\boldsymbol{X}$ 为可逆方阵时，$C=\boldsymbol{X}^{-1}\Lambda\boldsymbol{X}$ 恒存在）。
+            > 注：若题设允许第 $i$ 组具有各自不同的组内相关系数 $\rho_i$，只需将上述推导中的 $\lambda_i$ 替换为 $1+(n_i-1)\rho_i$，全部结论与充要条件 $\mathcal{M}(\Lambda\boldsymbol{X})\subseteq\mathcal{M}(\boldsymbol{X})$ 保持不变。
+        </div>
+      </details>
+    </div>
 
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      考虑广义线性回归模型
+      $$
+      \boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim (\boldsymbol{0}, \sigma^2 V)
+      $$
+      其中 $V \in \mathbb{R}^{n \times n}$ 为已知对称正定矩阵。定义高斯-马尔可夫估计量为
+      $$
+      \hat{\boldsymbol{\beta}}_{\mathrm{GM}} = (\boldsymbol{X}^\top V^{-1} \boldsymbol{X})^{-1} \boldsymbol{X}^\top V^{-1} \boldsymbol{Y}
+      $$
+      （当 $\boldsymbol{X}$ 不满秩时，将 $(\boldsymbol{X}^\top V^{-1} \boldsymbol{X})^{-1}$ 替换为广义逆 $(\boldsymbol{X}^\top V^{-1} \boldsymbol{X})^-$），证明 $\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}$ 是 $\boldsymbol{X}\boldsymbol{\beta}$ 的最佳线性无偏估计量（BLUE）。
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        证明：因为 $V$ 为对称正定矩阵，故存在唯一的对称正定平方根矩阵 $V^{\frac{1}{2}}$ 及其逆 $V^{-\frac{1}{2}}$。对原模型左乘 $V^{-\frac{1}{2}}$ 作白化变换：
+        $$
+        \tilde{\boldsymbol{Y}} = \tilde{\boldsymbol{X}}\boldsymbol{\beta} + \tilde{\boldsymbol{\epsilon}},
+        $$
+        其中 $\tilde{\boldsymbol{Y}}=V^{-\frac{1}{2}}\boldsymbol{Y}$，$\tilde{\boldsymbol{X}}=V^{-\frac{1}{2}}\boldsymbol{X}$，$\tilde{\boldsymbol{\epsilon}}=V^{-\frac{1}{2}}\boldsymbol{\epsilon}$。此时有 $\mathbb{E}(\tilde{\boldsymbol{\epsilon}})=\boldsymbol{0}$，$\mathrm{Var}(\tilde{\boldsymbol{\epsilon}})=\sigma^2 V^{-\frac{1}{2}}V V^{-\frac{1}{2}}=\sigma^2\mathbf{I}_n$。
+
+        以下统一针对任意秩的 $\boldsymbol{X}$ 证明（当 $\boldsymbol{X}$ 列满秩时，广义逆即为普通逆）：记
+        $$
+        \boldsymbol{P}_{\tilde{X}} = \tilde{\boldsymbol{X}}(\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}})^-\tilde{\boldsymbol{X}}^\top = V^{-\frac{1}{2}}\boldsymbol{X}(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^-\boldsymbol{X}^\top V^{-\frac{1}{2}}.
+        $$
+        由「预备知识」第 2 题的结论，$\boldsymbol{P}_{\tilde{X}}$ 是 $\mathbb{R}^n$ 到 $\mathcal{M}(\tilde{\boldsymbol{X}})$ 的正交投影矩阵，与广义逆 $(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^-$ 的选取无关，且对称幂等、满足 $\boldsymbol{P}_{\tilde{X}}\tilde{\boldsymbol{X}}=\tilde{\boldsymbol{X}}$。由此可将 $\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}$ 改写为：
+        $$
+        \boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}} = V^{\frac{1}{2}}\tilde{\boldsymbol{X}}(\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}})^-\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{Y}} = V^{\frac{1}{2}}\boldsymbol{P}_{\tilde{X}}\tilde{\boldsymbol{Y}}.
+        $$
+        1. **无偏性与协方差矩阵**：显然 $\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}$ 是 $\boldsymbol{Y}$ 的线性函数（且与广义逆选取无关），其期望为
+            $$
+            \mathbb{E}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}) = V^{\frac{1}{2}}\boldsymbol{P}_{\tilde{X}}\mathbb{E}(\tilde{\boldsymbol{Y}}) = V^{\frac{1}{2}}\boldsymbol{P}_{\tilde{X}}\tilde{\boldsymbol{X}}\boldsymbol{\beta} = V^{\frac{1}{2}}\tilde{\boldsymbol{X}}\boldsymbol{\beta} = \boldsymbol{X}\boldsymbol{\beta},
+            $$
+            故 $\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}$ 为 $\boldsymbol{X}\boldsymbol{\beta}$ 的线性无偏估计，且方差矩阵为：
+            $$
+            \mathrm{Var}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}) = V^{\frac{1}{2}}\boldsymbol{P}_{\tilde{X}}(\sigma^2\mathbf{I}_n)\boldsymbol{P}_{\tilde{X}}^\top V^{\frac{1}{2}} = \sigma^2 V^{\frac{1}{2}}\boldsymbol{P}_{\tilde{X}}V^{\frac{1}{2}} = \sigma^2\boldsymbol{X}(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^-\boldsymbol{X}^\top.
+            $$
+        2. **最优性（最小方差性）**：任取 $\boldsymbol{X}\boldsymbol{\beta}$ 的线性无偏估计 $\boldsymbol{Q}\boldsymbol{Y}+\boldsymbol{c}$（其中 $\boldsymbol{Q}\in\mathbb{R}^{n\times n},\boldsymbol{c}\in\mathbb{R}^n$ 为常数），令 $\tilde{\boldsymbol{Q}}=\boldsymbol{Q}V^{\frac{1}{2}}$，则 $\boldsymbol{Q}\boldsymbol{Y}+\boldsymbol{c}=\tilde{\boldsymbol{Q}}\tilde{\boldsymbol{Y}}+\boldsymbol{c}$。由对任意 $\boldsymbol{\beta}\in\mathbb{R}^p$ 无偏：
+            $$
+            \mathbb{E}(\tilde{\boldsymbol{Q}}\tilde{\boldsymbol{Y}}+\boldsymbol{c}) = \tilde{\boldsymbol{Q}}\tilde{\boldsymbol{X}}\boldsymbol{\beta} + \boldsymbol{c} = \boldsymbol{X}\boldsymbol{\beta} = V^{\frac{1}{2}}\tilde{\boldsymbol{X}}\boldsymbol{\beta}, \quad \forall\boldsymbol{\beta}\in\mathbb{R}^p.
+            $$
+            令 $\boldsymbol{\beta}=\boldsymbol{0}$ 得 $\boldsymbol{c}=\boldsymbol{0}$，进而 $\tilde{\boldsymbol{Q}}\tilde{\boldsymbol{X}}=V^{\frac{1}{2}}\tilde{\boldsymbol{X}}$。两边右乘 $(\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}})^-\tilde{\boldsymbol{X}}^\top$，得 $\tilde{\boldsymbol{Q}}\boldsymbol{P}_{\tilde{X}}=V^{\frac{1}{2}}\boldsymbol{P}_{\tilde{X}}$。
+            记 $\boldsymbol{N}_{\tilde{X}}=\mathbf{I}_n-\boldsymbol{P}_{\tilde{X}}$，利用 $\boldsymbol{P}_{\tilde{X}}$ 与 $\boldsymbol{N}_{\tilde{X}}$ 的对称幂等性及 $\boldsymbol{P}_{\tilde{X}}\boldsymbol{N}_{\tilde{X}}=\boldsymbol{0}$，有：
+            $$
+            \begin{aligned}
+            \mathrm{Var}(\boldsymbol{Q}\boldsymbol{Y}+\boldsymbol{c}) &= \mathrm{Var}(\tilde{\boldsymbol{Q}}\tilde{\boldsymbol{Y}}) = \sigma^2\tilde{\boldsymbol{Q}}(\boldsymbol{P}_{\tilde{X}}+\boldsymbol{N}_{\tilde{X}})\tilde{\boldsymbol{Q}}^\top \\
+            &= \sigma^2(\tilde{\boldsymbol{Q}}\boldsymbol{P}_{\tilde{X}})(\tilde{\boldsymbol{Q}}\boldsymbol{P}_{\tilde{X}})^\top + \sigma^2(\tilde{\boldsymbol{Q}}\boldsymbol{N}_{\tilde{X}})(\tilde{\boldsymbol{Q}}\boldsymbol{N}_{\tilde{X}})^\top \\
+            &= \sigma^2 V^{\frac{1}{2}}\boldsymbol{P}_{\tilde{X}}V^{\frac{1}{2}} + \sigma^2(\tilde{\boldsymbol{Q}}\boldsymbol{N}_{\tilde{X}})(\tilde{\boldsymbol{Q}}\boldsymbol{N}_{\tilde{X}})^\top \\
+            &\succeq \sigma^2 V^{\frac{1}{2}}\boldsymbol{P}_{\tilde{X}}V^{\frac{1}{2}} = \mathrm{Var}(\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}),
+            \end{aligned}
+            $$
+            其中等号成立当且仅当 $\tilde{\boldsymbol{Q}}\boldsymbol{N}_{\tilde{X}}=\boldsymbol{0}$，即 $\boldsymbol{Q}\boldsymbol{Y}=\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}$。因此 $\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{GM}}$ 是 $\boldsymbol{X}\boldsymbol{\beta}$ 的 BLUE。
+        </div>
+      </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      考虑线性回归模型：
+      $$
+      \text{模型 (I)}: \quad Y_{ij} = \boldsymbol{X}_i^\top\boldsymbol{\beta} + \epsilon_{ij}, \quad j = 1,2,\dots,n_i,\ i = 1,2,\dots,n,
+      $$
+      其中 $\epsilon_{ij}$ 均具有零均值、常数方差 $\sigma^2$ 且彼此不相关。记 $Y_i \triangleq \frac{1}{n_i}\sum_{j=1}^{n_i} Y_{ij}$ 以及 $\epsilon_i \triangleq \frac{1}{n_i}\sum_{j=1}^{n_i} \epsilon_{ij}$，$i = 1,2,\dots,n$。则组内均值 $Y_i$ 服从线性模型 (II)：
+      $$
+      \text{模型 (II)}: \quad Y_i = \boldsymbol{X}_i^\top\boldsymbol{\beta} + \epsilon_i, \quad \mathrm{Var}(\epsilon_i) = \frac{\sigma^2}{n_i},
+      $$
+      其中 $\epsilon_i$（$i = 1,2,\dots,n$）均具有零均值且彼此不相关。分别利用模型 (I) 下的普通最小二乘法和模型 (II) 下的广义最小二乘法（本题中实为加权最小二乘法）求 $\boldsymbol{\beta}$ 和 $\sigma^2$ 的估计，并对这两组估计加以评述。
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        记总样本量 $N=\sum_{i=1}^n n_i$，组均值向量 $\overline{\boldsymbol{Y}}=(Y_1,\dots,Y_n)^\top$，设计矩阵 $\boldsymbol{X}=(\boldsymbol{X}_1,\dots,\boldsymbol{X}_n)^\top\in\mathbb{R}^{n\times p}$（设列满秩，且 $p < n \le N$），权重对角阵 $W=\operatorname{diag}(n_1,\dots,n_n)$。
+        1. **模型 (I) 下的普通最小二乘（OLS）估计**：
+            模型 (I) 的矩阵形式为 $\tilde{\boldsymbol{Y}}=\tilde{\boldsymbol{X}}\boldsymbol{\beta}+\tilde{\boldsymbol{\epsilon}}$（其中 $\tilde{\boldsymbol{X}}=J\boldsymbol{X}$，$J=\operatorname{diag}(\mathbf{1}_{n_1},\dots,\mathbf{1}_{n_n})\in\mathbb{R}^{N\times n}$，$\mathrm{Var}(\tilde{\boldsymbol{\epsilon}})=\sigma^2\mathbf{I}_N$）。计算得
+            $$
+            \tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}} = \sum_{i=1}^n n_i\boldsymbol{X}_i\boldsymbol{X}_i^\top = \boldsymbol{X}^\top W\boldsymbol{X}, \quad \tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{Y}} = \sum_{i=1}^n n_i Y_i\boldsymbol{X}_i = \boldsymbol{X}^\top W\overline{\boldsymbol{Y}}.
+            $$
+            因此，$\boldsymbol{\beta}$ 的 LS 估计为：
+            $$
+            \hat{\boldsymbol{\beta}}_{\mathrm{I}} = (\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{X}})^{-1}\tilde{\boldsymbol{X}}^\top\tilde{\boldsymbol{Y}} = (\boldsymbol{X}^\top W\boldsymbol{X})^{-1}\boldsymbol{X}^\top W\overline{\boldsymbol{Y}} = \left(\sum_{i=1}^n n_i\boldsymbol{X}_i\boldsymbol{X}_i^\top\right)^{-1}\sum_{i=1}^n n_i Y_i\boldsymbol{X}_i.
+            $$
+            利用正交分解 $Y_{ij}-\boldsymbol{X}_i^\top\hat{\boldsymbol{\beta}}_{\mathrm{I}}=(Y_{ij}-Y_i)+(Y_i-\boldsymbol{X}_i^\top\hat{\boldsymbol{\beta}}_{\mathrm{I}})$，模型 (I) 的残差平方和及 $\sigma^2$ 的无偏估计为：
+            $$
+            \mathrm{RSS}_{\mathrm{I}} = \sum_{i=1}^n\sum_{j=1}^{n_i}(Y_{ij}-\boldsymbol{X}_i^\top\hat{\boldsymbol{\beta}}_{\mathrm{I}})^2 = \underbrace{\sum_{i=1}^n\sum_{j=1}^{n_i}(Y_{ij}-Y_i)^2}_{S_e\text{（纯误差平方和）}} + \underbrace{\sum_{i=1}^n n_i(Y_i-\boldsymbol{X}_i^\top\hat{\boldsymbol{\beta}}_{\mathrm{I}})^2}_{S_{\mathrm{lf}}\text{（失拟平方和）}}, \quad \hat{\sigma}_{\mathrm{I}}^2 = \frac{\mathrm{RSS}_{\mathrm{I}}}{N-p}.
+            $$
+        2. **模型 (II) 下的广义（加权）最小二乘（WLS）估计**：
+            模型 (II) 的矩阵形式为 $\overline{\boldsymbol{Y}}=\boldsymbol{X}\boldsymbol{\beta}+\overline{\boldsymbol{\epsilon}}$，其方差阵为 $\sigma^2 V=\sigma^2 W^{-1}$，即 $V^{-1}=W$。因此，$\boldsymbol{\beta}$ 的 GM（WLS）估计为：
+            $$
+            \hat{\boldsymbol{\beta}}_{\mathrm{II}} = (\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top V^{-1}\overline{\boldsymbol{Y}} = (\boldsymbol{X}^\top W\boldsymbol{X})^{-1}\boldsymbol{X}^\top W\overline{\boldsymbol{Y}} = \left(\sum_{i=1}^n n_i\boldsymbol{X}_i\boldsymbol{X}_i^\top\right)^{-1}\sum_{i=1}^n n_i Y_i\boldsymbol{X}_i.
+            $$
+            模型 (II) 的加权残差平方和及 $\sigma^2$ 的无偏估计为：
+            $$
+            \mathrm{RSS}_{\mathrm{II}} = (\overline{\boldsymbol{Y}}-\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{II}})^\top W(\overline{\boldsymbol{Y}}-\boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{II}}) = \sum_{i=1}^n n_i(Y_i-\boldsymbol{X}_i^\top\hat{\boldsymbol{\beta}}_{\mathrm{II}})^2 = S_{\mathrm{lf}}, \quad \hat{\sigma}_{\mathrm{II}}^2 = \frac{\mathrm{RSS}_{\mathrm{II}}}{n-p}.
+            $$
+        3. **评述**：
+            - **回归系数估计完全一致**：$\hat{\boldsymbol{\beta}}_{\mathrm{I}}\equiv\hat{\boldsymbol{\beta}}_{\mathrm{II}}$，且方差矩阵同为 $\sigma^2(\boldsymbol{X}^\top W\boldsymbol{X})^{-1}$。这是因为各组均值 $(Y_1,\dots,Y_n)^\top$ 保留了原数据中关于均值参数 $\boldsymbol{\beta}$ 的全部线性信息（组内离差 $Y_{ij}-Y_i$ 与设计空间正交），压缩为组均值后再做 WLS 不会损失估计 $\boldsymbol{\beta}$ 的精度。
+            - **方差估计存在本质差异，通常应优先选用 $\hat{\sigma}_{\mathrm{I}}^2$**：
+              1. **有效性更高**：当存在重复观测（$N > n$）时，将数据简化为组均值丢弃了纯误差平方和 $S_e=\sum_{i=1}^n\sum_{j=1}^{n_i}(Y_{ij}-Y_i)^2$（自由度为 $N-n$）所含的方差信息。例如在正态假设下，$\mathrm{Var}(\hat{\sigma}_{\mathrm{I}}^2)=\frac{2\sigma^4}{N-p} < \frac{2\sigma^4}{n-p}=\mathrm{Var}(\hat{\sigma}_{\mathrm{II}}^2)$，$\hat{\sigma}_{\mathrm{I}}^2$ 具有更小的方差。
+              2. **自由度要求更宽**：当不同试验点数 $n=p$ 但总观测数 $N > p$ 时，模型 (II) 因 $n-p=0$ 无法估计 $\sigma^2$，而模型 (I) 仍可借由组内重复观测（自由度 $N-p > 0$）无偏估计 $\sigma^2$。
+              3. **线性检验（拟合优度检验）联系**：$\mathrm{RSS}_{\mathrm{I}}=S_e+S_{\mathrm{lf}}$，其中 $\frac{S_e}{N-n}$ 是不依赖线性回归函数假定是否成立的纯误差方差无偏估计，而 $\hat{\sigma}_{\mathrm{II}}^2=\frac{S_{\mathrm{lf}}}{n-p}$ 是失拟均方，二者之比 $F=\frac{S_{\mathrm{lf}}/(n-p)}{S_e/(N-n)}$ 恰可用于检验回归函数的线性性（拟合优度检验）。
+        </div>
+      </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      证明带有线性约束的线性回归模型可以转化为一般线性回归模型，并给出相应的方差矩阵。
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        考虑带有相容线性约束的线性回归模型：
+        $$
+        \begin{cases}
+        \boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \mathbb{E}(\boldsymbol{\epsilon})=\boldsymbol{0},\ \mathrm{Var}(\boldsymbol{\epsilon})=\sigma^2 V\text{（标准模型下 }V=\mathbf{I}_n\text{）}, \\
+        A\boldsymbol{\beta} = \boldsymbol{c},
+        \end{cases}
+        $$
+        其中 $A\in\mathbb{R}^{q\times p}$，$\operatorname{rank}(A)=q < p$，且 $\boldsymbol{c}\in\mathcal{M}(A)$。可通过以下两种经典方式将其转化为无约束的一般线性回归模型：
+        1. **参数消元法（零空间参数化）**：
+            任取满足 $A\boldsymbol{\beta}_0=\boldsymbol{c}$ 的一个特解 $\boldsymbol{\beta}_0$（如 $\boldsymbol{\beta}_0=A^\top(AA^\top)^{-1}\boldsymbol{c}$），并取列满秩矩阵 $K\in\mathbb{R}^{p\times(p-q)}$ 使其列向量构成零空间 $\mathcal{N}(A)$ 的一组基（满足 $AK=\boldsymbol{0}$ 且 $\operatorname{rank}(K)=p-q$；也可将 $A=(A_1,A_2)$ 按可逆块 $A_1\in\mathbb{R}^{q\times q}$ 重排分块，取 $\boldsymbol{\beta}_0=\binom{A_1^{-1}\boldsymbol{c}}{\boldsymbol{0}}$，$K=\binom{-A_1^{-1}A_2}{\mathbf{I}_{p-q}}$）。
+            则 $A\boldsymbol{\beta}=\boldsymbol{c}$ 成立当且仅当存在唯一的无约束参数 $\boldsymbol{\gamma}\in\mathbb{R}^{p-q}$ 使得 $\boldsymbol{\beta}=\boldsymbol{\beta}_0+K\boldsymbol{\gamma}$。代入原模型，令 $\tilde{\boldsymbol{Y}}=\boldsymbol{Y}-\boldsymbol{X}\boldsymbol{\beta}_0$，$\tilde{\boldsymbol{X}}=\boldsymbol{X}K$，即转化为无约束的一般线性回归模型：
+            $$
+            \tilde{\boldsymbol{Y}} = \tilde{\boldsymbol{X}}\boldsymbol{\gamma} + \boldsymbol{\epsilon}, \quad \mathbb{E}(\boldsymbol{\epsilon})=\boldsymbol{0}, \quad \mathrm{Var}(\tilde{\boldsymbol{Y}})=\mathrm{Var}(\boldsymbol{\epsilon})=\sigma^2 V.
+            $$
+            进一步地，若 $\boldsymbol{X}$ 列满秩且 $V > 0$，记 $M=\boldsymbol{X}^\top V^{-1}\boldsymbol{X}$，由 $\hat{\boldsymbol{\beta}}_R=\boldsymbol{\beta}_0+K\hat{\boldsymbol{\gamma}}_{\mathrm{GM}}$ 可得原参数约束估计量的方差矩阵为：
+            $$
+            \mathrm{Var}(\hat{\boldsymbol{\beta}}_R) = \sigma^2 K(K^\top M K)^{-1}K^\top = \sigma^2\Big[M^{-1} - M^{-1}A^\top(AM^{-1}A^\top)^{-1}AM^{-1}\Big].
+            $$
+        2. **观测增广法（转化为允许奇异方差阵的埃特金 / Aitken 模型）**：
+            将确定性约束 $A\boldsymbol{\beta}=\boldsymbol{c}$ 视为随机误差恒为零的观测方程 $\boldsymbol{c}=A\boldsymbol{\beta}+\boldsymbol{0}_q$，构造增广响应向量、增广设计矩阵与增广误差向量：
+            $$
+            \boldsymbol{Y}_* = \begin{pmatrix}\boldsymbol{Y} \\ \boldsymbol{c}\end{pmatrix} \in \mathbb{R}^{n+q}, \quad \boldsymbol{X}_* = \begin{pmatrix}\boldsymbol{X} \\ A\end{pmatrix} \in \mathbb{R}^{(n+q)\times p}, \quad \boldsymbol{\epsilon}_* = \begin{pmatrix}\boldsymbol{\epsilon} \\ \boldsymbol{0}_q\end{pmatrix} \in \mathbb{R}^{n+q}.
+            $$
+            则带约束模型直接等价于无约束的一般线性模型 $\boldsymbol{Y}_*=\boldsymbol{X}_*\boldsymbol{\beta}+\boldsymbol{\epsilon}_*$，其中 $\mathbb{E}(\boldsymbol{\epsilon}_*)=\boldsymbol{0}_{n+q}$，相应的方差矩阵为半正定分块矩阵：
+            $$
+            \mathrm{Var}(\boldsymbol{Y}_*) = \mathrm{Var}(\boldsymbol{\epsilon}_*) = \sigma^2\begin{pmatrix}V & \boldsymbol{0}_{n\times q} \\ \boldsymbol{0}_{q\times n} & \boldsymbol{0}_{q\times q}\end{pmatrix}.
+            $$
+        </div>
+      </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      假设真实的方差矩阵 $\sigma^2 V$ 被错误地设定为 $\sigma^2 U$，从而错误地采用
+      $$
+      \hat{\boldsymbol{\beta}}_U = (\boldsymbol{X}^\top U^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top U^{-1}\boldsymbol{Y}
+      $$
+      作为回归系数的高斯-马尔可夫估计，并采用
+      $$
+      \hat{\sigma}_U^2 = \frac{1}{n-p}\boldsymbol{Y}^\top\left[U^{-1} - U^{-1}\boldsymbol{X}(\boldsymbol{X}^\top U^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top U^{-1}\right]\boldsymbol{Y}
+      $$
+      作为方差的估计。那么 $\hat{\boldsymbol{\beta}}_{\mathrm{GM}} = \hat{\boldsymbol{\beta}}_U$ 以及 $\hat{\sigma}^2 = \hat{\sigma}_U^2$ 成立的条件分别是什么？
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        设 $V,U\in\mathbb{R}^{n\times n}$ 均为对称正定矩阵，$\boldsymbol{X}\in\mathbb{R}^{n\times p}$ 列满秩（$\operatorname{rank}(\boldsymbol{X})=p < n$）。真实方差结构下的高斯-马尔可夫估计与方差估计分别为 $\hat{\boldsymbol{\beta}}_{\mathrm{GM}}=(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top V^{-1}\boldsymbol{Y}$ 与 $\hat{\sigma}^2=\frac{1}{n-p}\boldsymbol{Y}^\top Q_V\boldsymbol{Y}$，其中记
+        $$
+        Q_W \triangleq W^{-1} - W^{-1}\boldsymbol{X}(\boldsymbol{X}^\top W^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top W^{-1} \quad (W=V,U).
+        $$
+        1. **$\hat{\boldsymbol{\beta}}_{\mathrm{GM}}=\hat{\boldsymbol{\beta}}_U$（$\text{a.s.}$，或对任意 $\boldsymbol{Y}\in\mathbb{R}^n$ 恒成立）的充要条件**：
+            $$
+            \mathcal{M}(V^{-1}\boldsymbol{X}) = \mathcal{M}(U^{-1}\boldsymbol{X}) \quad \big(\text{等价地，}\mathcal{M}(\boldsymbol{X})\text{ 是 }UV^{-1}\text{ 的不变子空间，即 }\mathcal{M}(UV^{-1}\boldsymbol{X})\subseteq\mathcal{M}(\boldsymbol{X})\big).
+            $$
+            - **证明**：$\hat{\boldsymbol{\beta}}_{\mathrm{GM}}=\hat{\boldsymbol{\beta}}_U$ 对一切 $\boldsymbol{Y}$ 成立当且仅当
+                $$
+                (\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top V^{-1} = (\boldsymbol{X}^\top U^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top U^{-1}.
+                $$
+                **必要性**：两边左乘 $\boldsymbol{X}$ 再取转置，得 $V^{-1}\boldsymbol{X}(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top=U^{-1}\boldsymbol{X}(\boldsymbol{X}^\top U^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top$。因该矩阵右乘 $\boldsymbol{X}$ 分别给出 $V^{-1}\boldsymbol{X}$ 与 $U^{-1}\boldsymbol{X}$，且秩恰为 $p$，故两侧列空间必相同，即 $\mathcal{M}(V^{-1}\boldsymbol{X})=\mathcal{M}(U^{-1}\boldsymbol{X})$；左乘可逆阵 $U$ 即得 $\mathcal{M}(UV^{-1}\boldsymbol{X})=\mathcal{M}(\boldsymbol{X})$。
+                **充分性**：若 $\mathcal{M}(V^{-1}\boldsymbol{X})=\mathcal{M}(U^{-1}\boldsymbol{X})$，则存在可逆矩阵 $C\in\mathbb{R}^{p\times p}$ 使 $U^{-1}\boldsymbol{X}=V^{-1}\boldsymbol{X}C$。取转置并利用 $U^{-1},V^{-1}$ 的对称性得 $\boldsymbol{X}^\top U^{-1}=C^\top\boldsymbol{X}^\top V^{-1}$，代入得
+                $$
+                (\boldsymbol{X}^\top U^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top U^{-1} = \big[C^\top(\boldsymbol{X}^\top V^{-1}\boldsymbol{X})\big]^{-1}(C^\top\boldsymbol{X}^\top V^{-1}) = (\boldsymbol{X}^\top V^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^\top V^{-1}.
+                $$
+        2. **$\hat{\sigma}^2=\hat{\sigma}_U^2$（$\text{a.s.}$，或对任意 $\boldsymbol{Y}\in\mathbb{R}^n$ 恒成立）的充要条件**：
+            记 $\boldsymbol{N}_X=\mathbf{I}_n-\boldsymbol{P}_X$，设 $\boldsymbol{Z}\in\mathbb{R}^{n\times(n-p)}$ 是满足 $\boldsymbol{Z}^\top\boldsymbol{X}=\boldsymbol{0}$ 的最大秩矩阵（即 $\mathcal{M}(\boldsymbol{Z})=\mathcal{M}^\perp(\boldsymbol{X})$，$\operatorname{rank}(\boldsymbol{Z})=n-p$），则充要条件为以下等价表述中的任一个：
+            $$
+            Q_V = Q_U \iff \boldsymbol{Z}^\top(U-V)\boldsymbol{Z} = \boldsymbol{0} \iff \boldsymbol{N}_X(U-V)\boldsymbol{N}_X = \boldsymbol{0},
+            $$
+            亦等价于：存在矩阵 $B\in\mathbb{R}^{n\times p}$ 使得 $U=V+\boldsymbol{X}B^\top+B\boldsymbol{X}^\top$（且保持 $U > 0$）。
+            - **证明**：因 $Q_V,Q_U$ 均为对称阵，二次型恒等当且仅当 $Q_V=Q_U$。注意到 $(W^{-\frac{1}{2}}\boldsymbol{X})^\top(W^{\frac{1}{2}}\boldsymbol{Z})=\boldsymbol{X}^\top\boldsymbol{Z}=\boldsymbol{0}$，且二者秩之和为 $p+(n-p)=n$，故 $\mathcal{M}(W^{\frac{1}{2}}\boldsymbol{Z})=\mathcal{M}^\perp(W^{-\frac{1}{2}}\boldsymbol{X})$，从而正交投影满足
+                $$
+                W^{\frac{1}{2}}Q_W W^{\frac{1}{2}} = \mathbf{I}_n - \boldsymbol{P}_{W^{-\frac{1}{2}}X} = \boldsymbol{P}_{W^{\frac{1}{2}}Z} = W^{\frac{1}{2}}\boldsymbol{Z}(\boldsymbol{Z}^\top W\boldsymbol{Z})^{-1}\boldsymbol{Z}^\top W^{\frac{1}{2}},
+                $$
+                左右同乘 $W^{-\frac{1}{2}}$ 即得正交补恒等式 $Q_W=\boldsymbol{Z}(\boldsymbol{Z}^\top W\boldsymbol{Z})^{-1}\boldsymbol{Z}^\top$。因 $\boldsymbol{Z}$ 列满秩，有：
+                $$
+                Q_V=Q_U \iff \boldsymbol{Z}(\boldsymbol{Z}^\top V\boldsymbol{Z})^{-1}\boldsymbol{Z}^\top = \boldsymbol{Z}(\boldsymbol{Z}^\top U\boldsymbol{Z})^{-1}\boldsymbol{Z}^\top \iff \boldsymbol{Z}^\top V\boldsymbol{Z} = \boldsymbol{Z}^\top U\boldsymbol{Z}.
+                $$
+                又因 $\mathcal{M}(\boldsymbol{Z})=\mathcal{M}(\boldsymbol{N}_X)$，此即 $\boldsymbol{N}_X(U-V)\boldsymbol{N}_X=\boldsymbol{0}$；将对称阵 $\Delta=U-V$ 按 $\mathbf{I}_n=\boldsymbol{P}_X+\boldsymbol{N}_X$ 展开即知其充要地表示为 $\Delta=\boldsymbol{X}B^\top+B\boldsymbol{X}^\top$。
+        > 补充推论（Rao 协方差结构定理）：若要求 $\hat{\boldsymbol{\beta}}_{\mathrm{GM}}=\hat{\boldsymbol{\beta}}_U$ **与** $\hat{\sigma}^2=\hat{\sigma}_U^2$ **同时成立**，结合 $\boldsymbol{N}_X(U-V)V^{-1}\boldsymbol{X}=\boldsymbol{0}$ 与 $\boldsymbol{N}_X(U-V)\boldsymbol{N}_X=\boldsymbol{0}$ 及 $\mathbb{R}^n=\mathcal{M}(V^{-1}\boldsymbol{X})\oplus\mathcal{M}(\boldsymbol{N}_X)$，可得充要条件为存在对称矩阵 $\Gamma\in\mathbb{R}^{p\times p}$ 使得 $U=V+\boldsymbol{X}\Gamma\boldsymbol{X}^\top$（且 $U > 0$）。特别地，取 $U=\mathbf{I}_n$ 即还原为 Zyskind 定理中 $\hat{\sigma}_{\mathrm{GM}}^2=\hat{\sigma}_{\mathrm{LS}}^2 \iff \boldsymbol{Z}^\top V\boldsymbol{Z}=\boldsymbol{Z}^\top\boldsymbol{Z}$（$V$ 在 $\mathcal{M}^\perp(\boldsymbol{X})$ 上为恒等变换）。
+        </div>
+      </details>
+    </div>
+</div>
+
+# 线性假设的检验
+<div class="quiz-group">
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      给定两条回归直线：
+        $$
+        Y_{ki} = \beta_k x_i + \epsilon_{ki} \quad (k = 1,2;\ i = 1,2,\dots,n),
+        $$
+      1. 证明检验 $H_0: \beta_1 = \beta_2$ 的 $F$ 统计量可以写成：
+          $$
+          F = \frac{\sum_i x_i^2 (\hat{\beta}_1 - \hat{\beta}_2)^2}{2S^2}.
+          $$
+      2. 求出 $\mathrm{RSS}$ 和 $\mathrm{RSS}_{H_0}$（约束残差平方和，亦记作 $\mathrm{RSS}_R$），并验证：
+          $$
+          \mathrm{RSS}_{H_0} - \mathrm{RSS} = \frac{\sum_i x_i^2 (\hat{\beta}_1 - \hat{\beta}_2)^2}{2}.
+          $$
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        设随机误差 $\epsilon_{ki}\stackrel{\mathrm{i.i.d.}}{\sim}N(0,\sigma^2)$，且记 $\boldsymbol{x}=(x_1,\dots,x_n)^\top$，$d=\sum_{i=1}^n x_i^2=\boldsymbol{x}^\top\boldsymbol{x} > 0$。将两组共 $2n$ 个观测合并写为统一的正态线性模型：
+        $$
+        \boldsymbol{Y} = \begin{pmatrix}\boldsymbol{Y}_1 \\ \boldsymbol{Y}_2\end{pmatrix} = \begin{pmatrix}\boldsymbol{x} & \boldsymbol{0}_n \\ \boldsymbol{0}_n & \boldsymbol{x}\end{pmatrix}\begin{pmatrix}\beta_1 \\ \beta_2\end{pmatrix} + \begin{pmatrix}\boldsymbol{\epsilon}_1 \\ \boldsymbol{\epsilon}_2\end{pmatrix} \triangleq \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon}\sim N(\boldsymbol{0}_{2n},\sigma^2\mathbf{I}_{2n}).
+        $$
+        1. 计算得 $\boldsymbol{X}^\top\boldsymbol{X}=d\mathbf{I}_2$，故无约束最小二乘估计为
+            $$
+            \hat{\boldsymbol{\beta}}_{\mathrm{LS}} = (\hat{\beta}_1,\hat{\beta}_2)^\top = (\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y} = \begin{pmatrix}\dfrac{\sum_{i=1}^n x_i Y_{1i}}{\sum_{i=1}^n x_i^2} \\[2mm] \dfrac{\sum_{i=1}^n x_i Y_{2i}}{\sum_{i=1}^n x_i^2}\end{pmatrix}.
+            $$
+            将原假设 $H_0:\beta_1=\beta_2$ 表为 $A\boldsymbol{\beta}=0$，其中 $A=(1,-1)$，约束秩 $q=\operatorname{rank}(A)=1$。此时有 $A\hat{\boldsymbol{\beta}}_{\mathrm{LS}}=\hat{\beta}_1-\hat{\beta}_2$，且
+            $$
+            A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top = (1,-1)\left(\frac{1}{d}\mathbf{I}_2\right)\begin{pmatrix}1 \\ -1\end{pmatrix} = \frac{2}{d} = \frac{2}{\sum_{i=1}^n x_i^2}.
+            $$
+            记无约束模型下的方差无偏估计为 $S^2=\hat{\sigma}_{\mathrm{LS}}^2=\dfrac{\mathrm{RSS}}{2n-2}$，代入线性假设的 $F$ 检验统计量公式即得：
+            $$
+            F = \frac{(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}})^\top\big[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\big]^{-1}(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}}) / q}{S^2} = \frac{(\hat{\beta}_1-\hat{\beta}_2)^2\cdot\frac{d}{2}}{S^2} = \frac{\sum_i x_i^2(\hat{\beta}_1-\hat{\beta}_2)^2}{2S^2}.
+            $$
+            （在原假设 $H_0$ 下，$F\sim F_{1,2n-2}$。）
+        2. **求 $\mathrm{RSS}$ 与 $\mathrm{RSS}_{H_0}$ 并验证差值**：
+            - 在无约束模型下，利用 $\sum_{i=1}^n x_i Y_{ki}=d\hat{\beta}_k$（$k=1,2$），全模型残差平方和为：
+                $$
+                \mathrm{RSS} = \sum_{k=1}^2\sum_{i=1}^n(Y_{ki}-\hat{\beta}_k x_i)^2 = \sum_{k=1}^2\sum_{i=1}^n Y_{ki}^2 - d(\hat{\beta}_1^2+\hat{\beta}_2^2).
+                $$
+            - 在约束 $H_0:\beta_1=\beta_2\triangleq\beta$ 下，模型简化为 $Y_{ki}=\beta x_i+\epsilon_{ki}$，最小化 $\sum_{k=1}^2\sum_{i=1}^n(Y_{ki}-\beta x_i)^2$ 得约束最小二乘估计：
+                $$
+                \hat{\beta}_R = \frac{\sum_{i=1}^n x_i Y_{1i} + \sum_{i=1}^n x_i Y_{2i}}{2\sum_{i=1}^n x_i^2} = \frac{d\hat{\beta}_1 + d\hat{\beta}_2}{2d} = \frac{\hat{\beta}_1+\hat{\beta}_2}{2}.
+                $$
+                代入求得约束残差平方和：
+                $$
+                \mathrm{RSS}_{H_0} = \sum_{k=1}^2\sum_{i=1}^n(Y_{ki}-\hat{\beta}_R x_i)^2 = \sum_{k=1}^2\sum_{i=1}^n Y_{ki}^2 - 2d\hat{\beta}_R^2 = \sum_{k=1}^2\sum_{i=1}^n Y_{ki}^2 - \frac{d(\hat{\beta}_1+\hat{\beta}_2)^2}{2}.
+                $$
+            - 两式相减：
+                $$
+                \mathrm{RSS}_{H_0} - \mathrm{RSS} = d(\hat{\beta}_1^2+\hat{\beta}_2^2) - \frac{d(\hat{\beta}_1+\hat{\beta}_2)^2}{2} = \frac{d(\hat{\beta}_1-\hat{\beta}_2)^2}{2} = \frac{\sum_i x_i^2(\hat{\beta}_1-\hat{\beta}_2)^2}{2},
+                $$
+                等式得证。
+        </div>
+      </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      设
+        $$
+        \begin{cases} Y_1 = \theta_1 + \theta_2 + \epsilon_1, \\ Y_2 = 2\theta_2 + \epsilon_2, \\ Y_3 = -\theta_1 + \theta_2 + \epsilon_3, \end{cases}
+        $$
+      其中 $\epsilon_i$（$i = 1,2,3$）独立同分布于 $N(0,\sigma^2)$。推导检验假设 $H_0: \theta_1 = 2\theta_2$ 的 $F$ 统计量。
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        将模型写成矩阵形式 $\boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\theta}+\boldsymbol{\epsilon}$，其中样本量 $n=3$，参数个数 $p=2$：
+        $$
+        \boldsymbol{Y} = \begin{pmatrix}Y_1 \\ Y_2 \\ Y_3\end{pmatrix}, \quad \boldsymbol{X} = \begin{pmatrix}1 & 1 \\ 0 & 2 \\ -1 & 1\end{pmatrix}, \quad \boldsymbol{\theta} = \begin{pmatrix}\theta_1 \\ \theta_2\end{pmatrix}, \quad \boldsymbol{\epsilon} \sim N(\boldsymbol{0}_3,\sigma^2\mathbf{I}_3).
+        $$
+        1. **求无约束最小二乘估计与 $\mathrm{RSS}$**：
+            由于 $\boldsymbol{X}$ 的两列正交，直接计算得
+            $$
+            \boldsymbol{X}^\top\boldsymbol{X} = \begin{pmatrix}2 & 0 \\ 0 & 6\end{pmatrix}, \quad \boldsymbol{X}^\top\boldsymbol{Y} = \begin{pmatrix}Y_1 - Y_3 \\ Y_1 + 2Y_2 + Y_3\end{pmatrix},
+            $$
+            故无约束最小二乘估计为：
+            $$
+            \hat{\boldsymbol{\theta}}_{\mathrm{LS}} = (\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y} = \begin{pmatrix}\dfrac{Y_1 - Y_3}{2} \\[2mm] \dfrac{Y_1 + 2Y_2 + Y_3}{6}\end{pmatrix}.
+            $$
+            由此计算拟合值 $\hat{\boldsymbol{Y}}=\boldsymbol{X}\hat{\boldsymbol{\theta}}_{\mathrm{LS}}$ 与残差向量 $\hat{\boldsymbol{e}}=\boldsymbol{Y}-\hat{\boldsymbol{Y}}$：
+            $$
+            \hat{\boldsymbol{Y}} = \frac{1}{3}\begin{pmatrix}2Y_1 + Y_2 - Y_3 \\ Y_1 + 2Y_2 + Y_3 \\ -Y_1 + Y_2 + 2Y_3\end{pmatrix} \Longrightarrow \hat{\boldsymbol{e}} = \frac{Y_1 - Y_2 + Y_3}{3}\begin{pmatrix}1 \\ -1 \\ 1\end{pmatrix}.
+            $$
+            因此全模型残差平方和（自由度 $n-p=3-2=1$）为：
+            $$
+            \mathrm{RSS} = \hat{\boldsymbol{e}}^\top\hat{\boldsymbol{e}} = \frac{(Y_1 - Y_2 + Y_3)^2}{3}.
+            $$
+        2. **求约束假设下的残差平方和增量与 $F$ 统计量**：
+            将原假设 $H_0:\theta_1-2\theta_2=0$ 写为 $A\boldsymbol{\theta}=0$，其中 $A=(1,-2)$，约束秩 $q=1$。计算得：
+            $$
+            A\hat{\boldsymbol{\theta}}_{\mathrm{LS}} = \hat{\theta}_{1,\mathrm{LS}} - 2\hat{\theta}_{2,\mathrm{LS}} = \frac{Y_1 - Y_3}{2} - \frac{Y_1 + 2Y_2 + Y_3}{3} = \frac{Y_1 - 4Y_2 - 5Y_3}{6},
+            $$
+            $$
+            A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top = (1,-2)\begin{pmatrix}1/2 & 0 \\ 0 & 1/6\end{pmatrix}\begin{pmatrix}1 \\ -2\end{pmatrix} = \frac{1}{2} + \frac{4}{6} = \frac{7}{6}.
+            $$
+            从而残差平方和增量为：
+            $$
+            \mathrm{RSS}_{H_0} - \mathrm{RSS} = (A\hat{\boldsymbol{\theta}}_{\mathrm{LS}})^\top\big[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\big]^{-1}(A\hat{\boldsymbol{\theta}}_{\mathrm{LS}}) = \left(\frac{Y_1 - 4Y_2 - 5Y_3}{6}\right)^2\cdot\frac{6}{7} = \frac{(Y_1 - 4Y_2 - 5Y_3)^2}{42}.
+            $$
+            （亦可将 $\theta_1=2\theta_2$ 直接代入模型得 $Y_1=3\theta_2+\epsilon_1,Y_2=2\theta_2+\epsilon_2,Y_3=-\theta_2+\epsilon_3$，求出 $\mathrm{RSS}_{H_0}=\sum_{i=1}^3 Y_i^2-\frac{(3Y_1+2Y_2-Y_3)^2}{14}$，与 $\mathrm{RSS}$ 作差结果相同。）
+            综上，检验 $H_0:\theta_1=2\theta_2$ 的 $F$ 统计量为：
+            $$
+            F = \frac{(\mathrm{RSS}_{H_0} - \mathrm{RSS}) / 1}{\mathrm{RSS} / (3 - 2)} = \frac{(Y_1 - 4Y_2 - 5Y_3)^2 / 42}{(Y_1 - Y_2 + Y_3)^2 / 3} = \frac{(Y_1 - 4Y_2 - 5Y_3)^2}{14(Y_1 - Y_2 + Y_3)^2},
+            $$
+            在 $H_0$ 成立时，$F\sim F_{1,1}$。
+        </div>
+      </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      对于模型 $\boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon} = \boldsymbol{X}_1\boldsymbol{\beta}_1 + \boldsymbol{X}_2\boldsymbol{\beta}_2 + \boldsymbol{\epsilon}$，其中截距项 $\mathbf{1}_n$ 包含在 $\boldsymbol{X}_1$ 中。考虑约束条件 $H_0: \boldsymbol{\beta}_2 = \boldsymbol{0}$。我们可以类似地定义在给定 $\boldsymbol{X}_1$ 下 $\boldsymbol{X}_2$ 与 $\boldsymbol{Y}$ 的条件复相关系数（平方），其形式为：
+      $$
+      R^2 = \frac{\mathrm{RSS}_{H_0} - \mathrm{RSS}}{\mathrm{RSS}_{H_0}}.
+      $$
+      它估计的是什么？
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        该统计量（即**样本偏多重决定系数**，记为 $R_{Y,\boldsymbol{X}_2\mid\boldsymbol{X}_1}^2$，分子即偏回归平方和 $\mathrm{SSR}(\boldsymbol{\beta}_2\mid\boldsymbol{\beta}_1)=\mathrm{RSS}_{H_0}-\mathrm{RSS}$）估计的是：**在剔除（或控制）解释变量组 $\boldsymbol{X}_1$ 的线性投影影响之后，响应变量 $Y$ 与解释变量组 $\boldsymbol{X}_2$ 之间的总体偏（条件）多重相关系数的平方**（即控制 $\boldsymbol{X}_1$ 后，$Y$ 的剩余变异中能被 $\boldsymbol{X}_2$ 进一步线性解释的比例）。具体可从样本投影与总体参数两方面阐释：
+        1. **样本投影分解（FWL 定理视角）**：
+            在原假设 $H_0:\boldsymbol{\beta}_2=\boldsymbol{0}$ 下，仅对 $\boldsymbol{X}_1$ 回归的残差向量为 $\hat{\boldsymbol{e}}_{H_0}=\boldsymbol{N}_{X_1}\boldsymbol{Y}$（其中 $\boldsymbol{N}_{X_1}=\mathbf{I}_n-\boldsymbol{P}_{X_1}$），故 $\mathrm{RSS}_{H_0}=\|\hat{\boldsymbol{e}}_{H_0}\|^2$。由于 $\mathbf{1}_n\in\mathcal{M}(\boldsymbol{X}_1)$，残差 $\hat{\boldsymbol{e}}_{H_0}$ 与剔除 $\boldsymbol{X}_1$ 线性效应后的残差设计矩阵 $\tilde{\boldsymbol{X}}_2=\boldsymbol{N}_{X_1}\boldsymbol{X}_2$ 均已自动中心化（$\mathbf{1}_n^\top\hat{\boldsymbol{e}}_{H_0}=0,\ \mathbf{1}_n^\top\tilde{\boldsymbol{X}}_2=\boldsymbol{0}^\top$）。
+            由 FWL 定理知 $\mathrm{SSR}(\boldsymbol{\beta}_2\mid\boldsymbol{\beta}_1)=\mathrm{RSS}_{H_0}-\mathrm{RSS}=\boldsymbol{Y}^\top\boldsymbol{N}_{X_1}\boldsymbol{X}_2(\boldsymbol{X}_2^\top\boldsymbol{N}_{X_1}\boldsymbol{X}_2)^{-1}\boldsymbol{X}_2^\top\boldsymbol{N}_{X_1}\boldsymbol{Y}=\|\boldsymbol{P}_{\tilde{X}_2}\hat{\boldsymbol{e}}_{H_0}\|^2$，从而
+            $$
+            R^2 = \frac{\mathrm{RSS}_{H_0} - \mathrm{RSS}}{\mathrm{RSS}_{H_0}} = \frac{\|\boldsymbol{P}_{\tilde{X}_2}\hat{\boldsymbol{e}}_{H_0}\|^2}{\|\hat{\boldsymbol{e}}_{H_0}\|^2},
+            $$
+            这恰好是残差向量 $\hat{\boldsymbol{e}}_{H_0}$ 对残差化解释变量 $\tilde{\boldsymbol{X}}_2$ 作线性回归的样本多重决定系数。
+        2. **对应的总体被估参数**：
+            设总体层面随机向量为 $(Y,\tilde{\boldsymbol{x}}_1^\top,\boldsymbol{x}_2^\top)^\top$（其中 $\boldsymbol{x}_1=(1,\tilde{\boldsymbol{x}}_1^\top)^\top$，$\mathrm{Var}(\epsilon)=\sigma^2$），记剔除 $\tilde{\boldsymbol{x}}_1$ 线性投影 $\operatorname{proj}_{\tilde{\boldsymbol{x}}_1}(\cdot)$ 后的总体残差协方差矩阵为 $\Sigma_{\boldsymbol{x}_2\boldsymbol{x}_2\cdot\tilde{\boldsymbol{x}}_1}=\Sigma_{\boldsymbol{x}_2\boldsymbol{x}_2}-\Sigma_{\boldsymbol{x}_2\tilde{\boldsymbol{x}}_1}\Sigma_{\tilde{\boldsymbol{x}}_1\tilde{\boldsymbol{x}}_1}^{-1}\Sigma_{\tilde{\boldsymbol{x}}_1\boldsymbol{x}_2}$，残差方差 $\Sigma_{Y\cdot\tilde{\boldsymbol{x}}_1}=\Sigma_{YY}-\Sigma_{Y\tilde{\boldsymbol{x}}_1}\Sigma_{\tilde{\boldsymbol{x}}_1\tilde{\boldsymbol{x}}_1}^{-1}\Sigma_{\tilde{\boldsymbol{x}}_1 Y}$。则该统计量估计的是总体偏多重决定系数：
+            $$
+            \rho_{Y,\boldsymbol{x}_2\cdot\tilde{\boldsymbol{x}}_1}^2 = 1 - \frac{\Sigma_{Y\cdot(\tilde{\boldsymbol{x}}_1,\boldsymbol{x}_2)}}{\Sigma_{Y\cdot\tilde{\boldsymbol{x}}_1}} = \frac{\Sigma_{Y\boldsymbol{x}_2\cdot\tilde{\boldsymbol{x}}_1}\Sigma_{\boldsymbol{x}_2\boldsymbol{x}_2\cdot\tilde{\boldsymbol{x}}_1}^{-1}\Sigma_{\boldsymbol{x}_2 Y\cdot\tilde{\boldsymbol{x}}_1}}{\Sigma_{Y\cdot\tilde{\boldsymbol{x}}_1}} = \frac{\boldsymbol{\beta}_2^\top\Sigma_{\boldsymbol{x}_2\boldsymbol{x}_2\cdot\tilde{\boldsymbol{x}}_1}\boldsymbol{\beta}_2}{\boldsymbol{\beta}_2^\top\Sigma_{\boldsymbol{x}_2\boldsymbol{x}_2\cdot\tilde{\boldsymbol{x}}_1}\boldsymbol{\beta}_2 + \sigma^2}.
+            $$
+            特别地，当 $(Y,\tilde{\boldsymbol{x}}_1^\top,\boldsymbol{x}_2^\top)^\top$ 服从联合多元正态分布时，它恰等于给定 $\tilde{\boldsymbol{x}}_1$ 的条件分布中 $Y$ 与 $\boldsymbol{x}_2$ 的**条件多重相关系数平方**，即条件方差的相对削减比例：
+            $$
+            \rho_{Y,\boldsymbol{x}_2\mid\tilde{\boldsymbol{x}}_1}^2 = \frac{\mathrm{Var}(Y\mid\tilde{\boldsymbol{x}}_1) - \mathrm{Var}(Y\mid\tilde{\boldsymbol{x}}_1,\boldsymbol{x}_2)}{\mathrm{Var}(Y\mid\tilde{\boldsymbol{x}}_1)}.
+            $$
+        </div>
+      </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      给定带截距项的满秩模型，假设我们要检验 $H_{0j}: \beta_j = 0$（$j \neq 0$）。记 $R_{H_{0j}}^2$（简记为 $R_{H_0}^2$）为令 $\beta_j = 0$ 时的模型的多重决定系数。证明检验 $H_{0j}$ 的 $F$ 统计量为：
+      $$
+      F = \frac{R^2 - R_{H_0}^2}{1 - R^2} \cdot \frac{n - p}{1}.
+      $$
+      > 这一结果表明，$F$ 检验实质上是在检验 $R^2$ 是否发生了显著下降。
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        证明：由于被检验系数满足 $j\neq 0$，全模型（参数个数为 $p$）与令 $\beta_j=0$ 后的约化模型（参数个数为 $p-1$，约束秩 $q=1$）均保留了截距项 $\beta_0$，因此两个模型共享同一个总平方和 $\mathrm{SST}=\boldsymbol{Y}^\top\boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{Y}=\sum_{i=1}^n(Y_i-\overline{Y})^2$。
+
+        记全模型与约化模型的残差平方和分别为 $\mathrm{RSS}$ 与 $\mathrm{RSS}_{H_0}$。由多重决定系数的定义：
+        $$
+        R^2 = \frac{\mathrm{SST} - \mathrm{RSS}}{\mathrm{SST}} = 1 - \frac{\mathrm{RSS}}{\mathrm{SST}}, \qquad R_{H_0}^2 = 1 - \frac{\mathrm{RSS}_{H_0}}{\mathrm{SST}},
+        $$
+        移项可得：
+        $$
+        \mathrm{RSS} = (1 - R^2)\,\mathrm{SST}, \qquad \mathrm{RSS}_{H_0} = (1 - R_{H_0}^2)\,\mathrm{SST}.
+        $$
+        两式相减，得到引入约束 $H_{0j}:\beta_j=0$ 后的残差平方和增量为：
+        $$
+        \mathrm{RSS}_{H_0} - \mathrm{RSS} = \big[(1 - R_{H_0}^2) - (1 - R^2)\big]\mathrm{SST} = (R^2 - R_{H_0}^2)\,\mathrm{SST}.
+        $$
+        将其代入检验线性假设 $H_{0j}:\beta_j=0$（第一自由度 $q=1$，第二自由度 $n-p$）的偏 $F$ 统计量定义式，消去 $\mathrm{SST} > 0$ 即得：
+        $$
+        F = \frac{(\mathrm{RSS}_{H_0} - \mathrm{RSS}) / 1}{\mathrm{RSS} / (n - p)} = \frac{(R^2 - R_{H_0}^2)\,\mathrm{SST}}{(1 - R^2)\,\mathrm{SST} / (n - p)} = \frac{R^2 - R_{H_0}^2}{1 - R^2}\cdot\frac{n - p}{1}.
+        $$
+        </div>
+      </details>
+    </div>
+
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      考虑回归模型 $\boldsymbol{Y} = \mathbf{1}_n\beta_0 + \sum_{j=1}^{p-1}\boldsymbol{x}_j\beta_j + \boldsymbol{\epsilon}$，$\boldsymbol{\epsilon} \sim N(\boldsymbol{0}, \sigma^2\mathbf{I}_n)$，其中 $\boldsymbol{x}_j$ 为列向量，且所有 $\boldsymbol{x}_i$ 彼此正交并与 $\mathbf{1}_n$ 正交。
+      1. 求检验假设 $H_{0j}: \beta_j = 0$ 的 $F$ 统计量 $F_j$。
+      2. 请证明如下关系式：
+        $$
+        R^2 = \frac{\sum_{j=1}^{p-1} F_j}{n - p + \sum_{j=1}^{p-1} F_j}.
+        $$
+      3. 解释为什么在实际应用中，有时对每一个单独的 $\beta_i = 0$（$i = 1,2,\dots,p-1$）的检验都不显著，但多重相关系数 $R$（及多重决定系数 $R^2$）却非常高。
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        记设计矩阵 $\boldsymbol{X}=(\mathbf{1}_n,\boldsymbol{x}_1,\dots,\boldsymbol{x}_{p-1})\in\mathbb{R}^{n\times p}$（默认各列非零且 $n > p$）。由各列两两正交，有
+        $$
+        \boldsymbol{X}^\top\boldsymbol{X} = \operatorname{diag}\big(n, \|\boldsymbol{x}_1\|^2, \dots, \|\boldsymbol{x}_{p-1}\|^2\big),
+        $$
+        因此最小二乘估计为 $\hat{\beta}_{0,\mathrm{LS}}=\overline{Y}$，$\hat{\beta}_{j,\mathrm{LS}}=\dfrac{\boldsymbol{x}_j^\top\boldsymbol{Y}}{\|\boldsymbol{x}_j\|^2}$（$j=1,\dots,p-1$），且投影矩阵分解为 $\boldsymbol{P}_X=\boldsymbol{P}_{\mathbf{1}_n}+\sum_{j=1}^{p-1}\boldsymbol{P}_{\boldsymbol{x}_j}$（其中 $\boldsymbol{P}_{\boldsymbol{x}_j}=\frac{\boldsymbol{x}_j\boldsymbol{x}_j^\top}{\|\boldsymbol{x}_j\|^2}$）。
+        1. **求检验 $H_{0j}:\beta_j=0$ 的 $F$ 统计量 $F_j$**：
+            在正交设计下，删去 $\boldsymbol{x}_j$ 不改变其余回归系数的最小二乘估计，故令 $\beta_j=0$ 导致的残差平方和增量为
+            $$
+            \mathrm{RSS}_{H_{0j}} - \mathrm{RSS} = \boldsymbol{Y}^\top\boldsymbol{P}_{\boldsymbol{x}_j}\boldsymbol{Y} = \frac{(\boldsymbol{x}_j^\top\boldsymbol{Y})^2}{\|\boldsymbol{x}_j\|^2} = \|\boldsymbol{x}_j\|^2\hat{\beta}_{j,\mathrm{LS}}^2,
+            $$
+            其中全模型残差平方和 $\mathrm{RSS}=\mathrm{SST}-\sum_{k=1}^{p-1}\|\boldsymbol{x}_k\|^2\hat{\beta}_{k,\mathrm{LS}}^2$。因此检验 $H_{0j}:\beta_j=0$（约束秩 $q=1$）的 $F$ 统计量为：
+            $$
+            F_j = \frac{(\mathrm{RSS}_{H_{0j}} - \mathrm{RSS}) / 1}{\mathrm{RSS} / (n - p)} = \frac{\|\boldsymbol{x}_j\|^2\hat{\beta}_{j,\mathrm{LS}}^2}{\mathrm{RSS} / (n - p)} = \frac{(n - p)(\boldsymbol{x}_j^\top\boldsymbol{Y})^2}{\|\boldsymbol{x}_j\|^2\,\mathrm{RSS}},
+            $$
+            在 $H_{0j}$ 下 $F_j\sim F_{1,n-p}$。
+        2. **证明 $R^2$ 与 $F_j$ 的关系式**：
+            由第 1 问知 $\|\boldsymbol{x}_j\|^2\hat{\beta}_{j,\mathrm{LS}}^2=\dfrac{\mathrm{RSS}}{n-p}F_j$。因各非截距列与 $\mathbf{1}_n$ 及彼此均正交，回归平方和 $\mathrm{SSR}$ 可正交分解为各变量贡献之和：
+            $$
+            \mathrm{SSR} = \boldsymbol{Y}^\top(\boldsymbol{P}_X-\boldsymbol{P}_{\mathbf{1}_n})\boldsymbol{Y} = \sum_{j=1}^{p-1}\boldsymbol{Y}^\top\boldsymbol{P}_{\boldsymbol{x}_j}\boldsymbol{Y} = \sum_{j=1}^{p-1}\|\boldsymbol{x}_j\|^2\hat{\beta}_{j,\mathrm{LS}}^2 = \frac{\mathrm{RSS}}{n - p}\sum_{j=1}^{p-1}F_j.
+            $$
+            结合平方和分解 $\mathrm{SST}=\mathrm{SSR}+\mathrm{RSS}$，代入多重决定系数定义即得：
+            $$
+            R^2 = \frac{\mathrm{SSR}}{\mathrm{SST}} = \frac{\mathrm{SSR}}{\mathrm{RSS} + \mathrm{SSR}} = \frac{\frac{\mathrm{RSS}}{n-p}\sum_{j=1}^{p-1}F_j}{\mathrm{RSS} + \frac{\mathrm{RSS}}{n-p}\sum_{j=1}^{p-1}F_j} = \frac{\sum_{j=1}^{p-1}F_j}{n - p + \sum_{j=1}^{p-1}F_j}.
+            $$
+        3. **实际应用中的现象解释**：
+            - **多重共线性（最核心的实际原因）**：实际观测数据往往并非正交设计，自变量间常存在较强的多重共线性。由上一题结论 $F_i=(n-p)\frac{R^2-R_{H_{0i}}^2}{1-R^2}$ 可知，单变量偏 $F$ 检验 $H_{0i}:\beta_i=0$ 仅衡量**在已包含其余所有自变量的条件下**，$\boldsymbol{x}_i$ 单独带来的额外解释比例 $R^2-R_{H_{0i}}^2$。当自变量高度共线时，任一 $\boldsymbol{x}_i$ 的信息几乎都可由其余变量线性表出，导致边际增量 $R^2-R_{H_{0i}}^2$ 极小、参数估计方差急剧膨胀，使每个单独检验均不显著；但这些变量联合起来却能解释响应变量的大部分变异，从而整体 $R^2$（及多重相关系数 $R$）依然很高。
+            - **多变量累加与小残差自由度效应（正交情形下的直观解释）**：即便自变量彼此正交，由第 2 问公式 $R^2=\frac{\sum_{j=1}^{p-1}F_j}{n-p+\sum_{j=1}^{p-1}F_j}$ 也可看出：当自变量个数 $p-1$ 较多而残差自由度 $n-p$ 较小时，临界值 $F_{1,n-p}(1-\alpha)$ 较大；即使每个 $F_j < F_{1,n-p}(1-\alpha)$（单变量均不显著，呈现许多微弱效应），只要众多中等大小的 $F_j$ 累加之和 $\sum_{j=1}^{p-1}F_j$ 远大于 $n-p$，多重决定系数 $R^2$（及 $R$）仍会非常接近 $1$。
+        </div>
+      </details>
+    </div>
+
+    <div class="quiz-item short" data-quiz-type="short" data-answer-color="orange">
+      <div class="quiz-question">
+      **（比较回归函数）** 假设我们希望比较 $K$ 个回归模型 $Y_k = \boldsymbol{x}^\top\boldsymbol{\beta}_k + \epsilon_k$，为此收集了 $K$ 组如下形式的数据：
+        $$
+        \boldsymbol{Y}_k = \boldsymbol{X}_k\boldsymbol{\beta}_k + \boldsymbol{\epsilon}_k, \quad \boldsymbol{\epsilon}_k \sim N(\boldsymbol{0}, \sigma^2\mathbf{I}_{n_k}), \quad k = 1,2,\dots,K,
+        $$
+        其中所有 $\boldsymbol{X}_k$ 具有相同的列数，截距项 $\mathbf{1}_{n_k}$ 可以包含也可以不包含在模型中。
+      1. 为比较这些回归函数，我们检验假设 $H_0: \boldsymbol{\beta}_1 = \boldsymbol{\beta}_2 = \dots = \boldsymbol{\beta}_K$。请推导检验统计量及其零分布。
+      2. 假设所有设计矩阵都包含截距项 $\mathbf{1}_{n_k}$，如何检验这些回归平面之间的平行性？
+      </div>
+      <details class="mdx-collapse">
+        <summary class="mdx-collapse__summary">点击查看答案</summary>
+        <div class="mdx-collapse__content">
+        设 $K$ 组样本相互独立，每组设计矩阵 $\boldsymbol{X}_k\in\mathbb{R}^{n_k\times p}$ 列满秩（$\operatorname{rank}(\boldsymbol{X}_k)=p$），总样本量 $N=\sum_{k=1}^K n_k > Kp$。将 $K$ 组模型合并写为统一的分块全模型：
+        $$
+        \boldsymbol{Y} = \begin{pmatrix}\boldsymbol{Y}_1 \\ \vdots \\ \boldsymbol{Y}_K\end{pmatrix} = \begin{pmatrix}\boldsymbol{X}_1 & & \\ & \ddots & \\ & & \boldsymbol{X}_K\end{pmatrix}\begin{pmatrix}\boldsymbol{\beta}_1 \\ \vdots \\ \boldsymbol{\beta}_K\end{pmatrix} + \begin{pmatrix}\boldsymbol{\epsilon}_1 \\ \vdots \\ \boldsymbol{\epsilon}_K\end{pmatrix} \triangleq \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim N(\boldsymbol{0}_N,\sigma^2\mathbf{I}_N).
+        $$
+        全模型设计矩阵的秩为 $Kp$，无约束最小二乘估计即对各组分别作 LS 估计 $\hat{\boldsymbol{\beta}}_{k,\mathrm{LS}}=(\boldsymbol{X}_k^\top\boldsymbol{X}_k)^{-1}\boldsymbol{X}_k^\top\boldsymbol{Y}_k$，无约束总残差平方和（自由度为 $N-Kp$）为：
+        $$
+        \mathrm{RSS} = \sum_{k=1}^K \mathrm{RSS}_k = \sum_{k=1}^K \|\boldsymbol{Y}_k - \boldsymbol{X}_k\hat{\boldsymbol{\beta}}_{k,\mathrm{LS}}\|^2.
+        $$
+        1. **回归函数重合性检验 $H_0:\boldsymbol{\beta}_1=\boldsymbol{\beta}_2=\dots=\boldsymbol{\beta}_K$（广义 Chow 检验）**：
+            - 原假设 $H_0$ 等价于 $A\boldsymbol{\beta}=\boldsymbol{0}$，对应 $(K-1)p$ 个线性独立约束 $\boldsymbol{\beta}_1-\boldsymbol{\beta}_k=\boldsymbol{0}$（$k=2,\dots,K$），故约束秩 $q=(K-1)p$。
+            - 在 $H_0$ 下，记公共参数为 $\boldsymbol{\beta}_0\in\mathbb{R}^p$，合并设计矩阵为 $\boldsymbol{X}_{\mathrm{pool}}=(\boldsymbol{X}_1^\top,\dots,\boldsymbol{X}_K^\top)^\top\in\mathbb{R}^{N\times p}$，得约束最小二乘估计：
+                $$
+                \hat{\boldsymbol{\beta}}_R = \left(\sum_{k=1}^K \boldsymbol{X}_k^\top\boldsymbol{X}_k\right)^{-1}\left(\sum_{k=1}^K \boldsymbol{X}_k^\top\boldsymbol{Y}_k\right) = \left(\sum_{k=1}^K \boldsymbol{X}_k^\top\boldsymbol{X}_k\right)^{-1}\left(\sum_{k=1}^K \boldsymbol{X}_k^\top\boldsymbol{X}_k\hat{\boldsymbol{\beta}}_{k,\mathrm{LS}}\right).
+                $$
+            - 约束残差平方和为 $\mathrm{RSS}_{H_0}=\sum_{k=1}^K\|\boldsymbol{Y}_k-\boldsymbol{X}_k\hat{\boldsymbol{\beta}}_R\|^2$。由各组残差 $\boldsymbol{Y}_k-\boldsymbol{X}_k\hat{\boldsymbol{\beta}}_{k,\mathrm{LS}}$ 与 $\boldsymbol{X}_k(\hat{\boldsymbol{\beta}}_{k,\mathrm{LS}}-\hat{\boldsymbol{\beta}}_R)$ 正交，残差平方和增量可化为：
+                $$
+                \mathrm{RSS}_{H_0} - \mathrm{RSS} = \sum_{k=1}^K (\hat{\boldsymbol{\beta}}_{k,\mathrm{LS}} - \hat{\boldsymbol{\beta}}_R)^\top(\boldsymbol{X}_k^\top\boldsymbol{X}_k)(\hat{\boldsymbol{\beta}}_{k,\mathrm{LS}} - \hat{\boldsymbol{\beta}}_R).
+                $$
+            - 因此检验统计量及其在 $H_0$ 下的零分布为：
+                $$
+                F = \frac{(\mathrm{RSS}_{H_0} - \mathrm{RSS}) / \big[(K - 1)p\big]}{\mathrm{RSS} / (N - Kp)} \sim F_{(K - 1)p,\, N - Kp}.
+                $$
+        2. **回归超平面平行性检验**：
+            - 按带截距项模型分块：$\boldsymbol{X}_k=(\mathbf{1}_{n_k},\tilde{\boldsymbol{X}}_k)$，$\boldsymbol{\beta}_k=(\beta_{k0},\boldsymbol{\beta}_{kc}^\top)^\top$，其中 $\tilde{\boldsymbol{X}}_k\in\mathbb{R}^{n_k\times(p-1)}$，$\boldsymbol{\beta}_{kc}\in\mathbb{R}^{p-1}$ 为第 $k$ 组的非截距斜率向量。
+            - 回归超平面互相平行意味着允许各组截距 $\beta_{10},\dots,\beta_{K0}$ 不同，但非截距斜率向量全部相等，故平行性原假设为：
+                $$
+                H_{0,\mathrm{par}}: \boldsymbol{\beta}_{1c} = \boldsymbol{\beta}_{2c} = \dots = \boldsymbol{\beta}_{Kc},
+                $$
+                其独立线性约束个数为 $q_{\mathrm{par}}=(K-1)(p-1)$。
+            - 记第 $k$ 组中心化矩阵为 $\boldsymbol{N}_{\mathbf{1}_{n_k}}=\mathbf{I}_{n_k}-\frac{1}{n_k}\mathbf{1}_{n_k}\mathbf{1}_{n_k}^\top$，组内中心化交叉积矩阵为 $S_k=\tilde{\boldsymbol{X}}_k^\top\boldsymbol{N}_{\mathbf{1}_{n_k}}\tilde{\boldsymbol{X}}_k$。无约束下第 $k$ 组斜率估计为 $\hat{\boldsymbol{\beta}}_{kc,\mathrm{LS}}=S_k^{-1}\tilde{\boldsymbol{X}}_k^\top\boldsymbol{N}_{\mathbf{1}_{n_k}}\boldsymbol{Y}_k$；而在 $H_{0,\mathrm{par}}$（公共斜率 $\boldsymbol{\beta}_c$）下，对每组先中心化投影消去各自截距 $\beta_{k0}$，即得公共斜率与各组截距的约束最小二乘估计：
+                $$
+                \hat{\boldsymbol{\beta}}_{c,R} = \left(\sum_{k=1}^K S_k\right)^{-1}\left(\sum_{k=1}^K \tilde{\boldsymbol{X}}_k^\top\boldsymbol{N}_{\mathbf{1}_{n_k}}\boldsymbol{Y}_k\right) = \left(\sum_{k=1}^K S_k\right)^{-1}\left(\sum_{k=1}^K S_k\hat{\boldsymbol{\beta}}_{kc,\mathrm{LS}}\right),
+                $$
+                $$
+                \hat{\beta}_{k0,R} = \frac{1}{n_k}\mathbf{1}_{n_k}^\top(\boldsymbol{Y}_k - \tilde{\boldsymbol{X}}_k\hat{\boldsymbol{\beta}}_{c,R}) \quad (k = 1,\dots,K).
+                $$
+            - 对应的约束残差平方和为 $\mathrm{RSS}_{H_{0,\mathrm{par}}}=\sum_{k=1}^K\|\boldsymbol{N}_{\mathbf{1}_{n_k}}(\boldsymbol{Y}_k-\tilde{\boldsymbol{X}}_k\hat{\boldsymbol{\beta}}_{c,R})\|^2$（自由度为 $N-K-p+1$），其与全模型 $\mathrm{RSS}$ 之差为：
+                $$
+                \mathrm{RSS}_{H_{0,\mathrm{par}}} - \mathrm{RSS} = \sum_{k=1}^K (\hat{\boldsymbol{\beta}}_{kc,\mathrm{LS}} - \hat{\boldsymbol{\beta}}_{c,R})^\top S_k(\hat{\boldsymbol{\beta}}_{kc,\mathrm{LS}} - \hat{\boldsymbol{\beta}}_{c,R}).
+                $$
+            - 构造平行性检验统计量：
+                $$
+                F_{\mathrm{par}} = \frac{(\mathrm{RSS}_{H_{0,\mathrm{par}}} - \mathrm{RSS}) / \big[(K - 1)(p - 1)\big]}{\mathrm{RSS} / (N - Kp)},
+                $$
+                在 $H_{0,\mathrm{par}}$ 下，$F_{\mathrm{par}}\sim F_{(K-1)(p-1),\, N-Kp}$。给定显著性水平 $\alpha$，当 $F_{\mathrm{par}} \ge F_{(K-1)(p-1),\, N-Kp}(1-\alpha)$ 时拒绝平行性假设。
         </div>
       </details>
     </div>

@@ -1527,78 +1527,39 @@ $$
 </Collapse>
 
 ## 非正态假设检验方法
-当误差项 $\boldsymbol{\epsilon}$ 不再满足正态分布假设时，经典 $F$ 统计量不再精确服从 $F$ 分布。此时通常借助大样本渐近分布或 Bootstrap 重抽样方法来近似临界值与构造置信区间。
+当误差项 $\boldsymbol{\epsilon}$ 不满足正态假设时，经典 $F$ 统计量不再精确服从 $F$ 分布，通常借助**大样本渐近分布**或 **Bootstrap 重抽样**来近似临界值与构造置信区间。
 
 ### 渐近方法
-设 $\epsilon_1, \epsilon_2, \dots, \epsilon_n \stackrel{\text{i.i.d.}}{\sim} (0, \sigma^2)$ 且 $\sigma^2 < \infty$，设计矩阵满足 $\lim_{n\to\infty}\frac{1}{n}\boldsymbol{X}^\top\boldsymbol{X} = Q$（$Q$ 为 $p\times p$ 正定矩阵），同时满足确保 $\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$ 渐近正态性与 $\hat{\sigma}^2 \xrightarrow{P} \sigma^2$ 的正则条件。则在原假设 $H_0 : A\boldsymbol{\beta} = \boldsymbol{c}$ 成立时，常规 $F$ 统计量满足
+设 $\epsilon_1, \dots, \epsilon_n \stackrel{\text{i.i.d.}}{\sim} (0, \sigma^2)$（$\sigma^2 < \infty$），设计矩阵满足 $\lim_{n\to\infty}\frac{1}{n}\boldsymbol{X}^\top\boldsymbol{X} = Q > 0$ 及保证 $\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$ 渐近正态与 $\hat{\sigma}^2 \xrightarrow{P} \sigma^2$ 的正则条件。在原假设 $H_0 : A\boldsymbol{\beta} = \boldsymbol{c}$ 成立时，常规 $F$ 统计量满足
 $$
-F = \frac{(\mathrm{RSS}_{H_0} - \mathrm{RSS})/q}{\mathrm{RSS}/(n-p)} = \frac{(\mathrm{RSS}_{H_0} - \mathrm{RSS})/q}{\hat{\sigma}^2} \xrightarrow{L} \frac{\chi^2_q}{q}.
+F = \frac{(\mathrm{RSS}_{H_0} - \mathrm{RSS})/q}{\hat{\sigma}^2} \xrightarrow{L} \frac{\chi^2_q}{q}.
 $$
-与此同时，$F_{q, n-p}$ 在 $n\to\infty$ 时同样依分布收敛于 $\chi^2_q / q$（注意不是 $\chi^2_q$），因而在大样本情形下使用 $F$ 临界值或 $\chi^2_q / q$ 临界值均具有渐近正确的检验水平。
+由于 $F_{q, n-p}$ 在 $n\to\infty$ 时同样依分布收敛于 $\chi^2_q / q$（注意需除以 $q$），故大样本下直接沿用 $F_{q, n-p}(1-\alpha)$ 或 $\chi^2_q(1-\alpha)/q$ 均渐近有效。
 
 <Collapse title="展开查看非正态情形下 $F$ 统计量渐近分布的推导" type="info">
 
-将 $F$ 统计量改写为
+将 $F$ 统计量写作
 $$
 F = \frac{(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c})^\top \left[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\right]^{-1}(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}) / (q\sigma^2)}{\hat{\sigma}^2 / \sigma^2}.
 $$
-由 $\hat{\boldsymbol{\beta}}_{\mathrm{LS}}$ 的渐近正态性可知 $\frac{1}{\sigma}(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta}) \xrightarrow{L} \boldsymbol{Z} \sim N(\boldsymbol{0}, \mathbf{I}_p)$。因此在 $H_0$ 成立时，分子中的二次型满足
-$$
-\begin{aligned}
-&\frac{1}{\sigma^2}(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c})^\top \left[A(\boldsymbol{X}^\top\boldsymbol{X})^{-1}A^\top\right]^{-1}(A\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{c}) \\
-=\;& \frac{1}{\sigma^2}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta})^\top (\boldsymbol{X}^\top\boldsymbol{X})^{\frac{1}{2}} \left(\frac{\boldsymbol{X}^\top\boldsymbol{X}}{n}\right)^{-\frac{1}{2}} A^\top \left[A\left(\frac{\boldsymbol{X}^\top\boldsymbol{X}}{n}\right)^{-1}A^\top\right]^{-1} A \left(\frac{\boldsymbol{X}^\top\boldsymbol{X}}{n}\right)^{-\frac{1}{2}} (\boldsymbol{X}^\top\boldsymbol{X})^{\frac{1}{2}} (\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta}) \\
-\xrightarrow{L}\;& \boldsymbol{Z}^\top Q^{-\frac{1}{2}} A^\top \left(AQ^{-1}A^\top\right)^{-1} A Q^{-\frac{1}{2}} \boldsymbol{Z} \sim \chi^2_q,
-\end{aligned}
-$$
-其中 $Q^{-1/2}A^\top(AQ^{-1}A^\top)^{-1}AQ^{-1/2}$ 为迹等于 $q$ 的投影矩阵。结合 $\hat{\sigma}^2/\sigma^2 \xrightarrow{P} 1$ 与 Slutsky 定理，即得 $F \xrightarrow{L} \chi^2_q / q$。
+由 $\frac{1}{\sigma}(\boldsymbol{X}^\top\boldsymbol{X})^{1/2}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta}) \xrightarrow{L} \boldsymbol{Z} \sim N(\boldsymbol{0}, \mathbf{I}_p)$ 与 $\frac{1}{n}\boldsymbol{X}^\top\boldsymbol{X} \to Q$，在 $H_0$ 下分子二次型依分布收敛于 $\boldsymbol{Z}^\top Q^{-\frac{1}{2}} A^\top (AQ^{-1}A^\top)^{-1} A Q^{-\frac{1}{2}} \boldsymbol{Z} \sim \chi^2_q$（中间矩阵为迹等于 $q$ 的投影矩阵）。结合 $\hat{\sigma}^2/\sigma^2 \xrightarrow{P} 1$ 与 Slutsky 定理即得 $F \xrightarrow{L} \chi^2_q / q$。
 
 </Collapse>
 
 ### Bootstrap 方法
 
-1. **基本思想与理论性质**  
-    设 $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} F$（$F$ 未知），关注泛函 $T = T(X_1, \dots, X_n; F)$ 的抽样分布 $G_n(x) = \Pr_F(T \le x)$。Bootstrap 用经验分布 $\hat{F}_n$ 替代未知的 $F$，从 $\hat{F}_n$ 中独立抽取重抽样样本 $X_1^*, \dots, X_n^* \stackrel{\text{i.i.d.}}{\sim} \hat{F}_n$，并以给定 $\hat{F}_n$ 时 $T^* = T(X_1^*, \dots, X_n^*; \hat{F}_n)$ 的条件分布（Bootstrap 分布）
-    $$
-    \hat{G}_{\mathrm{boot}, n}(x) = \Pr\!\left(T(X_1^*, \dots, X_n^*; \hat{F}_n) \le x \mid \hat{F}_n\right)
-    $$
-    估计 $G_n(x)$。实际中 $\hat{G}_{\mathrm{boot}, n}(x)$ 常难以解析得到，故独立重复抽取 $B$ 组重抽样样本得到条件独立同分布的 $T_1^*, \dots, T_B^*$，并用蒙特卡洛近似 $\tilde{\hat{G}}_{\mathrm{boot}, n}(x) = \frac{1}{B}\#\{j : T_j^* \le x\}$ 逼近 $\hat{G}_{\mathrm{boot}, n}(x)$，整体逼近链为 $G_n \xleftarrow{\text{重抽样}} \hat{G}_{\mathrm{boot}, n} \xleftarrow{\text{Monte Carlo}} \tilde{\hat{G}}_{\mathrm{boot}, n}$。
-    + 为刻画分布之间的逼近程度，引入 Kolmogorov 距离与 Mallows–Wasserstein 距离：
+1. **基本思想**  
+    用样本经验分布 $\hat{F}_n$ 替代未知总体分布 $F$，从中独立重复抽取 $B$ 组重抽样样本计算统计量 $T_1^*, \dots, T_B^*$，以蒙特卡洛经验分布 $\hat{G}_{\mathrm{boot}, n}(x) = \frac{1}{B}\#\{b : T_b^* \le x\}$ 近似真实抽样分布 $G_n(x)$。
+    + 对枢轴量 $T = (\hat{\theta}_n - \theta)/\hat{\sigma}$，Bootstrap 双侧置信区间为
         $$
-        K(F, G) = \sup_{-\infty < x < \infty} |F(x) - G(x)|, \qquad
-        \ell_2(F, G) = \inf_{(X, Y)\in\Gamma_2:\, X\sim F,\, Y\sim G} \left(\mathbb{E}|X - Y|^2\right)^{\frac{1}{2}},
+        \left[\hat{\theta}_n - \hat{\sigma}\hat{G}_{\mathrm{boot}, n}^{-1}(1-\alpha/2),\; \hat{\theta}_n - \hat{\sigma}\hat{G}_{\mathrm{boot}, n}^{-1}(\alpha/2)\right],
         $$
-        其中 $\Gamma_2$ 为具有有限二阶矩的二元随机变量全体。
-    + 设 $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} F$，均值 $\boldsymbol{\mu} = \mathbb{E}_F(X_1)$，协方差矩阵 $\Sigma = \operatorname{Cov}_F(X_1) < \infty$，则 Bootstrap 分布具有以下基本性质：
-        1. 对 $T = \sqrt{n}(\bar{\boldsymbol{X}} - \boldsymbol{\mu})$，当 $n\to\infty$ 时有 $K(G_n, \hat{G}_{\mathrm{boot}, n}) \xrightarrow{\text{a.s.}} 0$ 且 $\ell_2(G_n, \hat{G}_{\mathrm{boot}, n}) \xrightarrow{\text{a.s.}} 0$（相合性）；
-        2. 若 $g : \R^p \to \R^m$ 在 $\boldsymbol{\mu}$ 的邻域内可微且 $\nabla g$ 在 $\boldsymbol{\mu}$ 处连续，则对 $T = \sqrt{n}(g(\bar{\boldsymbol{X}}) - g(\boldsymbol{\mu}))$，Bootstrap 在 $K$ 距离下强相合（Delta 定理）；
-        3. 对学生化统计量 $T = \sqrt{n}(\bar{X} - \mu)/\sigma$，正态近似误差满足 $G_n(x) - \Phi(x) = o(n^{-1/2})$，而 Bootstrap 误差满足 $G_n(x) - \hat{G}_{\mathrm{boot}, n}(x) = o_p(n^{-1})$（二阶精度；该结论对未学生化的 $\sqrt{n}(\bar{X}-\mu)$ 一般不成立）。
-    + 对枢轴量 $T_n = (\hat{\theta}_n - \theta)/\hat{\sigma}$，用 $\hat{G}_{\mathrm{boot}, n}$ 替代未知分布 $G_n$ 即得 Bootstrap 置信区间 $\left[\hat{\theta}_n - \hat{\sigma}\hat{G}_{\mathrm{boot}, n}^{-1}(1-\alpha/2),\; \hat{\theta}_n - \hat{\sigma}\hat{G}_{\mathrm{boot}, n}^{-1}(\alpha/2)\right]$（一般并非精确 $1-\alpha$ 水平区间）；检验 $H_0 : \theta = \theta_0$ 时，使用统计量 $T = (\hat{\theta}_n - \theta_0)/\hat{\sigma}$ 与接受域 $\left[\hat{G}_{\mathrm{boot}, n}^{-1}(\alpha/2),\; \hat{G}_{\mathrm{boot}, n}^{-1}(1-\alpha/2)\right]$。
-2. **线性回归中的残差 Bootstrap**  
-    考虑线性模型 $\boldsymbol{Y}_n = \boldsymbol{X}_n\boldsymbol{\beta} + \boldsymbol{\epsilon}_n$（$\boldsymbol{\epsilon}_n \sim (\boldsymbol{0}, \sigma^2\mathbf{I}_n)$），计算最小二乘残差 $\boldsymbol{e} = \boldsymbol{N}_{X_n}\boldsymbol{Y}_n$ 及其中心化残差 $\tilde{\boldsymbol{e}} = \left(\mathbf{I}_n - \frac{1}{n}\mathbf{1}_n\mathbf{1}_n^\top\right)\boldsymbol{e}$（模型含截距项时 $\tilde{\boldsymbol{e}} = \boldsymbol{e}$），并记 $\tilde{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n \tilde{e}_i^2$。
-    + 残差 Bootstrap（RB）按如下步骤进行：
-        1. 从 $\{\tilde{e}_1, \tilde{e}_2, \dots, \tilde{e}_n\}$ 中有放回地独立抽取 $n$ 个观测构成 $\boldsymbol{\epsilon}_n^*$，使其满足 $\mathbb{E}(\boldsymbol{\epsilon}_n^* \mid \boldsymbol{Y}_n) = \boldsymbol{0}$ 与 $\operatorname{Cov}(\boldsymbol{\epsilon}_n^* \mid \boldsymbol{Y}_n) = \tilde{\sigma}^2\mathbf{I}_n$；
-        2. 构造自助响应向量 $\boldsymbol{Y}_n^* = \boldsymbol{X}_n\hat{\boldsymbol{\beta}}_{\mathrm{LS}} + \boldsymbol{\epsilon}_n^*$；
-        3. 计算自助估计量 $\boldsymbol{\beta}^* = (\boldsymbol{X}_n^\top\boldsymbol{X}_n)^{-1}\boldsymbol{X}_n^\top\boldsymbol{Y}_n^* = \hat{\boldsymbol{\beta}}_{\mathrm{LS}} + (\boldsymbol{X}_n^\top\boldsymbol{X}_n)^{-1}\boldsymbol{X}_n^\top\boldsymbol{\epsilon}_n^*$ 与 $(\sigma^*)^2 = (\boldsymbol{\epsilon}_n^*)^\top \boldsymbol{N}_{X_n}\boldsymbol{\epsilon}_n^* / (n-p)$；
-        4. 用给定数据 $(\boldsymbol{X}_n, \boldsymbol{Y}_n)$ 时 $T^* = T(\boldsymbol{Y}_n^*; \hat{\boldsymbol{\beta}}_{\mathrm{LS}}, \hat{\sigma}_{\mathrm{LS}}^2)$ 的条件分布 $\hat{G}_{\mathrm{boot}, n}$ 估计泛函 $T = T(\boldsymbol{Y}_n; \boldsymbol{\beta}, \sigma^2)$ 的分布 $G_n$。
-    + 若 $\epsilon_i$ 独立同分布，$\frac{1}{n}\boldsymbol{X}_n^\top\boldsymbol{X}_n \to \Sigma_X > 0$ 且 $\max_{1\le i\le n} p_{ii} \to 0$，则 Freedman (1981) 给出了回归 Bootstrap 的强相合性：记 $\sqrt{n}(\hat{\boldsymbol{\beta}}_{\mathrm{LS}} - \boldsymbol{\beta})$ 的分布为 $G_n$，$\sqrt{n}(\boldsymbol{\beta}^* - \hat{\boldsymbol{\beta}}_{\mathrm{LS}})$ 的条件分布为 $\hat{G}_{\mathrm{boot}, n}$，当 $n\to\infty$ 时有
-        $$
-        \ell_2(G_n, \hat{G}_{\mathrm{boot}, n}) \xrightarrow{\text{a.s.}} 0.
-        $$
-    + 针对带截距项的模型 $\boldsymbol{X}_n = (\mathbf{1}_n, \tilde{\boldsymbol{X}}_n)$ 与线性组合参数 $\theta = \boldsymbol{a}^\top\boldsymbol{\beta}_c$，令 $\hat{\theta}_n = \boldsymbol{a}^\top\hat{\boldsymbol{\beta}}_{c,\mathrm{LS}}$，构造学生化枢轴量及其自助版本
-        $$
-        T = \frac{\hat{\theta}_n - \theta}{s_a}, \qquad T^* = \frac{\theta^* - \hat{\theta}_n}{s_a^*},
-        $$
-        其中 $s_a = \hat{\sigma}\sqrt{\boldsymbol{a}^\top(\tilde{\boldsymbol{X}}_n^\top \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}_n)^{-1}\boldsymbol{a}}$，$s_a^* = \sigma^*\sqrt{\boldsymbol{a}^\top(\tilde{\boldsymbol{X}}_n^\top \boldsymbol{N}_{\mathbf{1}_n}\tilde{\boldsymbol{X}}_n)^{-1}\boldsymbol{a}}$。以 $T^*$ 的条件分布 $\hat{G}_{\mathrm{boot}, n}$ 构造的置信下界、置信上界与双侧置信区间分别为
-        $$
-        \left[\hat{\theta}_n - s_a \hat{G}_{\mathrm{boot}, n}^{-1}(1-\alpha),\, +\infty\right), \quad
-        \left(-\infty,\, \hat{\theta}_n - s_a \hat{G}_{\mathrm{boot}, n}^{-1}(\alpha)\right], \quad
-        \left[\hat{\theta}_n - s_a \hat{G}_{\mathrm{boot}, n}^{-1}(1-\alpha/2),\, \hat{\theta}_n - s_a \hat{G}_{\mathrm{boot}, n}^{-1}(\alpha/2)\right].
-        $$
-        在适当正则条件下，Hall (1989) 证明上述单侧置信界达到三阶精度、双侧置信区间达到四阶精度：
-        $$
-        \begin{aligned}
-        \Pr\!\left(\theta \ge \hat{\theta}_n - s_a \hat{G}_{\mathrm{boot}, n}^{-1}(1-\alpha)\right) &= 1 - \alpha + O(n^{-\frac{3}{2}}), \\
-        \Pr\!\left(\theta \le \hat{\theta}_n - s_a \hat{G}_{\mathrm{boot}, n}^{-1}(\alpha)\right) &= 1 - \alpha + O(n^{-\frac{3}{2}}), \\
-        \Pr\!\left(\theta \in \left[\hat{\theta}_n - s_a \hat{G}_{\mathrm{boot}, n}^{-1}(1-\alpha/2),\, \hat{\theta}_n - s_a \hat{G}_{\mathrm{boot}, n}^{-1}(\alpha/2)\right]\right) &= 1 - \alpha + O(n^{-2}).
-        \end{aligned}
-        $$
+        检验 $H_0 : \theta = \theta_0$ 时接受域为 $\left[\hat{G}_{\mathrm{boot}, n}^{-1}(\alpha/2),\; \hat{G}_{\mathrm{boot}, n}^{-1}(1-\alpha/2)\right]$。
+    + 相比直接正态近似，对**学生化枢轴量**使用 Bootstrap 通常能获得更高阶的渐近精度。
+2. **线性回归中的残差 Bootstrap（RB）**  
+    对模型 $\boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}$（$\epsilon_i$ 独立同分布于 $(0, \sigma^2)$），步骤如下：
+    1. 计算最小二乘残差 $\boldsymbol{e} = \boldsymbol{N}_X\boldsymbol{Y}$ 并中心化 $\tilde{\boldsymbol{e}} = \boldsymbol{e} - \bar{e}\mathbf{1}_n$（含截距项时 $\tilde{\boldsymbol{e}} = \boldsymbol{e}$）；
+    2. 从 $\{\tilde{e}_1, \dots, \tilde{e}_n\}$ 中有放回独立抽取 $n$ 个构成 $\boldsymbol{\epsilon}^*$，生成自助响应 $\boldsymbol{Y}^* = \boldsymbol{X}\hat{\boldsymbol{\beta}}_{\mathrm{LS}} + \boldsymbol{\epsilon}^*$；
+    3. 拟合得到 $\boldsymbol{\beta}^* = (\boldsymbol{X}^\top\boldsymbol{X})^{-1}\boldsymbol{X}^\top\boldsymbol{Y}^*$ 与 $(\sigma^*)^2 = (\boldsymbol{\epsilon}^*)^\top \boldsymbol{N}_X \boldsymbol{\epsilon}^* / (n-p)$，并计算目标自助统计量 $T^*$（例如检验线性函数 $\theta = \boldsymbol{a}^\top\boldsymbol{\beta}$ 时的学生化枢轴量 $T^* = (\boldsymbol{a}^\top\boldsymbol{\beta}^* - \boldsymbol{a}^\top\hat{\boldsymbol{\beta}}_{\mathrm{LS}})/s_a^*$）；
+    4. 重复上述过程 $B$ 次，用 $\{T_b^*\}_{b=1}^B$ 的经验分布 $\hat{G}_{\mathrm{boot}, n}$ 近似临界值或构造置信区间。
+    + **主要性质**：当 $\frac{1}{n}\boldsymbol{X}^\top\boldsymbol{X} \to \Sigma_X > 0$ 且最大杠杆值 $\max_{1\le i\le n} p_{ii} \to 0$ 时，残差 Bootstrap 具有强相合性（Freedman, 1981）；对学生化枢轴量构造的单侧/双侧置信区间覆盖误差分别可达 $O(n^{-3/2})$ 与 $O(n^{-2})$（Hall, 1989），显著优于普通正态近似。
