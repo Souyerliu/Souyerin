@@ -32,6 +32,7 @@ export interface EncryptedPostData {
 export interface TocItem {
   id: string;
   text: string;
+  html?: string;
   level: number;
 }
 

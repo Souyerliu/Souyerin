@@ -60,6 +60,7 @@ export interface SocialLink {
 export interface TocItem {
   id: string;
   text: string;
+  html?: string;
   level: number;
   children?: TocItem[];
 }

@@ -26,6 +26,10 @@ import spanDirective from "./src/satteri-plugins/span-directive.ts";
 import satteriBreaks from "./src/satteri-plugins/breaks.ts";
 import satteriIns from "./src/satteri-plugins/ins.ts";
 import satteriKatex from "./src/satteri-plugins/katex.ts";
+import {
+  applyMathHeadingIds,
+  collectMathHeadings,
+} from "./src/satteri-plugins/math-heading-ids.ts";
 import satteriAutolinkHeadings from "./src/satteri-plugins/autolink-headings.ts";
 import satteriAutoImport from "./src/satteri-plugins/auto-import.ts";
 import satteriEmoji from "./src/satteri-plugins/emoji.ts";
@@ -238,6 +242,7 @@ export default defineConfig({
           satteriAutoImport(mdxAutoImports),
           satteriBreaks(),
           satteriIns(),
+          collectMathHeadings(),
           satteriKatex(),
           satteriEmoji(),
           satteriRubyDirective(),
@@ -246,7 +251,7 @@ export default defineConfig({
           codeGroup(),
           [spoiler, { title: "..." }],
         ],
-        hastPlugins: [satteriAutolinkHeadings()],
+        hastPlugins: [satteriAutolinkHeadings(), applyMathHeadingIds()],
       }),
     ),
   },

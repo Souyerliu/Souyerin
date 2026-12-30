@@ -535,6 +535,11 @@
   transition: color 0.2s ease;
 }
 
+.contents .toc-link .katex {
+  font-size: 1em;
+  line-height: 1.2;
+}
+
 .no-toc {
   color: var(--grey-5);
   text-align: center;

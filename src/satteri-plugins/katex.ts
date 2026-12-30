@@ -66,10 +66,16 @@ export default function katex(options: KatexOptions = {}): MdastPluginDefinition
       }
       return toKatexComponent(node.value, true, throwOnError);
     },
-    math(node) {
+    math(node, ctx) {
+      if (ctx.sourceFormat === "markdown") {
+        return { rawHtml: renderToString(node.value, { displayMode: true, throwOnError }) };
+      }
       return toKatexComponent(node.value, true, throwOnError);
     },
-    inlineMath(node) {
+    inlineMath(node, ctx) {
+      if (ctx.sourceFormat === "markdown") {
+        return { rawHtml: renderToString(node.value, { displayMode: false, throwOnError }) };
+      }
       return toKatexComponent(node.value, false, throwOnError);
     },
   });

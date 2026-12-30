@@ -139,11 +139,12 @@ function SidebarContents(props: SidebarContentsProps) {
                 <a
                   href={`#${item.id}`}
                   class="toc-link"
+                  aria-label={item.html ? item.text : undefined}
                   // Native listener: run before Astro ClientRouter's delegated document listener.
                   // Otherwise the router performs an instant hash jump before smooth scrolling starts.
                   on:click={(e) => handleTocClick(e, item.id, i())}
                 >
-                  {item.text}
+                  {item.html ? <span class="toc-text" innerHTML={item.html} /> : item.text}
                 </a>
                 {item.children && item.children.length > 0 && (
                   <ol class="toc-child">
@@ -153,9 +154,14 @@ function SidebarContents(props: SidebarContentsProps) {
                           <a
                             href={`#${child.id}`}
                             class="toc-link"
+                            aria-label={child.html ? child.text : undefined}
                             on:click={(e) => handleChildTocClick(e, child.id)}
                           >
-                            {child.text}
+                            {child.html ? (
+                              <span class="toc-text" innerHTML={child.html} />
+                            ) : (
+                              child.text
+                            )}
                           </a>
                         </li>
                       )}

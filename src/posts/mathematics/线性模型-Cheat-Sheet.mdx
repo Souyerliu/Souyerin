@@ -1134,7 +1134,7 @@ $$
 
 </Collapse>
 
-## 线性假设与F检验
+## 线性假设与$F$检验
 考虑线性模型$\boldsymbol{Y}=\boldsymbol{X}\boldsymbol{\beta}+\boldsymbol{\epsilon},\boldsymbol{\epsilon}\sim N(0,\sigma^2\mathbf{I}_n)$，构建下述线性假设：
 $$
 H_0 : A\boldsymbol{\beta} = \boldsymbol{c} \quad\text{vs}\quad H_1 : A\boldsymbol{\beta} \neq \boldsymbol{c},
@@ -1280,10 +1280,10 @@ $$
 
 </Collapse>
 
-## 多重相关系数与回归显著性
+## 回归显著性与 $R^2$
 > 注：本节讨论内容均建立在带截距项的回归模型基础上！
 
-### 回归显著性与平方和分解
+### 平方和分解
 考虑带截距项的多元线性回归模型 $\boldsymbol{Y} = \boldsymbol{X}\boldsymbol{\beta} + \boldsymbol{\epsilon} = \mathbf{1}_n\beta_0 + \tilde{\boldsymbol{X}}\boldsymbol{\beta}_c + \boldsymbol{\epsilon}$，其中 $\boldsymbol{\epsilon} \sim N(\boldsymbol{0}, \sigma^2\mathbf{I}_n)$，$\tilde{\boldsymbol{X}} \in \R^{n\times(p-1)}$，$\boldsymbol{\beta}_c = (\beta_1, \dots, \beta_{p-1})^\top$。
 
 + 检验回归方程整体显著性的原假设为 $H_0 : \boldsymbol{\beta}_c = \boldsymbol{0}$（即 $\beta_1 = \cdots = \beta_{p-1} = 0$）。在 $H_0$ 约束下模型退化为 $\boldsymbol{Y} = \mathbf{1}_n\beta_0 + \boldsymbol{\epsilon}$，此时 $\hat{\beta}_0 = \bar{Y}$，约束残差平方和即为总平方和
@@ -1309,7 +1309,7 @@ $$
     $$
     特别地，检验单个回归系数 $H_{0j} : \beta_j = 0$（给定其余自变量在模型中）时，偏 $F$ 统计量 $F_j = \hat{\beta}_j^2 / (\hat{\sigma}^2 d_{j+1,j+1}) \sim F_{1, n-p}$ 与 $t$ 统计量 $T_j = \hat{\beta}_j / (\hat{\sigma}\sqrt{d_{j+1,j+1}}) \sim t_{n-p}$ 等价，满足 $F_j = T_j^2$，其中 $d_{j+1,j+1}$ 为 $(\boldsymbol{X}^\top\boldsymbol{X})^{-1}$ 的第 $j+1$ 个对角元。
 
-### 一元回归中的相关系数与 $F$ 检验
+### 一元相关系数 $r^2$
 在带截距项的一元线性回归 $Y_i = \beta_0 + \beta_1 x_i + \epsilon_i$ 中，记 $\boldsymbol{x} = (x_1, \dots, x_n)^\top$。样本相关系数
 $$
 r(\boldsymbol{x}, \boldsymbol{Y}) = \frac{\boldsymbol{x}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y}}{\sqrt{\boldsymbol{x}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{x} \cdot \boldsymbol{Y}^\top \boldsymbol{N}_{\mathbf{1}_n} \boldsymbol{Y}}}
@@ -1330,7 +1330,7 @@ $$
     $$
     该检验仅用于判断相关性是否为零，并不能直接刻画相关程度本身的大小。
 
-### 多元回归中的多重相关系数 $R$ 与 $R^2$
+### 多重相关系数 $R^2$
 将 $r(\hat{\boldsymbol{Y}}, \boldsymbol{Y})$ 推广至带截距项的多元线性回归 $\boldsymbol{Y} = \mathbf{1}_n\beta_0 + \tilde{\boldsymbol{X}}\boldsymbol{\beta}_c + \boldsymbol{\epsilon}$，定义多重相关系数 $R$ 与多重决定系数 $R^2$ 为
 $$
 R = \frac{\boldsymbol{Y}^\top \boldsymbol{N}_{\mathbf{1}_n}\hat{\boldsymbol{Y}}}{\sqrt{\hat{\boldsymbol{Y}}^\top \boldsymbol{N}_{\mathbf{1}_n}\hat{\boldsymbol{Y}} \cdot \boldsymbol{Y}^\top \boldsymbol{N}_{\mathbf{1}_n}\boldsymbol{Y}}}, \qquad
@@ -1374,7 +1374,7 @@ $$
 
 ## 调整$R^2$与线性检验
 
-### 调整多重相关系数
+### 调整 $R^2$
 设带截距项的全模型（参数维数为 $K$）与令 $\boldsymbol{\beta}_2 = \boldsymbol{0}$ 得到的约化模型（参数维数为 $p < K$）对应的残差平方和与决定系数分别为 $\mathrm{RSS}_K, \mathrm{RSS}_p$ 与 $R_K^2, R_p^2$。为克服普通 $R^2$ 随变量个数单调不减的缺陷，分别用对应自由度 $n-p$ 与 $n-1$ 对 $\mathrm{RSS}_p$ 与 $\mathrm{SST}$ 进行校正，定义调整多重决定系数为
 $$
 R_{\mathrm{adj}, p}^2 = 1 - \frac{\mathrm{RSS}_p / (n-p)}{\mathrm{SST} / (n-1)} = 1 - \frac{n-1}{n-p}\left(1 - R_p^2\right).
@@ -1413,7 +1413,7 @@ $$
 
 </Collapse>
 
-### 线性检验（拟合优度检验）
+### 拟合优度检验
 拟合优度检验用于评估线性模型对数据的拟合是否充分，经典方法基于在各试验点处的重复观测。
 
 + 设在 $n$ 个试验点 $\tilde{\boldsymbol{x}}_1, \tilde{\boldsymbol{x}}_2, \dots, \tilde{\boldsymbol{x}}_n$ 处分别进行 $R_i$ 次独立同分布重复试验（总样本量 $N = \sum_{i=1}^n R_i$），观测满足
@@ -1446,7 +1446,7 @@ $$
 
 ## 多重比较
 
-### 同时推断与族错误率（FWE）
+### 族错误率（FWE）
 不同于将多个等式约束合并为单一联合假设整体接受或拒绝，多重比较将 $k$ 个参数假设分别列出：
 $$
 H_{i0} : \theta_i = \theta_{i0} \quad\text{vs}\quad H_{i1} : \theta_i \neq \theta_{i0}, \qquad i = 1, 2, \dots, k,
@@ -1467,7 +1467,7 @@ $$
     2. 对一切 $\theta \in \Theta$，有 $\Pr_\theta\left(\bigcap_{i=1}^k \{\theta_i \in \mathrm{CI}_i(\boldsymbol{X})\}\right) \ge 1 - \alpha$（同时置信区间）；
     3. 对一切 $\theta, \theta_0 \in \Theta$，有 $\delta(\theta, \theta_0) \le \alpha$（一致强控制）。
 
-### 构造同时置信区间的三种经典方法
+### 同时置信区间
 
 1. **Bonferroni 方法**  
     记第 $i$ 个检验的统计量与拒绝域分别为 $T_i$ 与 $E_i$，由并集界有
@@ -1526,7 +1526,7 @@ $$
 
 </Collapse>
 
-## 非正态假设检验方法
+## 非正态假设检验
 当误差项 $\boldsymbol{\epsilon}$ 不满足正态假设时，经典 $F$ 统计量不再精确服从 $F$ 分布，通常借助**大样本渐近分布**或 **Bootstrap 重抽样**来近似临界值与构造置信区间。
 
 ### 渐近方法

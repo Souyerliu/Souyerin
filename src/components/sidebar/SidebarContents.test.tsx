@@ -42,4 +42,43 @@ describe("SidebarContents", () => {
     document.removeEventListener("click", clientRouterListener);
     heading.remove();
   });
+
+  it("renders KaTeX HTML in TOC links and updates URL hash with fixed heading slug on click", () => {
+    vi.stubGlobal("IntersectionObserver", IntersectionObserverStub);
+    const scrollIntoView = vi.fn();
+    const heading = document.createElement("h1");
+    heading.id = "2k因子设计";
+    heading.scrollIntoView = scrollIntoView;
+    document.body.append(heading);
+
+    const replaceStateSpy = vi.spyOn(window.history, "replaceState");
+
+    const rendered = render(() => (
+      <SidebarContents
+        currentSlug="mathematics/test-post"
+        toc={[
+          {
+            id: "2k因子设计",
+            text: "2k因子设计",
+            html: '<span class="katex"><span class="katex-html">2^k</span></span>因子设计',
+            level: 1,
+          },
+        ]}
+      />
+    ));
+
+    const link = rendered.getByRole("link", { name: "2k因子设计" });
+    expect(link.getAttribute("href")).toBe("#2k因子设计");
+    expect(rendered.container.querySelector(".toc-link .katex")).not.toBeNull();
+
+    fireEvent.click(link);
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "smooth" });
+    expect(replaceStateSpy).toHaveBeenCalledWith(
+      null,
+      "",
+      "/posts/mathematics/test-post/#2k因子设计",
+    );
+
+    heading.remove();
+  });
 });

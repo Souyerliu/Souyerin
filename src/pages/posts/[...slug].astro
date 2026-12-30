@@ -15,6 +15,7 @@ import type {
 import type { EncryptedData } from "@/toolkit/encryption/types";
 import { encryptContent } from "@/toolkit/encryption/crypto";
 import { createPostContentContainer } from "@/toolkit/posts/createPostContentContainer";
+import { buildPostToc } from "@/toolkit/posts/buildPostToc";
 import { toPostHref, toTagHref } from "@/toolkit/posts/url";
 import { wrapRenderedCodeBlocks } from "@/toolkit/wrapRenderedCodeBlocks";
 import { wrapRenderedImages } from "@/toolkit/wrapRenderedImages";
@@ -115,6 +116,7 @@ export async function getStaticPaths() {
       const renderedContent = normalizeRenderedMath(
         await container.renderToString(Content),
       );
+      const tocData = buildPostToc(headings, renderedContent);
 
       const renderedHtml = wrapExternalLinks(
         wrapRenderedImages(
@@ -137,11 +139,6 @@ export async function getStaticPaths() {
         );
 
         // 加密 TOC
-        const tocData = headings.map((h) => ({
-          id: h.slug,
-          text: h.text,
-          level: h.depth,
-        }));
         if (tocData.length > 0) {
           encryptedToc = await encryptContent(
             JSON.stringify(tocData),
@@ -183,7 +180,7 @@ export async function getStaticPaths() {
           renderedContentHtml,
           encryptedContent,
           encryptedToc,
-          headings,
+          toc: isEncrypted ? [] : tocData,
           fileUpdatedAt,
         },
       };
@@ -215,7 +212,7 @@ interface Props {
   renderedContentHtml?: string;
   encryptedContent?: EncryptedData;
   encryptedToc?: EncryptedData;
-  headings: import("astro:content").RenderResult["headings"];
+  toc: TocItem[];
   fileUpdatedAt: Date;
 }
 
@@ -228,18 +225,9 @@ const {
   renderedContentHtml,
   encryptedContent,
   encryptedToc,
-  headings,
+  toc,
   fileUpdatedAt,
 } = Astro.props as Props;
-
-// Build TOC from headings (加密文章的 TOC 在前端解密后更新)
-const toc: TocItem[] = isEncrypted
-  ? []
-  : headings.map((h) => ({
-      id: h.slug,
-      text: h.text,
-      level: h.depth,
-    }));
 
 // Build quick navigation
 const navigation: QuickNavigation = {
