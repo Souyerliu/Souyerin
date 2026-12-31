@@ -170,6 +170,10 @@ Linux通过文件系统组织数据，并用文件描述符等接口访问普通
     + `-l`：查看压缩文件信息
     + `-r`：递归处理目录中的文件
 
+    `tar`与`gzip`配合使用示例：
+    + 创建压缩包：`tar -czvf archive.tar.gz file1 dir1`
+    + 解压：`tar -xzvf archive.tar.gz`
+
 </Collapse>
 
 ## 用户管理命令
@@ -306,7 +310,7 @@ Shell主要元字符总览：
 也可参见[知乎文章](https://zhuanlan.zhihu.com/p/96272363)。通配符的主要作用是匹配文件名或路径，这样就可以批量处理文件或目录。
 
 2. **转义与引用**
-    + 反斜杠使紧随其后的一个字符失去特殊含义（如`\*`、`\?`、`\[`），除了换行符（反斜杠紧跟换行符时，Shell继续读取下一行）。
+    + 反斜杠使紧随其后的一个字符失去特殊含义（如`\*`、`\?`、`\[`），除了换行符（输入反斜杠后回车，Shell会继续读取下一行）。
     + 加单引号/双引号与不加引号的主要区别：
 
 | 写法 | 变量替换 | 命令替换 | 通配展开 |
@@ -1927,6 +1931,39 @@ for (;;) {
 
 ## UDP 通信编程
 UDP 无需建立连接，也没有`listen`、`accept`或每客户端独立连接 fd：服务端通常`socket`后`bind`约定端口，直接用`recvfrom`收取数据报并获取发送方地址，再用`sendto`按该地址回复；客户端可直接`sendto`（内核自动绑定临时端口）。UDP 也允许调用`connect`设定默认对端地址。
+
+<Collapse title="展开查看 sendto / recvfrom 接口与 UDP 数据报特性" type="info">
+
+```c
+ssize_t sendto(int fd, const void *buf, size_t len, int flags,
+               const struct sockaddr *to, socklen_t tolen);
+ssize_t recvfrom(int fd, void *buf, size_t len, int flags,
+                 struct sockaddr *from, socklen_t *fromlen);
+```
+
++ `sendto`指定目标地址及结构大小`tolen`；`recvfrom`接收**单个数据报**并写回发送方地址（`fromlen`为输入/输出参数）。两者均返回实际字节数，出错返回`-1`。
++ **与 TCP 的关键区别**：UDP 允许发送 0 字节数据报，因此**`recvfrom`返回`0`不等于 TCP 的 EOF**。
+
+| UDP 性质 | 应用层处理要点 |
+| :--- | :--- |
+| 一条数据报对应一次接收 | 接收缓冲区过小时报文会被截断，未读部分直接丢弃 |
+| 可能丢失、重复、乱序 | 若需可靠性，须自行设计序号、超时、重试与去重机制 |
+| `sendto`成功返回 | 仅表示本地提交成功，**不保证**远端已收到 |
+| 发送长度参数 | 传入实际有效字节数，不可对指针使用`sizeof` |
+
+</Collapse>
+
+<Note type="success" title="Linux 网络编程核心速记">
+
++ **对端寻址**：主机名解析（`getaddrinfo`）、IP 与端口、`htons`/`inet_pton`网络字节序转换；
++ **TCP 骨架**：`socket` → `bind` → `listen` → `accept` 区分监听 fd 与连接 fd，通过循环收发与消息边界处理字节流；
++ **UDP 选型**：无连接数据报（`sendto`/`recvfrom`），适合容忍少量丢失或自建可靠性的低延迟场景；
++ **综合联动**：多连接并发需结合上一章的进程/线程与同步机制；传输层协议与 Socket 原理可随时对照[计算机网络 Cheat Sheet](/posts/computer-science/计算机网络-cheat-sheet/)。
+
+</Note>
+e>
+e>
+`sendto`（内核自动绑定临时端口）。UDP 也允许调用`connect`设定默认对端地址。
 
 <Collapse title="展开查看 sendto / recvfrom 接口与 UDP 数据报特性" type="info">
 
