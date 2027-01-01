@@ -76,7 +76,7 @@
     {
       "path": "@/src/posts/computer-science/Linux-应用手册.mdx",
       "title": "Linux 应用手册",
-      "content": "本文是一份Linux系统学习笔记，涵盖Linux概述、文件系统与常用命令、Shell编程（元字符、变量、脚本、控制结构）、文本处理工具（grep、sed、awk、Perl）、C语言开发工具（gcc、make、gdb、库）及系统调用与进程管理（fork、exec、信号、IPC）等内容，系统梳理了Linux使用与编程的核心知识。",
+      "content": "本文是一份Linux系统学习笔记，内容涵盖Linux概述（内核与发行版、体系架构、发展简史）、文件系统与常用命令（文件操作、用户管理、权限属性、inode与链接）、Shell编程（元字符、重定向、变量、控制结构、脚本）、文本处理工具（grep、sed、awk、Perl）、Linux下C语言开发（gcc、make、库、gdb、系统调用与文件I/O）以及进程管理（fork、exec、信号与进程间通信），整体按由浅入深的知识体系组织，适合作为复习速查资料。",
       "model": "ecnu-max"
     },
     {
@@ -178,7 +178,7 @@
     {
       "path": "@/src/posts/computer-science/deep-learning/深度学习方法-Ch.20-注意力、LLM与智能体.mdx",
       "title": "深度学习方法 Ch.20 注意力、LLM与智能体",
-      "content": "本文是深度学习系列完结篇，因课程考试要求补充记录注意力机制与LLM内容。文章先介绍注意力机制原理、打分函数及在RNN/CNN中的应用，涵盖通道、空间与混合注意力模块；继而讲解自注意力与多头注意力；重点梳理现代LLM架构改进（RMSNorm、RoPE、MoE）、训练方法（SFT、RLHF、PPO、DPO、GRPO）、推理部署优化（FlashAttention、KV Cache、GQA、MLA等），以及智能体Harness工程与递归自我改进范式，文末附课程评价与后续学习计划。",
+      "content": "本文是深度学习系列完结篇，先介绍注意力机制，包括注意力分布、加权平均及在RNN、CNN中的应用，重点梳理通道注意力（SE、ECA）、空间注意力（PSANet）和混合注意力（CBAM），并给出自注意力与多头注意力的公式。随后补充现代LLM架构改进（RMSNorm、RoPE、稀疏MoE、CoT与VLM），系统整理SFT损失掩码、推理蒸馏、RLHF/PPO、DPO与GRPO等训练对齐方法及分布式训练显存优化，并讲解Prefill/Decode瓶颈、FlashAttention、KV Cache压缩与推理部署优化。最后介绍智能体“LLM+Harness”闭环、上下文工程与递归自我改进（RSI）路径，文末附课程评价与后续强化学习计划。",
       "model": "ecnu-max"
     },
     {
@@ -340,7 +340,7 @@
     {
       "path": "@/src/posts/mathematics/最优化方法-Cheat-Sheet.mdx",
       "title": "最优化方法 Cheat Sheet",
-      "content": "本文系统介绍凸优化的基本理论与算法，涵盖优化问题分类（连续/离散、无约束/约束、确定性/随机、凸/非凸）、凸集与凸函数的基本概念及保凸运算、向量与矩阵范数（含核范数、F范数、谱范数及其在正则化与最速下降中的作用）、凸优化问题的标准形式与一阶最优条件，并详细讲解梯度下降法、线搜索、收敛性分析、近端梯度下降与Nesterov加速算法，最后介绍线性规划、二次规划、半正定规划、锥规划等典型问题及对偶性、KKT条件和牛顿法。",
+      "content": "本文系统介绍凸优化基础，涵盖优化问题分类（连续/离散、无约束/约束、确定性/随机、凸/非凸）、凸集与凸函数定义及保凸运算、向量与矩阵范数（ℓp、核范数、F范数、谱范数）及其在正则化与最速下降中的作用；随后讲解梯度下降、线搜索、近端梯度下降与Nesterov加速，分析L-smooth与强凸条件下的收敛速度，并介绍线性规划、二次规划、半正定规划、锥规划等典型问题，以及拉格朗日对偶、弱/强对偶、KKT条件和牛顿法。",
       "model": "ecnu-max"
     },
     {
