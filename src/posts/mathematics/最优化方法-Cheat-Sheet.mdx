@@ -1289,7 +1289,7 @@ L_{\rho}(\boldsymbol{x}, \boldsymbol{u}) = f(\boldsymbol{x}) + \boldsymbol{u}^{\
 $$
 它等价于问题$\displaystyle\min_{\boldsymbol{x}} f(\boldsymbol{x}) + \frac{\rho}{2}\|A\boldsymbol{x} - \boldsymbol{b}\|_{2}^{2}\ \text{s.t.}\ A\boldsymbol{x} = \boldsymbol{b}$的普通拉格朗日函数，而该问题与原问题具有完全相同的最优解。
 
-**乘子法（Method of multipliers）**即是对上述等价问题做对偶上升，并将步长取为$\rho$：
+**乘子法（Method of multipliers）** 即是对上述等价问题做对偶上升，并将步长取为$\rho$：
 $$
 \begin{aligned}
 \boldsymbol{x}^{(k)} &= \argmin_{\boldsymbol{x}} L_{\rho}\bigl(\boldsymbol{x}, \boldsymbol{u}^{(k-1)}\bigr) \\

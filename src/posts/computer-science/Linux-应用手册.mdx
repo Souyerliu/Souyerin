@@ -1286,7 +1286,7 @@ gdb 常用命令速查：
 时间与日期：
 + `time(NULL)`在 POSIX/Linux 中返回自 Epoch 起的秒数（失败返回`(time_t)-1`，也可通过非空指针写回）。
 + `localtime(&now)`将时间戳转换为本地时间结构`struct tm *`（可能失败返回`NULL`，且通常使用静态存储，多线程场景应改用`localtime_r`）。
-+ `struct tm`常用字段：`tm_sec`、`tm_min`、`tm_hour`表示时分秒，`tm_mday`表示月内日；注意**`tm_mon`从`0`开始（0～11）**、**`tm_year`从`1900`起算**；`tm_wday`、`tm_yday`、`tm_isdst`分别记录星期、年内日与夏令时。
++ `struct tm`常用字段：`tm_sec`、`tm_min`、`tm_hour`表示时分秒，`tm_mday`表示月内日；注意 **`tm_mon`从`0`开始（0～11）**、**`tm_year`从`1900`起算**；`tm_wday`、`tm_yday`、`tm_isdst`分别记录星期、年内日与夏令时。
 + `strftime(buf, sizeof buf, 格式串, tm指针)`可将`struct tm`按指定格式（如`"%Y-%m-%d %H:%M:%S"`）格式化为字符串。
 
 </Tab>
@@ -1543,7 +1543,7 @@ Linux 常见进程间通信（IPC）机制对比：
 | `SIGCONT` / `SIGTSTP` | 18 / 20 | 继续运行 / 作业控制停止 |
 | `SIGCHLD` | 17 | 子进程状态变化通知 |
 
-+ **递送、屏蔽字与处置**：信号生成后若被**信号屏蔽字**阻塞，则处于**未决（pending）**状态，解除阻塞后才递送（阻塞≠忽略）。处置方式为默认动作、忽略或自定义处理器。`alarm(seconds)`安排`SIGALRM`，`pause()`等待可递送信号（条件检查与`pause`组合需注意竞态）。
++ **递送、屏蔽字与处置**：信号生成后若被**信号屏蔽字**阻塞，则处于 **未决（pending）** 状态，解除阻塞后才递送（阻塞≠忽略）。处置方式为默认动作、忽略或自定义处理器。`alarm(seconds)`安排`SIGALRM`，`pause()`等待可递送信号（条件检查与`pause`组合需注意竞态）。
 + **`sigaction`安装处理器（`<signal.h>`）**：`sigaction(sig, act, oldact)`中`sa_mask`指定处理器运行期间额外屏蔽的信号，`sa_flags`控制行为，`oldact`可保存旧处置。**信号处理器只应做简短、异步信号安全的工作**（如修改`volatile sig_atomic_t`标志），`printf`和`malloc`不属于异步信号安全接口。
 ```c
 static volatile sig_atomic_t stop = 0;
@@ -1756,7 +1756,7 @@ sem_post(&slots);
 # Linux网络编程
 > 注：这一部分与计算机网络（主要是传输层）有较大关联，可参见[计算机网络 Cheat Sheet](/posts/computer-science/计算机网络-cheat-sheet/)。
 
-**Socket（套接字）**是网络通信的端点及其编程接口，在 Linux 中进程通过本地**文件描述符**访问内核 Socket 对象（与前文底层文件 I/O 一脉相承，除`send`/`recv`外也可使用`read`/`write`）。
+**Socket（套接字）** 是网络通信的端点及其编程接口，在 Linux 中进程通过本地**文件描述符**访问内核 Socket 对象（与前文底层文件 I/O 一脉相承，除`send`/`recv`外也可使用`read`/`write`）。
 + Internet 通信端点由 **IP 地址 + 端口号** 标识；一条 TCP 连接通常由本地与远端的 `(IP, 端口)` 组合唯一区分。
 + 除常见的 Internet 套接字外，还存在本机通信用的 Unix 域套接字（`AF_UNIX`）及原始套接字（`SOCK_RAW`）等类型。
 
@@ -1942,40 +1942,7 @@ ssize_t recvfrom(int fd, void *buf, size_t len, int flags,
 ```
 
 + `sendto`指定目标地址及结构大小`tolen`；`recvfrom`接收**单个数据报**并写回发送方地址（`fromlen`为输入/输出参数）。两者均返回实际字节数，出错返回`-1`。
-+ **与 TCP 的关键区别**：UDP 允许发送 0 字节数据报，因此**`recvfrom`返回`0`不等于 TCP 的 EOF**。
-
-| UDP 性质 | 应用层处理要点 |
-| :--- | :--- |
-| 一条数据报对应一次接收 | 接收缓冲区过小时报文会被截断，未读部分直接丢弃 |
-| 可能丢失、重复、乱序 | 若需可靠性，须自行设计序号、超时、重试与去重机制 |
-| `sendto`成功返回 | 仅表示本地提交成功，**不保证**远端已收到 |
-| 发送长度参数 | 传入实际有效字节数，不可对指针使用`sizeof` |
-
-</Collapse>
-
-<Note type="success" title="Linux 网络编程核心速记">
-
-+ **对端寻址**：主机名解析（`getaddrinfo`）、IP 与端口、`htons`/`inet_pton`网络字节序转换；
-+ **TCP 骨架**：`socket` → `bind` → `listen` → `accept` 区分监听 fd 与连接 fd，通过循环收发与消息边界处理字节流；
-+ **UDP 选型**：无连接数据报（`sendto`/`recvfrom`），适合容忍少量丢失或自建可靠性的低延迟场景；
-+ **综合联动**：多连接并发需结合上一章的进程/线程与同步机制；传输层协议与 Socket 原理可随时对照[计算机网络 Cheat Sheet](/posts/computer-science/计算机网络-cheat-sheet/)。
-
-</Note>
-e>
-e>
-`sendto`（内核自动绑定临时端口）。UDP 也允许调用`connect`设定默认对端地址。
-
-<Collapse title="展开查看 sendto / recvfrom 接口与 UDP 数据报特性" type="info">
-
-```c
-ssize_t sendto(int fd, const void *buf, size_t len, int flags,
-               const struct sockaddr *to, socklen_t tolen);
-ssize_t recvfrom(int fd, void *buf, size_t len, int flags,
-                 struct sockaddr *from, socklen_t *fromlen);
-```
-
-+ `sendto`指定目标地址及结构大小`tolen`；`recvfrom`接收**单个数据报**并写回发送方地址（`fromlen`为输入/输出参数）。两者均返回实际字节数，出错返回`-1`。
-+ **与 TCP 的关键区别**：UDP 允许发送 0 字节数据报，因此**`recvfrom`返回`0`不等于 TCP 的 EOF**。
++ **与 TCP 的关键区别**：UDP 允许发送 0 字节数据报，因此 **`recvfrom`返回`0`不等于 TCP 的 EOF**。
 
 | UDP 性质 | 应用层处理要点 |
 | :--- | :--- |
