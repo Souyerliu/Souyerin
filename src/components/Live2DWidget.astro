@@ -87,6 +87,34 @@ const initScript = `{
   const ensureLayout = () => {
     moveIntoHost();
     positionWidget();
+    window.dispatchEvent(
+      new CustomEvent("live2d:state-change", {
+        detail: { modelId: resolvedModelId(), pathname: location.pathname },
+      }),
+    );
+  };
+
+  window.souyerLive2dSay = (text, durationMs = 4500) => {
+    const state = window[stateKey] || {};
+    const waifu = document.getElementById("waifu");
+    const tipsEl = document.getElementById("waifu-tips");
+    if (!waifu || !tipsEl || getComputedStyle(waifu).display === "none") return;
+    if (state.welcomeGuard) {
+      clearInterval(state.welcomeGuard);
+      state.welcomeGuard = null;
+    }
+    if (state.yunoSayTimer) {
+      clearTimeout(state.yunoSayTimer);
+      state.yunoSayTimer = null;
+    }
+    sessionStorage.setItem("waifu-message-priority", "12");
+    tipsEl.textContent = text;
+    tipsEl.classList.add("waifu-tips-active");
+    state.yunoSayTimer = setTimeout(() => {
+      state.yunoSayTimer = null;
+      sessionStorage.removeItem("waifu-message-priority");
+      tipsEl.classList.remove("waifu-tips-active");
+    }, durationMs);
   };
 
   // 欢迎气泡：waifu-tips.js 只在 initWidget 首次挂载时弹一次"欢迎阅读「标题」"。
@@ -380,12 +408,22 @@ const initScript = `{
         if (state.lastTipsModelId !== undefined && state.lastTipsModelId !== modelId) {
           dismissWelcome(state);
           sessionStorage.removeItem("waifu-message-priority");
+          window.dispatchEvent(
+            new CustomEvent("live2d:state-change", {
+              detail: { modelId, pathname: location.pathname },
+            }),
+          );
         }
         state.lastTipsModelId = modelId;
         if (state.lastWelcomePath !== path) {
           state.lastWelcomePath = path;
           replayRise();
           showWelcome();
+          window.dispatchEvent(
+            new CustomEvent("live2d:state-change", {
+              detail: { modelId, pathname: location.pathname },
+            }),
+          );
         }
       }, 500);
     }

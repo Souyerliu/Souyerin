@@ -32,6 +32,7 @@ import "@/styles/code-block-light.css";
 import "@/styles/mdx-components.css";
 import "@/styles/nyx-player.css";
 import "@/styles/live2d-widget.css";
+import "@/styles/yuno-ai.css";
 
 import Loading from "@/components/Loading.astro";
 import {
@@ -40,6 +41,7 @@ import {
   resolveFixedCover,
 } from "@/components/Images.astro";
 import FloatingToolbar from "@/components/FloatingToolbar";
+import YunoAiAssistant from "@/components/live2d/YunoAiAssistant";
 import TwoColumnLayout from "@/layouts/TwoColumnLayout.astro";
 import ThreeColumnLayout from "@/layouts/ThreeColumnLayout.astro";
 import { generateTagCloud } from "@/toolkit/posts/generateTagCloud";
@@ -317,6 +319,7 @@ import Live2DWidget from "@/components/Live2DWidget.astro";
     <!-- live2d 挂载宿主：Astro ClientRouter 切页时会整体搬移 transition:persist 元素，
          让 #waifu 及其画布在 SPA 切换间不销毁，避免“切文章后看板娘消失/报错”。 -->
     <div id="live2d-persist-host" transition:persist="live2d" aria-hidden="true"></div>
+    <YunoAiAssistant client:idle transition:persist="yuno-ai" />
     <Live2DWidget />
   </body>
 </html>

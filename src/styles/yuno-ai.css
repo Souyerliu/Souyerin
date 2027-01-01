@@ -1,0 +1,712 @@
+/* Yuno AI 看板娘问答助手样式（复用 palette.css 亮/暗主题变量） */
+
+#yuno-ai-root {
+  --yuno-accent: var(--color-purple, #8b5cf6);
+  --yuno-accent-soft: color-mix(in srgb, var(--yuno-accent) 14%, transparent);
+  --yuno-accent-border: color-mix(in srgb, var(--yuno-accent) 38%, transparent);
+  --yuno-panel-bg: color-mix(in srgb, var(--grey-0, #fff) 94%, transparent);
+  --yuno-panel-border: color-mix(in srgb, var(--border-color-muted, #d4d4d8) 65%, transparent);
+  --yuno-surface-subtle: var(--grey-2, #f4f4f5);
+  --yuno-text: var(--text-color, #27272a);
+  --yuno-text-muted: var(--text-color-muted, #71717a);
+  --yuno-shadow: var(--shadow-card-hover, 0 12px 32px rgba(0, 0, 0, 0.16));
+}
+
+:root[data-theme="dark"] #yuno-ai-root,
+html.dark #yuno-ai-root {
+  --yuno-panel-bg: color-mix(in srgb, var(--grey-1, #1e1e24) 94%, transparent);
+  --yuno-surface-subtle: color-mix(in srgb, var(--grey-2, #2a2a32) 88%, transparent);
+}
+
+/* 入口胶囊按钮（贴在 Yuno 原有 #waifu-tips 气泡下方、Yuno 脑袋左侧） */
+.yuno-ai-trigger {
+  position: fixed;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--yuno-accent-border);
+  background: var(--yuno-panel-bg);
+  color: var(--yuno-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow-card-base, 0 4px 12px rgba(0, 0, 0, 0.12));
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.yuno-ai-trigger:hover {
+  transform: translateY(-1px);
+  border-color: var(--yuno-accent);
+  box-shadow: var(--yuno-shadow);
+}
+
+.yuno-ai-trigger.is-picking {
+  background: var(--yuno-accent);
+  border-color: var(--yuno-accent);
+  color: #fff;
+}
+
+.yuno-ai-trigger-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--yuno-accent);
+  flex-shrink: 0;
+}
+
+.yuno-ai-trigger.is-picking .yuno-ai-trigger-dot {
+  background: #fff;
+}
+
+/* 拾取模式顶部提示条 */
+.yuno-ai-pick-banner {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--yuno-accent-border);
+  background: var(--yuno-panel-bg);
+  color: var(--yuno-text);
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: var(--yuno-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.yuno-ai-pick-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--yuno-text);
+  padding: 0 2px;
+}
+
+.yuno-ai-pick-confirm {
+  border: none;
+  background: var(--yuno-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.yuno-ai-pick-confirm:hover {
+  opacity: 0.9;
+}
+
+.yuno-ai-pick-cancel {
+  border: none;
+  background: var(--yuno-accent-soft);
+  color: var(--yuno-accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.yuno-ai-pick-cancel:hover {
+  background: var(--yuno-accent);
+  color: #fff;
+}
+
+/* 拾取模式正文光标提示 */
+body.yuno-ai-picking article.post .post-content,
+body.yuno-ai-picking article.post .encrypted-content {
+  cursor: crosshair;
+}
+
+/* 悬停预览高亮框（虚线，不拦截点击） */
+.yuno-ai-highlight-box {
+  position: fixed;
+  z-index: 45;
+  pointer-events: none;
+  border: 2px dashed var(--yuno-accent-border);
+  background: color-mix(in srgb, var(--yuno-accent) 9%, transparent);
+  border-radius: 8px;
+  transition:
+    top 0.08s ease-out,
+    left 0.08s ease-out,
+    width 0.08s ease-out,
+    height 0.08s ease-out;
+}
+
+.yuno-ai-highlight-badge {
+  position: absolute;
+  top: -21px;
+  left: 0;
+  padding: 2px 7px;
+  border-radius: 6px 6px 0 0;
+  background: color-mix(in srgb, var(--yuno-accent) 82%, transparent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* 已锁定的候选遮罩（实线发光，支持双击取消、Enter 确认发送） */
+.yuno-ai-candidate-box {
+  position: fixed;
+  z-index: 46;
+  pointer-events: auto;
+  cursor: pointer;
+  border: 2px solid var(--yuno-accent);
+  background: color-mix(in srgb, var(--yuno-accent) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--yuno-accent) 22%, transparent);
+  border-radius: 8px;
+}
+
+.yuno-ai-candidate-badge {
+  position: absolute;
+  top: -23px;
+  left: 0;
+  padding: 2px 9px;
+  border-radius: 6px 6px 0 0;
+  background: var(--yuno-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+/* 问答与追问浮层卡片（支持拖动、拉伸、缩放） */
+.yuno-ai-panel {
+  --yuno-scale: 1;
+  position: fixed;
+  z-index: 44;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--yuno-panel-border);
+  background: var(--yuno-panel-bg);
+  color: var(--yuno-text);
+  box-shadow: var(--yuno-shadow);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+
+.yuno-ai-panel.is-interacting {
+  user-select: none;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+/* 四边 + 四角拉伸手柄 */
+.yuno-ai-resize-handle {
+  position: absolute;
+  z-index: 4;
+}
+
+.yuno-ai-resize-handle.is-n {
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.yuno-ai-resize-handle.is-s {
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.yuno-ai-resize-handle.is-e {
+  top: 10px;
+  bottom: 10px;
+  right: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.yuno-ai-resize-handle.is-w {
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.yuno-ai-resize-handle.is-nw {
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.yuno-ai-resize-handle.is-ne {
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.yuno-ai-resize-handle.is-sw {
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.yuno-ai-resize-handle.is-se {
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+}
+
+.yuno-ai-resize-handle.is-se::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--yuno-text-muted);
+  border-bottom: 2px solid var(--yuno-text-muted);
+  opacity: 0.45;
+  border-radius: 0 0 2px 0;
+}
+
+.yuno-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--yuno-panel-border);
+  flex-shrink: 0;
+}
+
+.yuno-ai-header.is-draggable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.yuno-ai-header.is-draggable:active {
+  cursor: grabbing;
+}
+
+.yuno-ai-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.yuno-ai-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.yuno-ai-subtitle {
+  display: block;
+  font-size: 11px;
+  color: var(--yuno-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yuno-ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* 缩放比例控制器 */
+.yuno-ai-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--yuno-panel-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.yuno-ai-zoom-btn,
+.yuno-ai-zoom-value {
+  border: none;
+  background: transparent;
+  color: var(--yuno-text-muted);
+  font-size: 11px;
+  padding: 3px 6px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.yuno-ai-zoom-value {
+  min-width: 38px;
+  text-align: center;
+  border-left: 1px solid var(--yuno-panel-border);
+  border-right: 1px solid var(--yuno-panel-border);
+}
+
+.yuno-ai-zoom-btn:hover:not(:disabled),
+.yuno-ai-zoom-value:hover {
+  color: var(--yuno-text);
+  background: var(--yuno-accent-soft);
+}
+
+.yuno-ai-zoom-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.yuno-ai-icon-btn {
+  border: 1px solid var(--yuno-panel-border);
+  background: transparent;
+  color: var(--yuno-text-muted);
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.yuno-ai-icon-btn:hover {
+  color: var(--yuno-text);
+  border-color: var(--yuno-accent-border);
+  background: var(--yuno-accent-soft);
+}
+
+/* 选中内容引用摘要 */
+.yuno-ai-quote {
+  margin: 10px 14px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border-left: 3px solid var(--yuno-accent);
+  background: var(--yuno-surface-subtle);
+  font-size: calc(12px * var(--yuno-scale));
+  flex-shrink: 0;
+}
+
+.yuno-ai-quote-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--yuno-text-muted);
+}
+
+.yuno-ai-type-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--yuno-accent-soft);
+  color: var(--yuno-accent);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.yuno-ai-quote-text {
+  margin: 0;
+  color: var(--yuno-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  font-family: inherit;
+}
+
+/* 消息列表 */
+.yuno-ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yuno-ai-msg {
+  font-size: calc(13.5px * var(--yuno-scale));
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.yuno-ai-msg.is-user {
+  align-self: flex-end;
+  max-width: 86%;
+  padding: 8px 12px;
+  border-radius: 12px 12px 4px 12px;
+  background: var(--yuno-accent);
+  color: #fff;
+}
+
+.yuno-ai-msg.is-assistant {
+  align-self: flex-start;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--yuno-surface-subtle);
+  color: var(--yuno-text);
+}
+
+.yuno-ai-msg.is-assistant p {
+  margin: 0 0 8px;
+}
+
+.yuno-ai-msg.is-assistant p:last-child {
+  margin-bottom: 0;
+}
+
+.yuno-ai-msg.is-assistant ul,
+.yuno-ai-msg.is-assistant ol {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+
+.yuno-ai-msg.is-assistant h3,
+.yuno-ai-msg.is-assistant h4,
+.yuno-ai-msg.is-assistant h5,
+.yuno-ai-msg.is-assistant h6 {
+  margin: 8px 0 4px;
+  font-size: calc(13.5px * var(--yuno-scale));
+  font-weight: 700;
+}
+
+.yuno-ai-msg.is-assistant code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-inline-code, rgba(0, 0, 0, 0.06));
+  font-size: calc(12px * var(--yuno-scale));
+}
+
+.yuno-ai-code {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-code, #1e1e24);
+  overflow-x: auto;
+  font-size: calc(12px * var(--yuno-scale));
+  line-height: 1.5;
+}
+
+.yuno-ai-code code {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.yuno-ai-math-block {
+  margin: 6px 0;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.yuno-ai-streaming-dot {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  margin-left: 3px;
+  vertical-align: middle;
+  background: var(--yuno-accent);
+  animation: yuno-blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes yuno-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.yuno-ai-error {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-red, #ef4444) 12%, transparent);
+  color: var(--color-red, #dc2626);
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 快捷追问胶囊 */
+.yuno-ai-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 8px;
+  flex-shrink: 0;
+}
+
+.yuno-ai-chip {
+  border: 1px solid var(--yuno-panel-border);
+  background: transparent;
+  color: var(--yuno-text-muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.yuno-ai-chip:hover {
+  color: var(--yuno-accent);
+  border-color: var(--yuno-accent-border);
+  background: var(--yuno-accent-soft);
+}
+
+/* 追问附加选区标签栏 */
+.yuno-ai-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 14px 2px;
+  border-top: 1px dashed var(--yuno-panel-border);
+  flex-shrink: 0;
+}
+
+.yuno-ai-attach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--yuno-accent-soft);
+  color: var(--yuno-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.yuno-ai-attach-remove {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.yuno-ai-attach-remove:hover {
+  opacity: 1;
+}
+
+.yuno-ai-attach-btn {
+  border: 1px solid var(--yuno-panel-border);
+  background: transparent;
+  color: var(--yuno-text-muted);
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.yuno-ai-attach-btn:hover:not(:disabled) {
+  color: var(--yuno-accent);
+  border-color: var(--yuno-accent-border);
+  background: var(--yuno-accent-soft);
+}
+
+.yuno-ai-attach-btn.is-active {
+  background: var(--yuno-accent);
+  border-color: var(--yuno-accent);
+  color: #fff;
+}
+
+.yuno-ai-attach-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 底部追问输入区 */
+.yuno-ai-footer {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--yuno-panel-border);
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.yuno-ai-input {
+  flex: 1;
+  resize: none;
+  min-height: 36px;
+  max-height: 92px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--yuno-panel-border);
+  background: var(--yuno-surface-subtle);
+  color: var(--yuno-text);
+  font-size: 13px;
+  line-height: 1.4;
+  font-family: inherit;
+  outline: none;
+}
+
+.yuno-ai-input:focus {
+  border-color: var(--yuno-accent);
+}
+
+.yuno-ai-send-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  background: var(--yuno-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.yuno-ai-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.yuno-ai-send-btn.is-stop {
+  background: var(--color-red, #ef4444);
+}
+
+@media (max-width: 1023px) {
+  #yuno-ai-root {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+name = "souyersblog-yuno-ai"
+main = "src/index.ts"
+compatibility_date = "2026-08-22"
+
+# 部署到你自己的子域名（前提：souyerin.top 的 DNS 已托管在 Cloudflare）
+# 若首次测试只想用 *.workers.dev，可先注释掉下面 [[routes]] 块
+[[routes]]
+pattern = "yuno-ai.souyerin.top"
+custom_domain = true
+
+[vars]
+AI_API_BASE = "https://chat.ecnu.edu.cn/open/api/v1"
+AI_MODEL = "ecnu-max"
+ALLOWED_ORIGINS = "https://souyerin.top,https://www.souyerin.top,https://souyerin.netlify.app,http://localhost:4321,http://127.0.0.1:4321"
+RATE_LIMIT_MAX_REQUESTS = "10"
+RATE_LIMIT_WINDOW_SECONDS = "60"
+MAX_COMPLETION_TOKENS = "1024"
+
+# Secret（不要写进本文件，部署前执行）：
+#   npx wrangler secret put AI_API_KEY
