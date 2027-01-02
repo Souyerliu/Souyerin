@@ -56,7 +56,7 @@ interface CandidateSelection {
 
 interface TriggerPos {
   top: number;
-  right: number;
+  left: number;
 }
 
 interface PanelGeometry {
@@ -181,16 +181,17 @@ function computeTriggerPos(): TriggerPos {
     const rect = waifu.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
       return {
-        top: clamp(rect.top + 128, 64, window.innerHeight - 60),
-        right: clamp(window.innerWidth - rect.left + 36, 16, window.innerWidth - 140),
+        top: clamp(rect.top + 96, 64, window.innerHeight - 60),
+        left: clamp(rect.left + 2, 12, window.innerWidth - 120),
       };
     }
   }
   const rootSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const waifuRight = window.innerWidth >= 1440 ? 16 * rootSize : rootSize;
+  const waifuLeft = window.innerWidth - waifuRight - 300;
   return {
-    top: Math.max(64, window.innerHeight - 172),
-    right: Math.min(window.innerWidth - 140, waifuRight + 336),
+    top: Math.max(64, window.innerHeight - 204),
+    left: Math.max(12, waifuLeft + 2),
   };
 }
 
@@ -230,7 +231,7 @@ export default function YunoAiAssistant(props: YunoAiAssistantProps) {
   const [inputValue, setInputValue] = createSignal("");
   const [streaming, setStreaming] = createSignal(false);
   const [errorText, setErrorText] = createSignal("");
-  const [triggerPos, setTriggerPos] = createSignal<TriggerPos>({ top: 580, right: 352 });
+  const [triggerPos, setTriggerPos] = createSignal<TriggerPos>({ top: 550, left: 880 });
   const [panelGeo, setPanelGeo] = createSignal<PanelGeometry>({
     left: 480,
     top: 180,
@@ -832,7 +833,7 @@ export default function YunoAiAssistant(props: YunoAiAssistantProps) {
           class={`yuno-ai-trigger${pickMode() === "initial" ? " is-picking" : ""}`}
           style={{
             top: `${triggerPos().top}px`,
-            right: `${triggerPos().right}px`,
+            left: `${triggerPos().left}px`,
           }}
           onClick={toggleInitialPicking}
           aria-pressed={pickMode() === "initial"}

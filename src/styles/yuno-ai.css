@@ -24,13 +24,13 @@ html.dark #yuno-ai-root {
   z-index: 42;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid var(--yuno-accent-border);
   background: var(--yuno-panel-bg);
   color: var(--yuno-text);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
